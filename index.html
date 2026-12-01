@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Aesthetic Sudoku</title>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#F6F4FA">
+
 <style>
 @import url('https://googleapis.com');
 :root{--bg:#F6F4FA;--card:#FFF;--l1:#EAE5F5;--l2:#C5B9E2;--acc:#8A76C4;--sel:#DFD6F5;--rel:#F1EEF9;--txt:#3A3153;--mut:#8E84A8;--err:#E0637C;}
@@ -260,6 +265,8 @@ function copyChallenge(){
   document.getElementById('shareBtn').textContent='✓ Скопировано! Отправьте другу';
 }
 renderHome();
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js');
+
 </script>
 </body>
 </html>
