@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aesthetic Sudoku</title>
+<style>
+@import url('https://googleapis.com');
+:root{--bg:#F6F4FA;--card:#FFF;--l1:#EAE5F5;--l2:#C5B9E2;--acc:#8A76C4;--sel:#DFD6F5;--rel:#F1EEF9;--txt:#3A3153;--mut:#8E84A8;--err:#E0637C;}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Nunito',sans-serif;user-select:none;}
+body{background:#E8E3F2;display:flex;justify-content:center;align-items:center;min-height:100vh;}
+.phone{width:100%;max-width:400px;height:780px;background:var(--bg);padding:18px;display:flex;flex-direction:column;position:relative;overflow:hidden;border-radius:36px;box-shadow:0 24px 60px rgba(58,49,83,.15);}
+.screen{display:none;flex-direction:column;justify-content:space-between;height:100%;width:100%;}
+.screen.active{display:flex;}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;}
+.hearts{display:flex;gap:6px;background:var(--card);padding:6px 14px;border-radius:99px;box-shadow:0 4px 12px rgba(138,118,196,.08);}
+.heart{font-size:15px;color:var(--err);transition:transform .3s,opacity .3s,color .3s;}
+.heart.lost{color:var(--l2);opacity:.4;transform:scale(.85);}
+.cbtn{width:40px;height:40px;border-radius:50%;background:var(--card);border:none;color:var(--txt);display:flex;justify-content:center;align-items:center;cursor:pointer;box-shadow:0 4px 12px rgba(138,118,196,.08);transition:.15s;font-size:17px;position:relative;}
+.cbtn:active{transform:scale(.9);}
+.cbtn.on{background:var(--acc);color:#fff;}
+.cbtn.disabled{opacity:.4;pointer-events:none;}
+.badge{position:absolute;top:-3px;right:-3px;width:17px;height:17px;border-radius:50%;background:var(--acc);color:#fff;font-size:10px;font-weight:800;display:flex;justify-content:center;align-items:center;box-shadow:0 2px 6px rgba(138,118,196,.3);}
+.lvl{background:var(--card);border-radius:20px;padding:13px 22px;margin:8px auto;width:100%;text-align:center;box-shadow:0 6px 20px rgba(138,118,196,.07);}
+.lvl-t{font-size:19px;font-weight:800;letter-spacing:2px;color:var(--txt);margin-bottom:8px;}
+.cap{width:100%;height:9px;background:var(--l1);border-radius:99px;overflow:hidden;}
+.cap-f{height:100%;width:15%;background:linear-gradient(90deg,#A391D8,var(--acc));border-radius:99px;transition:width .8s ease;}
+.lb-card{background:var(--card);border-radius:24px;padding:15px;flex:1;margin:8px 0;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(138,118,196,.08);overflow:hidden;}
+.lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.lb-title{font-size:16px;font-weight:800;color:var(--txt);}
+.lb-tag{font-size:11px;font-weight:700;color:var(--acc);background:var(--rel);padding:4px 10px;border-radius:99px;}
+.lb-list{display:flex;flex-direction:column;gap:7px;overflow-y:auto;}
+.lb-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:15px;background:var(--bg);transition:.2s;}
+.lb-row.me{background:var(--sel);border:1.5px solid var(--acc);}
+.lb-left{display:flex;align-items:center;gap:10px;}
+.rank{width:24px;height:24px;border-radius:50%;background:var(--card);display:flex;justify-content:center;align-items:center;font-size:12px;font-weight:800;color:var(--txt);}
+.rank.top1{background:#FDE68A;color:#92400E;}
+.rank.top2{background:#E5E7EB;color:#374151;}
+.rank.top3{background:#FDBA74;color:#7C2D12;}
+.pname{font-size:14px;font-weight:700;color:var(--txt);}
+.plvl{font-size:11px;color:var(--mut);}
+.ppts{font-size:14px;font-weight:800;color:var(--acc);}
+.home-btns{display:flex;flex-direction:column;gap:8px;}
+.play-btn{width:100%;padding:14px;border-radius:18px;border:none;background:var(--acc);color:#fff;font-size:16px;font-weight:800;letter-spacing:.4px;cursor:pointer;box-shadow:0 8px 20px rgba(138,118,196,.3);transition:.15s;}
+.play-btn:active{transform:scale(.97);}
+.battle-btn{width:100%;padding:13px;border-radius:18px;border:1.5px solid var(--l2);background:var(--card);color:var(--acc);font-size:15px;font-weight:800;cursor:pointer;transition:.15s;}
+.battle-btn:active{transform:scale(.97);background:var(--rel);}
+.sec-btn{width:100%;padding:12px;border-radius:18px;border:none;background:var(--bg);color:var(--txt);font-size:14px;font-weight:700;cursor:pointer;margin-top:8px;}
+.bwrap{background:var(--card);border-radius:22px;padding:8px;box-shadow:0 10px 28px rgba(138,118,196,.09);aspect-ratio:1/1;width:100%;}
+.board{display:grid;grid-template-columns:repeat(9,1fr);grid-template-rows:repeat(9,1fr);width:100%;height:100%;border-radius:15px;overflow:hidden;border:1.5px solid var(--l2);}
+.cell{display:flex;justify-content:center;align-items:center;font-size:21px;font-weight:700;color:var(--acc);border-right:1px solid var(--l1);border-bottom:1px solid var(--l1);cursor:pointer;transition:background .15s,transform .15s;}
+.cell:nth-child(9n){border-right:none;}
+.cell:nth-child(n+73){border-bottom:none;}
+.cell.br{border-right:1.5px solid var(--l2);}
+.cell.bb{border-bottom:1.5px solid var(--l2);}
+.cell.fix{color:var(--txt);font-weight:800;}
+.cell.rel{background:var(--rel);}
+.cell.same{background:#E5DDF7;}
+.cell.sel{background:var(--sel);transform:scale(1.06);z-index:2;border-radius:6px;}
+.cell.err{background:#FDE8EC;color:var(--err);}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);width:100%;height:100%;padding:2px;font-size:9px;color:var(--mut);}
+.notes span{display:flex;justify-content:center;align-items:center;}
+.tools{display:flex;justify-content:center;gap:22px;margin:8px 0;}
+.titem{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:600;color:var(--mut);}
+.pad{display:flex;flex-direction:column;gap:8px;align-items:center;}
+.row{display:flex;gap:10px;justify-content:center;}
+.nbtn{width:54px;height:44px;border-radius:15px;border:none;background:var(--card);color:var(--txt);font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 12px rgba(138,118,196,.08);transition:.12s;}
+.nbtn:active{transform:scale(.9);background:var(--sel);}
+.nbtn.done{opacity:.3;pointer-events:none;}
+.modal{position:absolute;inset:0;background:rgba(58,49,83,.35);backdrop-filter:blur(5px);display:flex;justify-content:center;align-items:center;padding:22px;opacity:0;pointer-events:none;transition:.35s;z-index:10;}
+.modal.show{opacity:1;pointer-events:auto;}
+.wcard{background:var(--card);width:100%;border-radius:28px;padding:24px 20px;text-align:center;box-shadow:0 20px 50px rgba(58,49,83,.2);}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0;}
+.sbox{background:var(--bg);padding:11px;border-radius:16px;}
+.code-input{width:100%;padding:13px;border-radius:15px;border:1.5px solid var(--l2);background:var(--bg);font-size:20px;font-weight:800;text-align:center;letter-spacing:4px;color:var(--txt);margin:12px 0;outline:none;}
+</style>
+</head>
+
+<body>
+<div class="phone">
+  <div class="screen active" id="homeScr">
+    <div class="top">
+      <div style="font-size:15px;font-weight:800;color:var(--txt)">Aesthetic Sudoku</div>
+      <button class="cbtn" id="mBtn1" onclick="togMusic()">♪</button>
+    </div>
+    <div class="lvl">
+      <div class="lvl-t" id="hLvl">LEVEL 1</div>
+      <div class="cap"><div class="cap-f" id="hFill"></div></div>
+    </div>
+    <div class="lb-card">
+      <div class="lb-head">
+        <span class="lb-title">Турнир дня</span>
+        <span class="lb-tag" id="dayTag">Сегодня</span>
+      </div>
+      <div class="lb-list" id="lbList"></div>
+    </div>
+    <div class="home-btns">
+      <button class="play-btn" onclick="openGame(null)">Играть</button>
+      <button class="battle-btn" onclick="document.getElementById('battleM').classList.add('show')">⚔ Батл с другом</button>
+    </div>
+  </div>
+
+  <div class="screen" id="gameScr">
+    <div class="top">
+      <button class="cbtn" onclick="openHome()">←</button>
+      <div class="hearts" id="heartsBox">
+        <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+      </div>
+      <button class="cbtn" id="mBtn2" onclick="togMusic()">♪</button>
+    </div>
+    <div class="lvl" style="width:78%">
+      <div class="lvl-t" id="lTitle">LEVEL 1</div>
+      <div class="cap"><div class="cap-f" id="cFill"></div></div>
+    </div>
+    <div class="bwrap"><div class="board" id="board"></div></div>
+    <div class="tools">
+      <div class="titem"><button class="cbtn" onclick="undo()">↶</button><span>Назад</span></div>
+      <div class="titem"><button class="cbtn" onclick="erase()">⌫</button><span>Ластик</span></div>
+      <div class="titem"><button class="cbtn" id="nBtn" onclick="togNote()">✎</button><span>Заметки</span></div>
+      <div class="titem"><button class="cbtn" id="hBtn" onclick="hint()">✦<span class="badge" id="hBadge">3</span></button><span>Подсказка</span></div>
+    </div>
+    <div class="pad">
+      <div class="row">
+        <button class="nbtn" onclick="put(1)">1</button><button class="nbtn" onclick="put(2)">2</button><button class="nbtn" onclick="put(3)">3</button><button class="nbtn" onclick="put(4)">4</button><button class="nbtn" onclick="put(5)">5</button>
+      </div>
+      <div class="row">
+        <button class="nbtn" onclick="put(6)">6</button><button class="nbtn" onclick="put(7)">7</button><button class="nbtn" onclick="put(8)">8</button><button class="nbtn" onclick="put(9)">9</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="battleM">
+    <div class="wcard">
+      <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:4px">ДУЭЛЬ ДЛЯ ЛЮБОГО УРОВНЯ</div>
+      <div style="font-size:21px;font-weight:800;color:var(--txt)">Батл с другом</div>
+      <div style="font-size:13px;color:var(--mut);margin-top:6px">Одинаковое поле для двоих, даже если у вас разные уровни.</div>
+      <button class="play-btn" style="margin-top:16px" onclick="startNewBattle()">Создать новое поле батла</button>
+      <div style="font-size:12px;color:var(--mut);margin-top:14px">Или введите 4-значный код поля от друга:</div>
+      <input class="code-input" id="seedInp" maxlength="4" placeholder="1234" inputmode="numeric">
+      <button class="battle-btn" onclick="joinBattle()">Принять вызов по коду</button>
+      <button class="sec-btn" onclick="document.getElementById('battleM').classList.remove('show')">Закрыть</button>
+    </div>
+  </div>
+
+  <div class="modal" id="winM">
+    <div class="wcard">
+      <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:6px" id="wBadge">LEVEL 1</div>
+      <div style="font-size:22px;font-weight:800;color:var(--txt)">Прекрасно решено!</div>
+      <div class="sgrid">
+        <div class="sbox"><div style="font-size:18px;font-weight:800" id="sTime">00:00</div><div style="font-size:12px;color:var(--mut)">Время</div></div>
+        <div class="sbox"><div style="font-size:18px;font-weight:800" id="sPts">+150 ★</div><div style="font-size:12px;color:var(--mut)">Баллы дня</div></div>
+      </div>
+      <div class="cap"><div class="cap-f" id="mFill" style="width:0%"></div></div>
+      <div style="font-size:12px;color:var(--mut);margin-top:8px" id="pHint"></div>
+      <button class="battle-btn" style="margin-top:14px" id="shareBtn" onclick="copyChallenge()">Скопировать вызов другу</button>
+      <button class="play-btn" style="margin-top:8px" onclick="document.getElementById('winM').classList.remove('show');init(null)">Следующее судоку</button>
+    </div>
+  </div>
+
+  <div class="modal" id="loseM">
+    <div class="wcard">
+      <div style="font-size:26px;color:var(--err);margin-bottom:6px">♡ ♡ ♡</div>
+      <div style="font-size:22px;font-weight:800;color:var(--txt)">Попытки закончились</div>
+      <div style="font-size:13px;color:var(--mut);margin-top:8px">Вы допустили 3 ошибки. Попробуйте ещё раз!</div>
+      <button class="play-btn" style="margin-top:18px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed)">Попробовать снова</button>
+      <button class="sec-btn" onclick="document.getElementById('loseM').classList.remove('show');openHome()">В меню турнира</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const ROWS=["534678912","672195348","198342567","859761423","426853791","713924856","961537284","287419635","345286179"];
+let sol=[],brd=[],fix=[],nts=[],hist=[],sel=40,nMode=false,t0=Date.now(),ctx=null,mus=false,amb=null,mistakes=0,hintsLeft=3;
+let currentSeed=1000,battleSeed=null,lastWinText='';
+let todayStr=new Date().toLocaleDateString('ru-RU');
+if(localStorage.getItem('sd_date')!==todayStr){localStorage.setItem('sd_date',todayStr);localStorage.setItem('sd_p','0');localStorage.setItem('sd_b','');}
+let lvl=Number(localStorage.getItem('sd_l'))||1,wins=Number(localStorage.getItem('sd_w'))||0,pts=Number(localStorage.getItem('sd_p'))||0;
+let playedBattles=(localStorage.getItem('sd_b')||'').split(',').filter(Boolean);
+let myName=localStorage.getItem('sd_name')||'Вы (нажмите для имени)';
+
+function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
+function tone(f,d=.15,v=.07){if(!mus)return;if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}
+function togMusic(){mus=!mus;document.getElementById('mBtn1').classList.toggle('on',mus);document.getElementById('mBtn2').classList.toggle('on',mus);if(mus){tone(523,.3,.12);let c=Array.of(261.6,329.6,392,493.8,523.2),s=0;amb=setInterval(()=>tone(c[s++%5],1.8,.035),2100);}else clearInterval(amb);}
+
+function openHome(){document.getElementById('gameScr').classList.remove('active');document.getElementById('homeScr').classList.add('active');renderHome();}
+function openGame(seed){document.getElementById('homeScr').classList.remove('active');document.getElementById('gameScr').classList.add('active');init(seed);}
+function startNewBattle(){document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s);}
+function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v);}else alert('Введите 4 цифры от 1000 до 9999');}
+
+function renderHome(){
+  document.getElementById('hLvl').textContent='LEVEL '+lvl;
+  document.getElementById('hFill').style.width=Math.max(10,wins/3*100)+'%';
+  document.getElementById('dayTag').textContent=todayStr;
+  let hr=new Date().getHours();
+  let rivals=Array.of({name:'Алина К.',lvl:4,pts:140+hr*28,me:false},{name:'Максим_S',lvl:3,pts:90+hr*22,me:false},{name:'Соня Луна',lvl:2,pts:60+hr*15,me:false},{name:'Дарья В.',lvl:2,pts:30+hr*9,me:false},{name:'Артём',lvl:1,pts:hr*5,me:false},{name:myName,lvl:lvl,pts:pts,me:true}).sort((a,b)=>b.pts-a.pts);
+  let list=document.getElementById('lbList');list.innerHTML='';
+  rivals.forEach((p,idx)=>{let r=document.createElement('div');r.className='lb-row'+(p.me?' me':'');let rc=idx===0?' top1':idx===1?' top2':idx===2?' top3':'';r.innerHTML='<div class="lb-left"><div class="rank'+rc+'">'+(idx+1)+'</div><div><div class="pname">'+p.name+'</div><div class="plvl">Level '+p.lvl+'</div></div></div><div class="ppts">'+p.pts+' ★</div>';if(p.me)r.onclick=()=>{let n=prompt('Введите ваше имя для турнира:',myName);if(n&&n.trim()){myName=n.trim();localStorage.setItem('sd_name',myName);renderHome();}};list.appendChild(r);});
+}
+
+function updateLimits(){document.querySelectorAll('.heart').forEach((h,i)=>h.classList.toggle('lost',i>=3-mistakes));document.getElementById('hBadge').textContent=hintsLeft;document.getElementById('hBtn').classList.toggle('disabled',hintsLeft<=0);}
+
+function init(seed){
+  mistakes=0;hintsLeft=3;updateLimits();
+  battleSeed=seed;
+  currentSeed=seed||Math.floor(1000+Math.random()*9000);
+  let rnd=seededRng(currentSeed);
+  let n=Array.from({length:9},(_,i)=>i+1).sort(()=>rnd()-.5);
+  sol=ROWS.map(r=>r.split('').map(x=>n[Number(x)-1]));
+  brd=Array(81).fill(0);fix=Array(81).fill(false);nts=Array.from({length:81},()=>Array());hist=Array();
+  let emptyCnt=battleSeed?30:Math.min(18+lvl*4,50);
+  let emp=new Set(Array.from({length:81},(_,i)=>i).sort(()=>rnd()-.5).slice(0,emptyCnt));
+  for(let i=0;i<81;i++){let r=Math.floor(i/9),c=i%9;if(!emp.has(i)){brd[i]=sol[r][c];fix[i]=true;}}
+  t0=Date.now();
+  document.getElementById('lTitle').textContent=battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl);
+  document.getElementById('cFill').style.width=Math.max(10,wins/3*100)+'%';
+  draw();
+}
+
+function draw(){let b=document.getElementById('board');b.innerHTML='';let sr=Math.floor(sel/9),sc=sel%9,sb=Math.floor(sr/3)*3+Math.floor(sc/3),sv=brd[sel],cnt=Array(10).fill(0);for(let i=0;i<81;i++){let r=Math.floor(i/9),c=i%9,box=Math.floor(r/3)*3+Math.floor(c/3),v=brd[i];if(v)cnt[v]++;let d=document.createElement('div');d.className='cell'+(c==2||c==5?' br':'')+(r==2||r==5?' bb':'')+(fix[i]?' fix':'');if(i==sel)d.classList.add('sel');else if(v&&v==sv)d.classList.add('same');else if(r==sr||c==sc||box==sb)d.classList.add('rel');if(v){d.textContent=v;if(!fix[i]&&v!=sol[r][c])d.classList.add('err');}else if(nts[i].length){let g=document.createElement('div');g.className='notes';for(let k=1;k<=9;k++){let s=document.createElement('span');s.textContent=nts[i].includes(k)?k:'';g.appendChild(s);}d.appendChild(g);}d.onclick=()=>{sel=i;tone(440,.06,.04);draw();};b.appendChild(d);}document.querySelectorAll('.nbtn').forEach((btn,k)=>btn.classList.toggle('done',cnt[k+1]>=9));}
+function put(v){if(fix[sel]||mistakes>=3)return;let r=Math.floor(sel/9),c=sel%9;hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel])});if(nMode){brd[sel]=0;let p=nts[sel].indexOf(v);p>-1?nts[sel].splice(p,1):nts[sel].push(v);tone(587,.08,.05);}else{nts[sel]=Array();brd[sel]=v;if(v===sol[r][c])tone(659,.15,.08);else{tone(200,.25,.1);mistakes++;updateLimits();if(mistakes>=3){draw();setTimeout(()=>document.getElementById('loseM').classList.add('show'),250);return;}}}draw();win();}
+function erase(){if(!fix[sel]){hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel])});brd[sel]=0;nts[sel]=Array();tone(330,.08,.05);draw();}}
+function undo(){if(hist.length){let l=hist.pop();brd[l.i]=l.v;nts[l.i]=l.n;sel=l.i;tone(392,.08,.05);draw();}}
+function togNote(){nMode=!nMode;document.getElementById('nBtn').classList.toggle('on',nMode);tone(523,.08,.05);}
+function hint(){if(hintsLeft<=0)return;let e=Array();for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])e.push(i);if(!e.length)return;hintsLeft--;updateLimits();let t=e.includes(sel)?sel:e.at(0);sel=t;brd[t]=sol[Math.floor(t/9)][t%9];nts[t]=Array();tone(784,.25,.09);draw();win();}
+
+function win(){
+  for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])return;
+  let sec=Math.floor((Date.now()-t0)/1000),add=Math.max(50,200-Math.floor(sec/3)-mistakes*20);
+  let tStr=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
+  let ptsLabel='';
+  if(battleSeed){
+    if(playedBattles.includes(String(battleSeed))){
+      add=0;
+      ptsLabel='0 ★ (повтор батла)';
+    }else{
+      add+=50;
+      playedBattles.push(String(battleSeed));
+      localStorage.setItem('sd_b',playedBattles.join(','));
+      ptsLabel='+'+add+' ★ (бонус дуэли!)';
+    }
+  }else{
+    ptsLabel='+'+add+' ★ ('+(pts+add)+')';
+  }
+  pts+=add;wins++;let txt='Пройдено '+wins+' из 3 до следующего уровня';
+  if(wins>=3){lvl++;wins=0;txt='Уровень повышен! Теперь LEVEL '+lvl;}
+  localStorage.setItem('sd_l',lvl);localStorage.setItem('sd_w',wins);localStorage.setItem('sd_p',pts);
+  tone(523,.15,.1);setTimeout(()=>tone(659,.15,.1),120);setTimeout(()=>tone(784,.3,.1),240);
+  document.getElementById('sTime').textContent=tStr;
+  document.getElementById('sPts').textContent=ptsLabel;
+  document.getElementById('wBadge').textContent=battleSeed?('БАТЛ #'+battleSeed+' ПРОЙДЕН'):('LEVEL '+lvl);
+  document.getElementById('pHint').textContent=txt;
+  document.getElementById('shareBtn').textContent='Скопировать вызов другу (#'+currentSeed+')';
+  lastWinText='⚔ Вызов в Aesthetic Sudoku! Поле #'+currentSeed+'\nМоё время: '+tStr+' | Ошибок: '+mistakes+'/3 | Баллы: '+add+' ★\nВведи код '+currentSeed+' в разделе «Батл с другом» и попробуй быстрее!';
+  document.getElementById('winM').classList.add('show');
+  setTimeout(()=>document.getElementById('mFill').style.width=(wins==0?100:wins/3*100)+'%',150);
+}
+
+function copyChallenge(){
+  if(navigator.clipboard)navigator.clipboard.writeText(lastWinText);
+  document.getElementById('shareBtn').textContent='✓ Скопировано! Отправьте другу';
+}
+renderHome();
+</script>
+</body>
+</html>
