@@ -4,14 +4,19 @@
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#F6F4FA",
-  "theme_color": "#F6F4FA",
-  "orientation": "portrait",
+  "theme_color": "#8A76C4",
   "icons": [
     {
-      "src": "./icon.png",
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
