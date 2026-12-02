@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Aesthetic Sudoku</title>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+
 <style>
 @import url('https://googleapis.com');
 :root{--bg:#F6F4FA;--card:#FFF;--l1:#EAE5F5;--l2:#C5B9E2;--acc:#8A76C4;--sel:#DFD6F5;--rel:#F1EEF9;--txt:#3A3153;--mut:#8E84A8;--err:#E0637C;}
@@ -83,6 +87,7 @@ html,body{width:100%;height:100%;background:#E8E3F2;display:flex;justify-content
 .code-input{width:100%;padding:12px;border-radius:14px;border:1.5px solid var(--l2);background:var(--bg);font-size:20px;font-weight:800;text-align:center;letter-spacing:4px;color:var(--txt);margin:10px 0;outline:none;}
 </style>
 </head>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}</script>
 
   <body>
 <div class="phone">
