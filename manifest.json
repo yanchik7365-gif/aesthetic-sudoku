@@ -3,8 +3,8 @@
   "short_name": "Sudoku",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#F6F4FA",
-  "theme_color": "#8A76C4",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "icon.png",
