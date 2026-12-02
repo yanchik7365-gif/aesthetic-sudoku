@@ -205,7 +205,8 @@ let myName=localStorage.getItem('sd_name')||('Игрок #'+myId);
 
 async function syncOnline(){
   try{
-    await fetch(SB_URL+'/rest/v1/players',{
+  await fetch(SB_URL+'/rest/v1/players?on_conflict=id',{
+
       method:'POST',
     headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
 
