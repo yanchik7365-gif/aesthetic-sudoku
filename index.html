@@ -350,23 +350,46 @@ async function renderHome(){
     list.appendChild(r);
   });
 }
+function getRankInfo(l){
+  if(l<=15)return{name:'Новичок',empty:Math.min(21+Math.floor(l*0.5),28),req:2};
+  if(l<=50)return{name:'Любитель',empty:Math.min(29+Math.floor((l-15)*0.22),36),req:3};
+  if(l<=120)return{name:'Профи',empty:Math.min(37+Math.floor((l-50)*0.12),45),req:3};
+  if(l<200)return{name:'Мастер',empty:Math.min(46+Math.floor((l-120)*0.08),52),req:3};
+  return{name:'Эксперт',empty:Math.min(53+Math.floor((l-200)*0.05),56),req:3};
+}
 
-      function updateLimits(){document.querySelectorAll('.heart').forEach((h,i)=>h.classList.toggle('lost',i>=3-mistakes));document.getElementById('hBadge').textContent=hintsLeft;document.getElementById('hBtn').classList.toggle('disabled',hintsLeft<=0);}
+function buildGrid(rnd){
+  let d=Array.from({length:9},(_,i)=>i+1).sort(()=>rnd()-.5);
+  let g=ROWS.map(r=>r.split('').map(x=>d[Number(x)-1]));
+  for(let b=0;b<3;b++){
+    let ord=Array.of(0,1,2).sort(()=>rnd()-.5);
+    let cp=Array.of(g[b*3+ord[0]],g[b*3+ord[1]],g[b*3+ord[2]]);
+    g[b*3]=cp[0];g[b*3+1]=cp[1];g[b*3+2]=cp[2];
+  }
+  for(let b=0;b<3;b++){
+    let ord=Array.of(0,1,2).sort(()=>rnd()-.5);
+    for(let r=0;r<9;r++){
+      let c0=g[r][b*3+ord[0]],c1=g[r][b*3+ord[1]],c2=g[r][b*3+ord[2]];
+      g[r][b*3]=c0;g[r][b*3+1]=c1;g[r][b*3+2]=c2;
+    }
+  }
+  return g;
+}
 
 function init(seed){
   mistakes=0;hintsLeft=3;elapsedBefore=0;updateLimits();
   battleSeed=seed;
   currentSeed=seed||Math.floor(1000+Math.random()*9000);
   let rnd=seededRng(currentSeed);
-  let n=Array.from({length:9},(_,i)=>i+1).sort(()=>rnd()-.5);
-  sol=ROWS.map(r=>r.split('').map(x=>n[Number(x)-1]));
+  sol=buildGrid(rnd);
   brd=Array(81).fill(0);fix=Array(81).fill(false);nts=Array.from({length:81},()=>Array());hist=Array();
-  let emptyCnt=battleSeed?30:Math.min(18+lvl*4,50);
+  let rk=getRankInfo(lvl);
+  let emptyCnt=battleSeed?32:rk.empty;
   let emp=new Set(Array.from({length:81},(_,i)=>i).sort(()=>rnd()-.5).slice(0,emptyCnt));
   for(let i=0;i<81;i++){let r=Math.floor(i/9),c=i%9;if(!emp.has(i)){brd[i]=sol[r][c];fix[i]=true;}}
   t0=Date.now();
-  document.getElementById('lTitle').textContent=battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl);
-  document.getElementById('cFill').style.width=Math.max(10,wins/3*100)+'%';
+  document.getElementById('lTitle').textContent=battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+rk.name);
+  document.getElementById('cFill').style.width=Math.max(10,wins/rk.req*100)+'%';
   saveActiveGame();draw();
 }
 
@@ -387,7 +410,7 @@ async function win(){
     localStorage.setItem('sd_wday',todayStr);
   }
   let sec=elapsedBefore+Math.floor((Date.now()-t0)/1000);
-  let basePts=Math.max(50,200-Math.floor(sec/3)-mistakes*20);
+  let basePts=Math.max(50,200-Math.floor(sec/3)-mistakes*20)+Math.min(lvl,200);
   let bonusMult=1+Math.min(streak,5)*0.1;
   let add=Math.round(basePts*bonusMult);
   let tStr=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
@@ -399,20 +422,23 @@ async function win(){
       add+=50;playedBattles.push(String(battleSeed));localStorage.setItem('sd_b',playedBattles.join(','));ptsLabel='+'+add+' ★ (бонус дуэли!)';
     }
   }else{ptsLabel='+'+add+' ★ (🔥×'+bonusMult.toFixed(1)+')';}
-  pts+=add;wins++;let txt='Пройдено '+wins+' из 3 до следующего уровня';
-  if(wins>=3){lvl++;wins=0;txt='Уровень повышен! Теперь LEVEL '+lvl;}
+  pts+=add;wins++;
+  let rk=getRankInfo(lvl);
+  let txt='Пройдено '+wins+' из '+rk.req+' до следующего уровня';
+  if(wins>=rk.req){lvl++;wins=0;rk=getRankInfo(lvl);txt='Новый уровень: LEVEL '+lvl+' ('+rk.name+')!';}
   localStorage.setItem('sd_l',lvl);localStorage.setItem('sd_w',wins);localStorage.setItem('sd_p',pts);
   syncOnline();
   tone(523,.15,.1);setTimeout(()=>tone(659,.15,.1),120);setTimeout(()=>tone(784,.3,.1),240);
   document.getElementById('sTime').textContent=tStr;
   document.getElementById('sPts').textContent=ptsLabel;
-  document.getElementById('wBadge').textContent=battleSeed?('БАТЛ #'+battleSeed+' ПРОЙДЕН'):('LEVEL '+lvl+' • 🔥 '+streak+' ДН.');
+  document.getElementById('wBadge').textContent=battleSeed?('БАТЛ #'+battleSeed+' ПРОЙДЕН'):('LEVEL '+lvl+' • '+rk.name.toUpperCase());
   document.getElementById('pHint').textContent=txt;
   document.getElementById('shareBtn').textContent='Скопировать вызов другу (#'+currentSeed+')';
   lastWinText='⚔ Вызов в Aesthetic Sudoku! Поле #'+currentSeed+'\nМоё время: '+tStr+' | Ошибок: '+mistakes+'/3 | Баллы: '+add+' ★\nВведи код '+currentSeed+' в разделе «Батл с другом» и попробуй быстрее!';
   document.getElementById('winM').classList.add('show');
-  setTimeout(()=>document.getElementById('mFill').style.width=(wins==0?100:wins/3*100)+'%',150);
+  setTimeout(()=>document.getElementById('mFill').style.width=(wins==0?100:wins/rk.req*100)+'%',150);
 }
+      
 
 function copyChallenge(){
   if(navigator.clipboard)navigator.clipboard.writeText(lastWinText);
