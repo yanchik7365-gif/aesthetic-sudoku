@@ -215,13 +215,14 @@ async function syncOnline(){
 
 async function fetchLeaderboard(){
   try{
-    let res=await fetch(SB_URL+'/rest/v1/players?day=eq.'+encodeURIComponent(todayStr)+'&order=pts.desc&limit=50',{
+    let res=await fetch(SB_URL+'/rest/v1/players?order=pts.desc&limit=100',{
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
     });
     if(res.ok)return await res.json();
   }catch(e){}
   return null;
 }
+      
 
 function copyMyId(){
   if(navigator.clipboard)navigator.clipboard.writeText(myId);
@@ -303,6 +304,8 @@ async function renderHome(){
   if(!rows)rows=Array.of({id:myId,name:myName,lvl:lvl,pts:pts});
   if(!rows.some(x=>x.id===myId))rows.push({id:myId,name:myName,lvl:lvl,pts:pts});
   if(curTab==='friends')rows=rows.filter(x=>x.id===myId||friendsList.includes(x.id));
+  else rows=rows.filter(x=>x.day===todayStr||x.id===myId);
+
   rows.sort((a,b)=>b.pts-a.pts);
   list.innerHTML='';
   if(curTab==='friends'&&rows.length===1){
