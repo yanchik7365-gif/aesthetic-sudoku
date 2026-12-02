@@ -187,12 +187,8 @@ html,body{width:100%;height:100%;background:#E8E3F2;display:flex;justify-content
     </div>
   </div>
 </div>
-
-    <script>
-const SB_URL="https://"+"zzdkazytzvpptawhwlek"+".supabase.co";
-
-const SB_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6ZGthenl0enZwcHRhd2h3bGVrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxOTk2OTksImV4cCI6MjExMTc3NTY5OX0.0uOJxdZk_GXtSTfvkVN_PY_jnB66cqNvb1S-rtinQss";
-
+<script>
+const FB_URL="https://"+"aesthetic-sudoku-default-rtdb"+".europe-west1.firebasedatabase.app";
 const ROWS=["534678912","672195348","198342567","859761423","426853791","713924856","961537284","287419635","345286179"];
 let sol=[],brd=[],fix=[],nts=[],hist=[],sel=40,nMode=false,elapsedBefore=0,t0=Date.now(),ctx=null,mus=false,amb=null,mistakes=0,hintsLeft=3;
 let currentSeed=1000,battleSeed=null,lastWinText='',curTab='all';
@@ -204,32 +200,28 @@ let lvl=Number(localStorage.getItem('sd_l'))||1,wins=Number(localStorage.getItem
 let playedBattles=(localStorage.getItem('sd_b')||'').split(',').filter(Boolean);
 let friendsList=(localStorage.getItem('sd_fr')||'').split(',').filter(Boolean);
 let myName=localStorage.getItem('sd_name')||('Игрок #'+myId);
+
 async function syncOnline(){
   try{
-    let res=await fetch(SB_URL+'/rest/v1/players?on_conflict=id',{
-      method:'POST',
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+    await fetch(FB_URL+'/players/'+myId+'.json',{
+      method:'PUT',
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr})
     });
-    if(!res.ok)alert('Ошибка Supabase: '+res.status+' '+(await res.text()));
-  }catch(e){alert('Ошибка сети: '+e.message);}
+  }catch(e){}
 }
-
 
 async function fetchLeaderboard(){
   try{
-    let res=await fetch(SB_URL+'/rest/v1/players?order=pts.desc&limit=100',{
-     headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
-
-    });
-    if(res.ok)return await res.json();
+    let res=await fetch(FB_URL+'/players.json');
+    if(res.ok){
+      let data=await res.json();
+      return data?Object.values(data):Array();
+    }
   }catch(e){}
   return null;
 }
-
-
-
-      
+   
 
 function copyMyId(){
   if(navigator.clipboard)navigator.clipboard.writeText(myId);
