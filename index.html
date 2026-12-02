@@ -210,14 +210,16 @@ async function syncOnline(){
       headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
       body:JSON.stringify({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr})
     });
-    if(!res.ok)alert('Ошибка базы: '+res.status+' '+(await res.text()));
-  }catch(e){alert('Нет связи с базой: '+e.message);}
+    if(!res.ok)alert('Ошибка Supabase: '+res.status+' '+(await res.text()));
+  }catch(e){alert('Ошибка сети: '+e.message);}
 }
+
 
 async function fetchLeaderboard(){
   try{
     let res=await fetch(SB_URL+'/rest/v1/players?order=pts.desc&limit=100',{
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+     headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+
     });
     if(res.ok)return await res.json();
   }catch(e){}
