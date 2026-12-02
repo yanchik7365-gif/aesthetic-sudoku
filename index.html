@@ -207,7 +207,8 @@ async function syncOnline(){
   try{
     await fetch(SB_URL+'/rest/v1/players',{
       method:'POST',
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+    headers:{'apikey':SB_KEY,'Content-Type':'application/json','Prefer':'resolution=merge-duplicates'},
+
       body:JSON.stringify({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr})
     });
   }catch(e){}
@@ -216,7 +217,8 @@ async function syncOnline(){
 async function fetchLeaderboard(){
   try{
     let res=await fetch(SB_URL+'/rest/v1/players?order=pts.desc&limit=100',{
-      headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY}
+     headers:{'apikey':SB_KEY}
+
     });
     if(res.ok)return await res.json();
   }catch(e){}
