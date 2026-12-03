@@ -461,6 +461,19 @@ function addFriend(){
   }else alert('Введите корректный 4-значный ID друга');
 }
 
+function getSaveKey(bSeed,dKey){
+  if(dKey)return 'sd_sav_day_'+dKey;
+  if(bSeed)return 'sd_sav_bat';
+  return 'sd_sav_norm';
+}
+function saveActiveGame(){
+  let curElapsed=elapsedBefore+Math.floor((Date.now()-t0)/1000);
+  let state={sol:sol,brd:brd,fix:fix,nts:nts,mistakes:mistakes,hintsLeft:hintsLeft,currentSeed:currentSeed,battleSeed:battleSeed,dailyKey:dailyKey,elapsed:curElapsed};
+  localStorage.setItem(getSaveKey(battleSeed,dailyKey),JSON.stringify(state));
+}
+function clearSavedGame(){localStorage.removeItem(getSaveKey(battleSeed,dailyKey));}
+function hasSavedKey(k){return Boolean(localStorage.getItem(k));}
+
 function dateToSeed(dKey){let h=0;for(let i=0;i<dKey.length;i++)h=(h*31+dKey.charCodeAt(i))%90000+10000;return h;}
 function playTodayDaily(){openGame(dateToSeed(todayKey),todayKey);}
 
@@ -474,16 +487,18 @@ function renderCal(){
   for(let day=1;day<=daysInMonth;day++){
     let dKey=calYear+'-'+String(calMonth+1).padStart(2,'0')+'-'+String(day).padStart(2,'0');
     let isDone=dailyDone.includes(dKey);
+    let isInProg=!isDone&&hasSavedKey('sd_sav_day_'+dKey);
     if(isDone)doneCount++;
     let isFuture=new Date(calYear,calMonth,day)>new Date(nowD.getFullYear(),nowD.getMonth(),nowD.getDate());
     let cell=document.createElement('div');
-    cell.className='cal-day'+(isDone?' done':'')+(dKey===todayKey?' today':'')+(isFuture?' future':'');
+    cell.className='cal-day'+(isDone?' done':'')+(dKey===todayKey||isInProg?' today':'')+(isFuture?' future':'');
     cell.textContent=day;
     cell.onclick=()=>{document.getElementById('calM').classList.remove('show');openGame(dateToSeed(dKey),dKey);};
     grid.appendChild(cell);
   }
   document.getElementById('calProgress').textContent='Пройдено '+doneCount+' из '+daysInMonth+' дней';
 }
+
 function openAch(){
   let baseAch=Array.of(
     {id:'sniper',name:'Снайпер',desc:'Решить судоку без единой ошибки'},
@@ -506,45 +521,62 @@ function openAch(){
   });
   document.getElementById('achM').classList.add('show');
 }
-
-function saveActiveGame(){
-  let curElapsed=elapsedBefore+Math.floor((Date.now()-t0)/1000);
-  let state={sol:sol,brd:brd,fix:fix,nts:nts,mistakes:mistakes,hintsLeft:hintsLeft,currentSeed:currentSeed,battleSeed:battleSeed,dailyKey:dailyKey,elapsed:curElapsed};
-  localStorage.setItem('sd_saved',JSON.stringify(state));
-}
-function clearSavedGame(){localStorage.removeItem('sd_saved');}
-function hasSavedGame(){return Boolean(localStorage.getItem('sd_saved'));}
 function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
 function tone(f,d=.15,v=.07){if(!mus)return;if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}
 function togMusic(){mus=!mus;Array.of('mBtn1','mBtn2','mBtn3').forEach(id=>{let el=document.getElementById(id);if(el)el.classList.toggle('on',mus);});if(mus){tone(523,.3,.12);let c=Array.of(261.6,329.6,392,493.8,523.2),s=0;amb=setInterval(()=>tone(c[s++%5],1.8,.035),2100);}else clearInterval(amb);}
 
 function openHome(){
-  if(document.getElementById('gameScr').classList.contains('active')&&hasSavedGame())saveActiveGame();
+  if(document.getElementById('gameScr').classList.contains('active')&&sol.length)saveActiveGame();
   showMainTab(activeMainTab);
 }
 
-function resumeOrNew(){
+function tryLoadSave(sKey){
+  let raw=localStorage.getItem(sKey);
+  if(!raw)return false;
+  try{
+    let st=JSON.parse(raw);
+    sol=st.sol;brd=st.brd;fix=st.fix;nts=st.nts;mistakes=st.mistakes;hintsLeft=st.hintsLeft;
+    currentSeed=st.currentSeed;battleSeed=st.battleSeed;dailyKey=st.dailyKey||null;elapsedBefore=st.elapsed||0;hist=Array();
+    let rk=getRankInfo(lvl);
+    t0=Date.now();updateLimits();
+    document.getElementById('lTitle').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+rk.name));
+    document.getElementById('cFill').style.width=Math.max(10,wins/rk.req*100)+'%';
+    draw();return true;
+  }catch(e){localStorage.removeItem(sKey);return false;}
+}
+
+function resumeOrNew(){openGame(null,null);}
+
+function openGame(seed,dKey){
   document.getElementById('homeScr').classList.remove('active');
   document.getElementById('socialScr').classList.remove('active');
   document.getElementById('gameScr').classList.add('active');
-  let raw=localStorage.getItem('sd_saved');
+  let sKey=getSaveKey(seed,dKey);
+  if(sKey==='sd_sav_bat'&&seed){
+    let raw=localStorage.getItem(sKey);
+    if(raw){try{if(JSON.parse(raw).battleSeed===seed&&tryLoadSave(sKey))return;}catch(e){}}
+  }else if(tryLoadSave(sKey))return;
+  init(seed,dKey);
+}
+
+function openBattleModal(){
+  let m=document.getElementById('battleM');
+  let oldBtn=document.getElementById('resBatBtn');
+  if(oldBtn)oldBtn.remove();
+  let raw=localStorage.getItem('sd_sav_bat');
   if(raw){
     try{
       let st=JSON.parse(raw);
-      sol=st.sol;brd=st.brd;fix=st.fix;nts=st.nts;mistakes=st.mistakes;hintsLeft=st.hintsLeft;
-      currentSeed=st.currentSeed;battleSeed=st.battleSeed;dailyKey=st.dailyKey||null;elapsedBefore=st.elapsed||0;hist=Array();
-      let rk=getRankInfo(lvl);
-      t0=Date.now();updateLimits();
-      document.getElementById('lTitle').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+rk.name));
-      document.getElementById('cFill').style.width=Math.max(10,wins/rk.req*100)+'%';
-      draw();return;
-    }catch(e){clearSavedGame();}
+      let b=document.createElement('button');
+      b.id='resBatBtn';b.className='play-btn';b.style.marginTop='12px';
+      b.textContent='Продолжить батл #'+st.battleSeed;
+      b.onclick=()=>{m.classList.remove('show');openGame(st.battleSeed,null);};
+      m.querySelector('.wcard').insertBefore(b,m.querySelector('.play-btn'));
+    }catch(e){}
   }
-  init(null,null);
+  m.classList.add('show');
 }
-
-function openGame(seed,dKey){document.getElementById('homeScr').classList.remove('active');document.getElementById('socialScr').classList.remove('active');document.getElementById('gameScr').classList.add('active');init(seed,dKey);}
-function startNewBattle(){document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null);}
+function startNewBattle(){localStorage.removeItem('sd_sav_bat');document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null);}
 function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v,null);}else alert('Введите 4 цифры от 1000 до 9999');}
 function renderHome(){
   let rk=getRankInfo(lvl);
@@ -552,10 +584,11 @@ function renderHome(){
   document.getElementById('hLvl').textContent='LEVEL '+lvl+' • '+rk.name;
   document.getElementById('streakNum').textContent=streak+' дн.';
   document.getElementById('hFill').style.width=Math.max(10,wins/rk.req*100)+'%';
-  document.getElementById('mainPlayBtn').textContent=hasSavedGame()?'Продолжить игру':'Играть';
+  document.getElementById('mainPlayBtn').textContent=hasSavedKey('sd_sav_norm')?'Продолжить игру':'Играть';
   let isTodayDone=dailyDone.includes(todayKey);
-  document.getElementById('dailySub').textContent=isTodayDone?'✓ Сегодня пройдено! Загляни в календарь':'Бонус ×2 ★ за прохождение сегодня';
-  document.getElementById('dailyPlayBtn').textContent=isTodayDone?'Ещё раз':'Играть';
+  let isTodaySaved=hasSavedKey('sd_sav_day_'+todayKey);
+  document.getElementById('dailySub').textContent=isTodayDone?'✓ Сегодня пройдено! Загляни в календарь':(isTodaySaved?'Есть начатая партия за сегодня':'Бонус ×2 ★ за прохождение сегодня');
+  document.getElementById('dailyPlayBtn').textContent=isTodaySaved?'Продолжить':(isTodayDone?'Ещё раз':'Играть');
   let totAch=unlockedAch.length+veteranMonths.length;
   document.getElementById('achBtnTxt').textContent='Достижения ('+totAch+' открыто)';
 }
@@ -563,6 +596,12 @@ function renderHome(){
 async function renderSocial(){
   document.getElementById('myIdPill2').textContent='Ваш ID: #'+myId;
   document.getElementById('dayTag').textContent=todayStr;
+  let bBtn=document.querySelector('#socialScr .battle-btn');
+  if(bBtn){
+    bBtn.onclick=openBattleModal;
+    let span=bBtn.querySelector('span');
+    if(span)span.textContent=hasSavedKey('sd_sav_bat')?'Батл с другом (есть активный)':'Батл с другом';
+  }
   let list=document.getElementById('lbList');
   list.innerHTML='<div style="text-align:center;color:var(--mut);font-size:12px;padding:14px">Загрузка рейтинга...</div>';
   await syncOnline();
@@ -606,7 +645,6 @@ function init(seed,dKey){
   document.getElementById('cFill').style.width=Math.max(10,wins/rk.req*100)+'%';
   saveActiveGame();draw();
 }
-
 function draw(){let b=document.getElementById('board');b.innerHTML='';let sr=Math.floor(sel/9),sc=sel%9,sb=Math.floor(sr/3)*3+Math.floor(sc/3),sv=brd[sel],cnt=Array(10).fill(0);for(let i=0;i<81;i++){let r=Math.floor(i/9),c=i%9,box=Math.floor(r/3)*3+Math.floor(c/3),v=brd[i];if(v)cnt[v]++;let d=document.createElement('div');d.className='cell'+(c==2||c==5?' br':'')+(r==2||r==5?' bb':'')+(fix[i]?' fix':'');if(i==sel)d.classList.add('sel');else if(v&&v==sv)d.classList.add('same');else if(r==sr||c==sc||box==sb)d.classList.add('rel');if(v){d.textContent=v;if(!fix[i]&&v!=sol[r][c])d.classList.add('err');}else if(nts[i].length){let g=document.createElement('div');g.className='notes';for(let k=1;k<=9;k++){let s=document.createElement('span');s.textContent=nts[i].includes(k)?k:'';g.appendChild(s);}d.appendChild(g);}d.onclick=()=>{sel=i;tone(440,.06,.04);draw();};b.appendChild(d);}document.querySelectorAll('.nbtn').forEach((btn,k)=>btn.classList.toggle('done',cnt[k+1]>=9));}
 function put(v){if(fix[sel]||mistakes>=3)return;let r=Math.floor(sel/9),c=sel%9;hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel])});if(nMode){brd[sel]=0;let p=nts[sel].indexOf(v);p>-1?nts[sel].splice(p,1):nts[sel].push(v);tone(587,.08,.05);}else{nts[sel]=Array();brd[sel]=v;if(v===sol[r][c])tone(659,.15,.08);else{tone(200,.25,.1);mistakes++;updateLimits();if(mistakes>=3){clearSavedGame();draw();setTimeout(()=>document.getElementById('loseM').classList.add('show'),250);return;}}}saveActiveGame();draw();win();}
 function erase(){if(!fix[sel]){hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel])});brd[sel]=0;nts[sel]=Array();tone(330,.08,.05);saveActiveGame();draw();}}
