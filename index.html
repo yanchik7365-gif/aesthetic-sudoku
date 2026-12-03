@@ -646,11 +646,46 @@ function init(seed,dKey,df){
   saveActiveGame();draw();
 }
 function draw(){let b=document.getElementById('board');b.innerHTML='';let sr=Math.floor(sel/9),sc=sel%9,sb=Math.floor(sr/3)*3+Math.floor(sc/3),sv=brd[sel],cnt=Array(10).fill(0);for(let i=0;i<81;i++){let r=Math.floor(i/9),c=i%9,box=Math.floor(r/3)*3+Math.floor(c/3),v=brd[i];if(v)cnt[v]++;let d=document.createElement('div');d.className='cell'+(c==2||c==5?' br':'')+(r==2||r==5?' bb':'')+(fix[i]?' fix':'');if(i==sel)d.classList.add('sel');else if(v&&v==sv)d.classList.add('same');else if(r==sr||c==sc||box==sb)d.classList.add('rel');if(v){d.textContent=v;if(!fix[i]&&v!=sol[r][c])d.classList.add('err');}else if(nts[i].length){let g=document.createElement('div');g.className='notes';for(let k=1;k<=9;k++){let s=document.createElement('span');s.textContent=nts[i].includes(k)?k:'';g.appendChild(s);}d.appendChild(g);}d.onclick=()=>{sel=i;tone(440,.06,.04);draw();};b.appendChild(d);}document.querySelectorAll('.nbtn').forEach((btn,k)=>btn.classList.toggle('done',cnt[k+1]>=9));}
-function put(v){if(fix[sel]||mistakes>=3)return;let r=Math.floor(sel/9),c=sel%9;hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel])});if(nMode){brd[sel]=0;let p=nts[sel].indexOf(v);p>-1?nts[sel].splice(p,1):nts[sel].push(v);tone(587,.08,.05);}else{nts[sel]=Array();brd[sel]=v;if(v===sol[r][c])tone(659,.15,.08);else{tone(200,.25,.1);mistakes++;updateLimits();if(mistakes>=3){clearSavedGame();draw();setTimeout(()=>document.getElementById('loseM').classList.add('show'),250);return;}}}saveActiveGame();draw();win();}
-function erase(){if(!fix[sel]){hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel])});brd[sel]=0;nts[sel]=Array();tone(330,.08,.05);saveActiveGame();draw();}}
-function undo(){if(hist.length){let l=hist.pop();brd[l.i]=l.v;nts[l.i]=l.n;sel=l.i;tone(392,.08,.05);saveActiveGame();draw();}}
+function canPlaceNote(idx,v){
+  let r=Math.floor(idx/9),c=idx%9,br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+  for(let k=0;k<9;k++){
+    if(brd[r*9+k]===v||brd[k*9+c]===v)return false;
+    let rr=br+Math.floor(k/3),cc=bc+(k%3);
+    if(brd[rr*9+cc]===v)return false;
+  }
+  return true;
+}
+
+function cleanNotesAround(idx,v){
+  let r=Math.floor(idx/9),c=idx%9,br=Math.floor(r/3)*3,bc=Math.floor(c/3)*3;
+  for(let k=0;k<9;k++){
+    Array.of(r*9+k,k*9+c,(br+Math.floor(k/3))*9+bc+(k%3)).forEach(pos=>{
+      let p=nts[pos].indexOf(v);
+      if(p>-1)nts[pos].splice(p,1);
+    });
+  }
+}
+
+function put(v){
+  if(fix[sel]||mistakes>=3)return;
+  let r=Math.floor(sel/9),c=sel%9;
+  if(nMode){
+    if(brd[sel]!==0||!canPlaceNote(sel,v)){tone(180,.1,.05);return;}
+    hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel]),allN:nts.map(x=>Array.from(x))});
+    let p=nts[sel].indexOf(v);p>-1?nts[sel].splice(p,1):nts[sel].push(v);tone(587,.08,.05);
+  }else{
+    hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel]),allN:nts.map(x=>Array.from(x))});
+    nts[sel]=Array();brd[sel]=v;
+    if(v===sol[r][c]){cleanNotesAround(sel,v);tone(659,.15,.08);}
+    else{tone(200,.25,.1);mistakes++;updateLimits();if(mistakes>=3){clearSavedGame();draw();setTimeout(()=>document.getElementById('loseM').classList.add('show'),250);return;}}
+  }
+  saveActiveGame();draw();win();
+}
+function erase(){if(!fix[sel]){hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel]),allN:nts.map(x=>Array.from(x))});brd[sel]=0;nts[sel]=Array();tone(330,.08,.05);saveActiveGame();draw();}}
+function undo(){if(hist.length){let l=hist.pop();brd[l.i]=l.v;if(l.allN)nts=l.allN;else nts[l.i]=l.n;sel=l.i;tone(392,.08,.05);saveActiveGame();draw();}}
 function togNote(){nMode=!nMode;document.getElementById('nBtn').classList.toggle('on',nMode);tone(523,.08,.05);}
-function hint(){if(hintsLeft<=0)return;let e=Array();for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])e.push(i);if(!e.length)return;hintsLeft--;updateLimits();let t=e.includes(sel)?sel:e.at(0);sel=t;brd[t]=sol[Math.floor(t/9)][t%9];nts[t]=Array();tone(784,.25,.09);saveActiveGame();draw();win();}
+function hint(){if(hintsLeft<=0)return;let e=Array();for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])e.push(i);if(!e.length)return;hintsLeft--;updateLimits();let t=e.includes(sel)?sel:e.at(0);sel=t;let val=sol[Math.floor(t/9)][t%9];brd[t]=val;nts[t]=Array();cleanNotesAround(t,val);tone(784,.25,.09);saveActiveGame();draw();win();}
+
 async function win(){
   for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])return;
   clearSavedGame();
