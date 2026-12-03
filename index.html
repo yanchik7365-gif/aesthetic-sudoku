@@ -35,6 +35,8 @@ svg.ico-sm{width:14px;height:14px;}
 .cbtn.on{background:var(--acc);color:#fff;}
 .cbtn.disabled{opacity:.4;pointer-events:none;}
 .badge{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:10px;font-weight:800;display:flex;justify-content:center;align-items:center;}
+</style>
+<style>
 .card{background:var(--card);border-radius:20px;padding:13px 16px;margin:0 auto;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.05);flex-shrink:0;}
 .lvl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
 .lvl-t{font-size:16px;font-weight:800;letter-spacing:.6px;color:var(--txt);text-align:center;}
@@ -58,9 +60,6 @@ svg.ico-sm{width:14px;height:14px;}
 .nav-bar{display:flex;background:var(--card);padding:5px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.06);flex-shrink:0;gap:6px;}
 .nav-btn{flex:1;padding:9px;border:none;border-radius:13px;background:transparent;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;transition:.2s;}
 .nav-btn.active{background:var(--sel);color:var(--acc);}
-</style>
-</head>
-<style>
 .lb-card{background:var(--card);border-radius:22px;padding:13px;flex:1;min-height:0;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.05);overflow:hidden;}
 .lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;}
 .lb-title{font-size:15px;font-weight:800;color:var(--txt);}
@@ -80,6 +79,8 @@ svg.ico-sm{width:14px;height:14px;}
 .pname{font-size:13px;font-weight:700;color:var(--txt);}
 .plvl{font-size:10px;color:var(--mut);}
 .ppts{font-size:13px;font-weight:800;color:var(--acc);}
+</style>
+<style>
 .diff-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
 .diff-btn{width:100%;padding:12px 14px;border-radius:15px;border:1.5px solid var(--l2);background:var(--bg);display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.15s;}
 .diff-btn:active{transform:scale(.98);background:var(--sel);}
@@ -129,6 +130,7 @@ svg.ico-sm{width:14px;height:14px;}
 .ach-name{font-size:13px;font-weight:800;color:var(--txt);}
 .ach-desc{font-size:11px;color:var(--mut);}
 </style>
+</head>
 <body>
 <div class="phone">
   <div class="screen active" id="homeScr">
@@ -163,7 +165,7 @@ svg.ico-sm{width:14px;height:14px;}
           <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span>Судоку дня</span>
         </div>
-        <div class="daily-sub" id="dailySub">Бонус ×2 ★ за прохождение</div>
+        <div class="daily-sub" id="dailySub">Награда: ровно 200 ★ за сегодня</div>
       </div>
       <div class="daily-btns">
         <button class="mini-btn sec" onclick="openCal()">Календарь</button>
@@ -172,7 +174,7 @@ svg.ico-sm{width:14px;height:14px;}
     </div>
 
     <div class="menu-stack">
-      <button class="play-btn" id="mainPlayBtn" onclick="openDiffModal()">Играть</button>
+      <button class="play-btn" id="mainPlayBtn" onclick="openDiffModal()">Выбрать сложность</button>
       <button class="battle-btn" onclick="openAch()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         <span id="achBtnTxt">Коллекция достижений</span>
@@ -202,7 +204,7 @@ svg.ico-sm{width:14px;height:14px;}
 
     <div class="lb-card">
       <div class="lb-head">
-        <span class="lb-title" id="lbMainTitle">Рейтинг лиги</span>
+        <span class="lb-title" id="lbMainTitle">Бронзовая лига</span>
         <span class="lb-tag" id="dayTag">Онлайн</span>
       </div>
       <div class="tabs">
@@ -305,7 +307,7 @@ svg.ico-sm{width:14px;height:14px;}
       <div style="font-size:22px;font-weight:800;color:var(--txt)">Прекрасно решено!</div>
       <div class="sgrid">
         <div class="sbox"><div style="font-size:18px;font-weight:800;color:var(--txt)" id="sTime">00:00</div><div style="font-size:12px;color:var(--mut)">Время</div></div>
-        <div class="sbox"><div style="font-size:18px;font-weight:800;color:var(--txt)" id="sPts">+150 ★</div><div style="font-size:12px;color:var(--mut)">Баллы дня</div></div>
+        <div class="sbox"><div style="font-size:18px;font-weight:800;color:var(--txt)" id="sPts">+100 ★</div><div style="font-size:12px;color:var(--mut)">Баллы дня</div></div>
       </div>
       <div class="cap"><div class="cap-f" id="mFill" style="width:0%"></div></div>
       <div style="font-size:12px;color:var(--mut);margin-top:8px" id="pHint"></div>
@@ -388,7 +390,6 @@ function getLeague(l){
   if(l<=150)return{id:'diam',name:'Алмазная лига'};
   return{id:'obs',name:'Обсидиановая лига'};
 }
-
 function unlockAch(code){if(!unlockedAch.includes(code)){unlockedAch.push(code);localStorage.setItem('sd_ach',unlockedAch.join(','));}}
 function nextTheme(){themeIdx=(themeIdx+1)%THEMES.length;localStorage.setItem('sd_theme',themeIdx);applyTheme();tone(587,.1,.06);}
 function countSolutions(g,limit){
@@ -490,13 +491,12 @@ function openDiffModal(){
     let d=DIFFS[k];
     let hasSav=hasSavedKey('sd_sav_df_'+k);
     let btn=document.createElement('button');btn.className='diff-btn';
-    btn.innerHTML='<div class="diff-left"><div class="diff-name">'+d.name+'</div><div class="diff-sub">'+d.desc+' • бонус ×'+d.mult.toFixed(1)+' ★</div></div><div class="diff-tag">'+(hasSav?'Продолжить':'Новая игра')+'</div>';
+    btn.innerHTML='<div class="diff-left"><div class="diff-name">'+d.name+'</div><div class="diff-sub">'+d.desc+' • '+Math.round(100*d.mult)+' ★</div></div><div class="diff-tag">'+(hasSav?'Продолжить':'Новая игра')+'</div>';
     btn.onclick=()=>{document.getElementById('diffM').classList.remove('show');openGame(null,null,k);};
     list.appendChild(btn);
   });
   document.getElementById('diffM').classList.add('show');
 }
-
 function dateToSeed(dKey){let h=0;for(let i=0;i<dKey.length;i++)h=(h*31+dKey.charCodeAt(i))%90000+10000;return h;}
 function playTodayDaily(){openGame(dateToSeed(todayKey),todayKey,'med');}
 function openCal(){calYear=nowD.getFullYear();calMonth=nowD.getMonth();renderCal();document.getElementById('calM').classList.add('show');}
@@ -520,7 +520,6 @@ function renderCal(){
   }
   document.getElementById('calProgress').textContent='Пройдено '+doneCount+' из '+daysInMonth+' дней';
 }
-
 function openAch(){
   let baseAch=Array.of(
     {id:'sniper',name:'Снайпер',desc:'Решить судоку без единой ошибки'},
@@ -543,11 +542,10 @@ function openAch(){
   });
   document.getElementById('achM').classList.add('show');
 }
-  function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
+function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
 function tone(f,d=.15,v=.07){if(!mus)return;if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}
 function togMusic(){mus=!mus;Array.of('mBtn1','mBtn2','mBtn3').forEach(id=>{let el=document.getElementById(id);if(el)el.classList.toggle('on',mus);});if(mus){tone(523,.3,.12);let c=Array.of(261.6,329.6,392,493.8,523.2),s=0;amb=setInterval(()=>tone(c[s++%5],1.8,.035),2100);}else clearInterval(amb);}
 function openHome(){if(document.getElementById('gameScr').classList.contains('active')&&sol.length)saveActiveGame();showMainTab(activeMainTab);}
-
 function tryLoadSave(sKey){
   let raw=localStorage.getItem(sKey);
   if(!raw)return false;
@@ -561,7 +559,6 @@ function tryLoadSave(sKey){
     draw();return true;
   }catch(e){localStorage.removeItem(sKey);return false;}
 }
-
 function openGame(seed,dKey,df){
   document.getElementById('homeScr').classList.remove('active');
   document.getElementById('socialScr').classList.remove('active');
@@ -574,7 +571,6 @@ function openGame(seed,dKey,df){
   }else if(tryLoadSave(sKey))return;
   init(seed,dKey,curDiff);
 }
-
 function openBattleModal(){
   let btn=document.getElementById('resBatBtn');
   let raw=localStorage.getItem('sd_sav_bat');
@@ -582,13 +578,9 @@ function openBattleModal(){
   else btn.style.display='none';
   document.getElementById('battleM').classList.add('show');
 }
-function resumeSavedBattle(){
-  let raw=localStorage.getItem('sd_sav_bat');
-  if(raw){try{let st=JSON.parse(raw);document.getElementById('battleM').classList.remove('show');openGame(st.battleSeed,null,'med');}catch(e){}}
-}
+function resumeSavedBattle(){let raw=localStorage.getItem('sd_sav_bat');if(raw){try{let st=JSON.parse(raw);document.getElementById('battleM').classList.remove('show');openGame(st.battleSeed,null,'med');}catch(e){}}}
 function startNewBattle(){localStorage.removeItem('sd_sav_bat');document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null,'med');}
 function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v,null,'med');}else alert('Введите 4 цифры от 1000 до 9999');}
-
 function renderHome(){
   let lg=getLeague(lvl);
   document.getElementById('myIdPill').textContent='Ваш ID: #'+myId;
@@ -606,7 +598,6 @@ function renderHome(){
   let totAch=unlockedAch.length+veteranMonths.length;
   document.getElementById('achBtnTxt').textContent='Достижения ('+totAch+' открыто)';
 }
-
 async function renderSocial(){
   let lg=getLeague(lvl);
   document.getElementById('myIdPill2').textContent='Ваш ID: #'+myId;
@@ -639,9 +630,7 @@ async function renderSocial(){
     list.appendChild(r);
   });
 }
-
 function updateLimits(){document.querySelectorAll('.heart').forEach((h,i)=>h.classList.toggle('lost',i>=3-mistakes));document.getElementById('hBadge').textContent=hintsLeft;document.getElementById('hBtn').classList.toggle('disabled',hintsLeft<=0);}
-
 function init(seed,dKey,df){
   mistakes=0;hintsLeft=3;elapsedBefore=0;updateLimits();
   battleSeed=seed;dailyKey=dKey||null;curDiff=df||curDiff||'easy';
@@ -669,25 +658,18 @@ async function win(){
   if(mistakes===0)unlockAch('sniper');
   if(sec<60)unlockAch('flash');
   if(hintsLeft===3)unlockAch('pure');
-  if(lastWinDay!==todayStr){
-    streak=(lastWinDay===yesterdayStr)?streak+1:1;
-    lastWinDay=todayStr;localStorage.setItem('sd_strk',streak);localStorage.setItem('sd_wday',todayStr);
-  }
+  if(lastWinDay!==todayStr){streak=(lastWinDay===yesterdayStr)?streak+1:1;lastWinDay=todayStr;localStorage.setItem('sd_strk',streak);localStorage.setItem('sd_wday',todayStr);}
   if(streak>=7)unlockAch('fire7');
-
   let tStr=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
   let add=0,ptsLabel='';
-
   if(dailyKey){
     if(dailyDone.includes(dailyKey)){add=0;ptsLabel='0 ★ (уже пройдено)';}
     else{
       add=(dailyKey===todayKey)?200:100;
       dailyDone.push(dailyKey);localStorage.setItem('sd_daily',dailyDone.join(','));
       ptsLabel='+'+add+' ★ (Судоку дня!)';
-      let ym=dailyKey.slice(0,7);
-      let p=ym.split('-'),dMax=new Date(Number(p[0]),Number(p[1]),0).getDate();
-      let cntM=dailyDone.filter(x=>x.startsWith(ym)).length;
-      if(cntM>=dMax&&!veteranMonths.includes(ym)){veteranMonths.push(ym);localStorage.setItem('sd_vet',veteranMonths.join(','));}
+      let ym=dailyKey.slice(0,7),p=ym.split('-'),dMax=new Date(Number(p[0]),Number(p[1]),0).getDate();
+      if(dailyDone.filter(x=>x.startsWith(ym)).length>=dMax&&!veteranMonths.includes(ym)){veteranMonths.push(ym);localStorage.setItem('sd_vet',veteranMonths.join(','));}
     }
   }else if(battleSeed){
     if(playedBattles.includes(String(battleSeed))){add=0;ptsLabel='0 ★ (повтор батла)';}
@@ -696,19 +678,13 @@ async function win(){
       battleWins++;localStorage.setItem('sd_bw',battleWins);if(battleWins>=5)unlockAch('duelist');
       ptsLabel='+150 ★ (бонус дуэли!)';
     }
-  }else{
-    add=Math.round(100*DIFFS[curDiff].mult);
-    ptsLabel='+'+add+' ★ ('+DIFFS[curDiff].name+' ×'+DIFFS[curDiff].mult.toFixed(1)+')';
-  }
-
+  }else{add=Math.round(100*DIFFS[curDiff].mult);ptsLabel='+'+add+' ★ ('+DIFFS[curDiff].name+' ×'+DIFFS[curDiff].mult.toFixed(1)+')';}
   pts+=add;totalSolved++;
   let oldLg=getLeague(lvl).id;
-  lvl=Math.floor(totalSolved/3)+1;
-  wins=totalSolved%3;
+  lvl=Math.floor(totalSolved/3)+1;wins=totalSolved%3;
   let newLg=getLeague(lvl);
   let txt='Всего пройдено: '+totalSolved+' • До LEVEL '+(lvl+1)+': '+(3-wins)+' побед';
   if(wins===0)txt='Новый уровень: LEVEL '+lvl+(newLg.id!==oldLg?(' • '+newLg.name+'!'):'!');
-
   localStorage.setItem('sd_tot',totalSolved);localStorage.setItem('sd_l',lvl);localStorage.setItem('sd_w',wins);localStorage.setItem('sd_p',pts);
   syncOnline();
   tone(523,.15,.1);setTimeout(()=>tone(659,.15,.1),120);setTimeout(()=>tone(784,.3,.1),240);
@@ -721,11 +697,7 @@ async function win(){
   document.getElementById('winM').classList.add('show');
   setTimeout(()=>document.getElementById('mFill').style.width=(wins==0?100:wins/3*100)+'%',150);
 }
-
-function copyChallenge(){
-  if(navigator.clipboard)navigator.clipboard.writeText(lastWinText);
-  document.getElementById('shareBtn').textContent='✓ Скопировано! Отправьте другу';
-}
+function copyChallenge(){if(navigator.clipboard)navigator.clipboard.writeText(lastWinText);document.getElementById('shareBtn').textContent='✓ Скопировано! Отправьте другу';}
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 renderHome();
 </script>
