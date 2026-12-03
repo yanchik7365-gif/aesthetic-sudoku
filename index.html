@@ -200,9 +200,9 @@ svg.ico-sm{width:14px;height:14px;}
       <div class="lb-list" id="lbList"></div>
     </div>
 
-    <button class="battle-btn" onclick="document.getElementById('battleM').classList.add('show')">
+    <button class="battle-btn" id="openBatBtn" onclick="openBattleModal()">
       <svg class="ico" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>
-      <span>Батл с другом</span>
+      <span id="openBatTxt">Батл с другом</span>
     </button>
 
     <div class="nav-bar">
@@ -268,7 +268,8 @@ svg.ico-sm{width:14px;height:14px;}
       <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:4px">ДУЭЛЬ ДЛЯ ЛЮБОГО УРОВНЯ</div>
       <div style="font-size:21px;font-weight:800;color:var(--txt)">Батл с другом</div>
       <div style="font-size:13px;color:var(--mut);margin-top:6px">Одинаковое поле для двоих, даже если у вас разные уровни.</div>
-      <button class="play-btn" style="margin-top:16px" onclick="startNewBattle()">Создать новое поле батла</button>
+      <button class="play-btn" id="resBatBtn" style="display:none;margin-top:14px" onclick="resumeSavedBattle()">Продолжить батл</button>
+      <button class="play-btn" style="margin-top:10px" onclick="startNewBattle()">Создать новое поле батла</button>
       <div style="font-size:12px;color:var(--mut);margin-top:14px">Или введите 4-значный код поля от друга:</div>
       <input class="code-input" id="seedInp" maxlength="4" placeholder="1234" inputmode="numeric">
       <button class="battle-btn" onclick="joinBattle()">Принять вызов по коду</button>
@@ -344,13 +345,7 @@ let unlockedAch=(localStorage.getItem('sd_ach')||'').split(',').filter(Boolean);
 let veteranMonths=(localStorage.getItem('sd_vet')||'').split(',').filter(Boolean);
 let myName=localStorage.getItem('sd_name')||('Игрок #'+myId);
 
-function unlockAch(code){
-  if(!unlockedAch.includes(code)){
-    unlockedAch.push(code);
-    localStorage.setItem('sd_ach',unlockedAch.join(','));
-  }
-}
-
+function unlockAch(code){if(!unlockedAch.includes(code)){unlockedAch.push(code);localStorage.setItem('sd_ach',unlockedAch.join(','));}}
 function getRankInfo(l){
   if(l<=15)return{name:'Новичок',empty:Math.min(21+Math.floor(l*0.5),28),req:2};
   if(l<=50)return{name:'Любитель',empty:Math.min(29+Math.floor((l-15)*0.22),36),req:3};
@@ -358,7 +353,6 @@ function getRankInfo(l){
   if(l<200)return{name:'Мастер',empty:Math.min(46+Math.floor((l-120)*0.08),52),req:3};
   return{name:'Эксперт',empty:Math.min(53+Math.floor((l-200)*0.05),56),req:3};
 }
-
 function nextTheme(){themeIdx=(themeIdx+1)%THEMES.length;localStorage.setItem('sd_theme',themeIdx);applyTheme();tone(587,.1,.06);}
 function countSolutions(g,limit){
   let idx=g.indexOf(0);
@@ -371,12 +365,7 @@ function countSolutions(g,limit){
       let rr=br+Math.floor(k/3),cc=bc+(k%3);
       if(g[rr*9+cc]===num){ok=false;break;}
     }
-    if(ok){
-      g[idx]=num;
-      cnt+=countSolutions(g,limit-cnt);
-      g[idx]=0;
-      if(cnt>=limit)return cnt;
-    }
+    if(ok){g[idx]=num;cnt+=countSolutions(g,limit-cnt);g[idx]=0;if(cnt>=limit)return cnt;}
   }
   return cnt;
 }
@@ -412,29 +401,19 @@ function buildUniquePuzzle(rnd,targetEmpty){
 
 async function syncOnline(){
   try{
-    await fetch(FB_URL+'/players/'+myId+'.json',{
-      method:'PUT',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr,strk:streak})
-    });
+    await fetch(FB_URL+'/players/'+myId+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr,strk:streak})});
   }catch(e){}
 }
-
 async function fetchLeaderboard(){
-  try{
-    let res=await fetch(FB_URL+'/players.json');
-    if(res.ok){let data=await res.json();return data?Object.values(data):Array();}
-  }catch(e){}
+  try{let res=await fetch(FB_URL+'/players.json');if(res.ok){let data=await res.json();return data?Object.values(data):Array();}}catch(e){}
   return null;
 }
-
 function copyMyId(){
   if(navigator.clipboard)navigator.clipboard.writeText(myId);
   document.getElementById('myIdPill').textContent='✓ #'+myId;
   document.getElementById('myIdPill2').textContent='✓ #'+myId;
   setTimeout(()=>{document.getElementById('myIdPill').textContent='Ваш ID: #'+myId;document.getElementById('myIdPill2').textContent='Ваш ID: #'+myId;},1800);
 }
-
 function showMainTab(tab){
   activeMainTab=tab;
   document.getElementById('gameScr').classList.remove('active');
@@ -442,7 +421,6 @@ function showMainTab(tab){
   document.getElementById('socialScr').classList.toggle('active',tab==='social');
   if(tab==='social')renderSocial();else renderHome();
 }
-
 function switchTab(t){
   curTab=t;
   document.getElementById('tabAll').classList.toggle('active',t==='all');
@@ -450,7 +428,6 @@ function switchTab(t){
   document.getElementById('addFrBtn').style.display=t==='friends'?'block':'none';
   renderSocial();
 }
-
 function addFriend(){
   let fid=prompt('Введите 4-значный ID друга:');
   if(!fid)return;
@@ -460,12 +437,7 @@ function addFriend(){
     renderSocial();
   }else alert('Введите корректный 4-значный ID друга');
 }
-
-function getSaveKey(bSeed,dKey){
-  if(dKey)return 'sd_sav_day_'+dKey;
-  if(bSeed)return 'sd_sav_bat';
-  return 'sd_sav_norm';
-}
+function getSaveKey(bSeed,dKey){if(dKey)return 'sd_sav_day_'+dKey;if(bSeed)return 'sd_sav_bat';return 'sd_sav_norm';}
 function saveActiveGame(){
   let curElapsed=elapsedBefore+Math.floor((Date.now()-t0)/1000);
   let state={sol:sol,brd:brd,fix:fix,nts:nts,mistakes:mistakes,hintsLeft:hintsLeft,currentSeed:currentSeed,battleSeed:battleSeed,dailyKey:dailyKey,elapsed:curElapsed};
@@ -473,10 +445,8 @@ function saveActiveGame(){
 }
 function clearSavedGame(){localStorage.removeItem(getSaveKey(battleSeed,dailyKey));}
 function hasSavedKey(k){return Boolean(localStorage.getItem(k));}
-
 function dateToSeed(dKey){let h=0;for(let i=0;i<dKey.length;i++)h=(h*31+dKey.charCodeAt(i))%90000+10000;return h;}
 function playTodayDaily(){openGame(dateToSeed(todayKey),todayKey);}
-
 function openCal(){calYear=nowD.getFullYear();calMonth=nowD.getMonth();renderCal();document.getElementById('calM').classList.add('show');}
 function shiftMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCal();}
 function renderCal(){
@@ -521,14 +491,11 @@ function openAch(){
   });
   document.getElementById('achM').classList.add('show');
 }
+
 function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
 function tone(f,d=.15,v=.07){if(!mus)return;if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}
 function togMusic(){mus=!mus;Array.of('mBtn1','mBtn2','mBtn3').forEach(id=>{let el=document.getElementById(id);if(el)el.classList.toggle('on',mus);});if(mus){tone(523,.3,.12);let c=Array.of(261.6,329.6,392,493.8,523.2),s=0;amb=setInterval(()=>tone(c[s++%5],1.8,.035),2100);}else clearInterval(amb);}
-
-function openHome(){
-  if(document.getElementById('gameScr').classList.contains('active')&&sol.length)saveActiveGame();
-  showMainTab(activeMainTab);
-}
+function openHome(){if(document.getElementById('gameScr').classList.contains('active')&&sol.length)saveActiveGame();showMainTab(activeMainTab);}
 
 function tryLoadSave(sKey){
   let raw=localStorage.getItem(sKey);
@@ -546,7 +513,6 @@ function tryLoadSave(sKey){
 }
 
 function resumeOrNew(){openGame(null,null);}
-
 function openGame(seed,dKey){
   document.getElementById('homeScr').classList.remove('active');
   document.getElementById('socialScr').classList.remove('active');
@@ -558,23 +524,16 @@ function openGame(seed,dKey){
   }else if(tryLoadSave(sKey))return;
   init(seed,dKey);
 }
-
 function openBattleModal(){
-  let m=document.getElementById('battleM');
-  let oldBtn=document.getElementById('resBatBtn');
-  if(oldBtn)oldBtn.remove();
+  let btn=document.getElementById('resBatBtn');
   let raw=localStorage.getItem('sd_sav_bat');
-  if(raw){
-    try{
-      let st=JSON.parse(raw);
-      let b=document.createElement('button');
-      b.id='resBatBtn';b.className='play-btn';b.style.marginTop='12px';
-      b.textContent='Продолжить батл #'+st.battleSeed;
-      b.onclick=()=>{m.classList.remove('show');openGame(st.battleSeed,null);};
-      m.querySelector('.wcard').insertBefore(b,m.querySelector('.play-btn'));
-    }catch(e){}
-  }
-  m.classList.add('show');
+  if(raw){try{let st=JSON.parse(raw);btn.style.display='flex';btn.textContent='Продолжить батл #'+st.battleSeed;}catch(e){btn.style.display='none';}}
+  else btn.style.display='none';
+  document.getElementById('battleM').classList.add('show');
+}
+function resumeSavedBattle(){
+  let raw=localStorage.getItem('sd_sav_bat');
+  if(raw){try{let st=JSON.parse(raw);document.getElementById('battleM').classList.remove('show');openGame(st.battleSeed,null);}catch(e){}}
 }
 function startNewBattle(){localStorage.removeItem('sd_sav_bat');document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null);}
 function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v,null);}else alert('Введите 4 цифры от 1000 до 9999');}
@@ -596,12 +555,7 @@ function renderHome(){
 async function renderSocial(){
   document.getElementById('myIdPill2').textContent='Ваш ID: #'+myId;
   document.getElementById('dayTag').textContent=todayStr;
-  let bBtn=document.querySelector('#socialScr .battle-btn');
-  if(bBtn){
-    bBtn.onclick=openBattleModal;
-    let span=bBtn.querySelector('span');
-    if(span)span.textContent=hasSavedKey('sd_sav_bat')?'Батл с другом (есть активный)':'Батл с другом';
-  }
+  document.getElementById('openBatTxt').textContent=hasSavedKey('sd_sav_bat')?'Батл с другом (есть активный)':'Батл с другом';
   let list=document.getElementById('lbList');
   list.innerHTML='<div style="text-align:center;color:var(--mut);font-size:12px;padding:14px">Загрузка рейтинга...</div>';
   await syncOnline();
@@ -651,7 +605,6 @@ function erase(){if(!fix[sel]){hist.push({i:sel,v:brd[sel],n:Array.from(nts[sel]
 function undo(){if(hist.length){let l=hist.pop();brd[l.i]=l.v;nts[l.i]=l.n;sel=l.i;tone(392,.08,.05);saveActiveGame();draw();}}
 function togNote(){nMode=!nMode;document.getElementById('nBtn').classList.toggle('on',nMode);tone(523,.08,.05);}
 function hint(){if(hintsLeft<=0)return;let e=Array();for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])e.push(i);if(!e.length)return;hintsLeft--;updateLimits();let t=e.includes(sel)?sel:e.at(0);sel=t;brd[t]=sol[Math.floor(t/9)][t%9];nts[t]=Array();tone(784,.25,.09);saveActiveGame();draw();win();}
-
 async function win(){
   for(let i=0;i<81;i++)if(brd[i]!=sol[Math.floor(i/9)][i%9])return;
   clearSavedGame();
