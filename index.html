@@ -36,8 +36,9 @@ svg.ico-sm{width:14px;height:14px;}
 .cbtn.disabled{opacity:.4;pointer-events:none;}
 .badge{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:10px;font-weight:800;display:flex;justify-content:center;align-items:center;}
 .card{background:var(--card);border-radius:20px;padding:13px 16px;margin:0 auto;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.05);flex-shrink:0;}
-.lvl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.lvl-t{font-size:16px;font-weight:800;letter-spacing:.8px;color:var(--txt);text-align:center;}
+.lvl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.lvl-t{font-size:16px;font-weight:800;letter-spacing:.6px;color:var(--txt);text-align:center;}
+.league-sub{font-size:11px;font-weight:700;color:var(--acc);margin-bottom:7px;display:flex;justify-content:space-between;}
 .streak-pill{display:flex;align-items:center;gap:4px;background:var(--rel);color:var(--acc);font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;}
 .cap{width:100%;height:8px;background:var(--l1);border-radius:99px;overflow:hidden;}
 .cap-f{height:100%;width:15%;background:var(--acc);border-radius:99px;transition:width .8s ease;}
@@ -57,12 +58,15 @@ svg.ico-sm{width:14px;height:14px;}
 .nav-bar{display:flex;background:var(--card);padding:5px;border-radius:18px;box-shadow:0 4px 16px rgba(0,0,0,.06);flex-shrink:0;gap:6px;}
 .nav-btn{flex:1;padding:9px;border:none;border-radius:13px;background:transparent;color:var(--mut);font-size:12px;font-weight:800;cursor:pointer;display:flex;justify-content:center;align-items:center;gap:6px;transition:.2s;}
 .nav-btn.active{background:var(--sel);color:var(--acc);}
+</style>
+</head>
+<style>
 .lb-card{background:var(--card);border-radius:22px;padding:13px;flex:1;min-height:0;display:flex;flex-direction:column;box-shadow:0 8px 24px rgba(0,0,0,.05);overflow:hidden;}
 .lb-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-shrink:0;}
 .lb-title{font-size:15px;font-weight:800;color:var(--txt);}
 .lb-tag{font-size:11px;font-weight:700;color:var(--acc);background:var(--rel);padding:3px 9px;border-radius:99px;}
 .tabs{display:flex;background:var(--bg);padding:3px;border-radius:12px;margin-bottom:8px;flex-shrink:0;}
-.tab{flex:1;padding:6px;border:none;border-radius:9px;background:transparent;font-size:12px;font-weight:800;color:var(--mut);cursor:pointer;}
+.tab{flex:1;padding:6px 4px;border:none;border-radius:9px;background:transparent;font-size:11px;font-weight:800;color:var(--mut);cursor:pointer;}
 .tab.active{background:var(--card);color:var(--acc);box-shadow:0 2px 6px rgba(0,0,0,.06);}
 .add-fr-btn{width:100%;padding:8px;border-radius:11px;border:1.5px dashed var(--l2);background:var(--rel);color:var(--acc);font-size:12px;font-weight:800;cursor:pointer;margin-bottom:8px;flex-shrink:0;}
 .lb-list{display:flex;flex-direction:column;gap:6px;overflow-y:auto;padding-right:2px;}
@@ -76,9 +80,13 @@ svg.ico-sm{width:14px;height:14px;}
 .pname{font-size:13px;font-weight:700;color:var(--txt);}
 .plvl{font-size:10px;color:var(--mut);}
 .ppts{font-size:13px;font-weight:800;color:var(--acc);}
-</style>
-</head>
-<style>
+.diff-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.diff-btn{width:100%;padding:12px 14px;border-radius:15px;border:1.5px solid var(--l2);background:var(--bg);display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:.15s;}
+.diff-btn:active{transform:scale(.98);background:var(--sel);}
+.diff-left{text-align:left;}
+.diff-name{font-size:14px;font-weight:800;color:var(--txt);}
+.diff-sub{font-size:11px;color:var(--mut);}
+.diff-tag{font-size:11px;font-weight:800;color:var(--acc);background:var(--card);padding:4px 10px;border-radius:99px;}
 .board-area{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;width:100%;}
 .bwrap{background:var(--card);border-radius:20px;padding:7px;box-shadow:0 10px 28px rgba(0,0,0,.06);aspect-ratio:1/1;height:100%;max-height:100%;max-width:100%;width:auto;}
 @media(max-aspect-ratio:3/4){.bwrap{width:100%;height:auto;}}
@@ -136,11 +144,15 @@ svg.ico-sm{width:14px;height:14px;}
 
     <div class="card">
       <div class="lvl-head">
-        <div class="lvl-t" id="hLvl">LEVEL 1 • Новичок</div>
+        <div class="lvl-t" id="hLvl">LEVEL 1</div>
         <div class="streak-pill" id="streakPill">
           <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
           <span id="streakNum">0 дн.</span>
         </div>
+      </div>
+      <div class="league-sub">
+        <span id="hLeague">Бронзовая лига</span>
+        <span id="hTotalWins">Пройдено: 0</span>
       </div>
       <div class="cap"><div class="cap-f" id="hFill"></div></div>
     </div>
@@ -160,7 +172,7 @@ svg.ico-sm{width:14px;height:14px;}
     </div>
 
     <div class="menu-stack">
-      <button class="play-btn" id="mainPlayBtn" onclick="resumeOrNew()">Играть</button>
+      <button class="play-btn" id="mainPlayBtn" onclick="openDiffModal()">Играть</button>
       <button class="battle-btn" onclick="openAch()">
         <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         <span id="achBtnTxt">Коллекция достижений</span>
@@ -178,6 +190,7 @@ svg.ico-sm{width:14px;height:14px;}
       </button>
     </div>
   </div>
+
   <div class="screen" id="socialScr">
     <div class="top">
       <div class="id-pill" id="myIdPill2" onclick="copyMyId()">Ваш ID: #0000</div>
@@ -189,11 +202,12 @@ svg.ico-sm{width:14px;height:14px;}
 
     <div class="lb-card">
       <div class="lb-head">
-        <span class="lb-title">Рейтинг дня</span>
+        <span class="lb-title" id="lbMainTitle">Рейтинг лиги</span>
         <span class="lb-tag" id="dayTag">Онлайн</span>
       </div>
       <div class="tabs">
-        <button class="tab active" id="tabAll" onclick="switchTab('all')">Все игроки</button>
+        <button class="tab active" id="tabLeague" onclick="switchTab('league')">Моя лига</button>
+        <button class="tab" id="tabAll" onclick="switchTab('all')">Все игроки</button>
         <button class="tab" id="tabFr" onclick="switchTab('friends')">Друзья</button>
       </div>
       <button class="add-fr-btn" id="addFrBtn" style="display:none" onclick="addFriend()">+ Добавить друга по 4-значному ID</button>
@@ -216,7 +230,6 @@ svg.ico-sm{width:14px;height:14px;}
       </button>
     </div>
   </div>
-
   <div class="screen" id="gameScr">
     <div class="top">
       <button class="cbtn" onclick="openHome()">←</button>
@@ -224,7 +237,7 @@ svg.ico-sm{width:14px;height:14px;}
       <button class="cbtn" id="mBtn2" onclick="togMusic()">♪</button>
     </div>
     <div class="card" style="width:84%;margin:0 auto;padding:8px 14px;text-align:center">
-      <div class="lvl-t" id="lTitle" style="margin-bottom:5px;font-size:15px">LEVEL 1 • Новичок</div>
+      <div class="lvl-t" id="lTitle" style="margin-bottom:5px;font-size:15px">LEVEL 1 • Лёгкий</div>
       <div class="cap"><div class="cap-f" id="cFill"></div></div>
     </div>
     <div class="board-area"><div class="bwrap"><div class="board" id="board"></div></div></div>
@@ -237,6 +250,15 @@ svg.ico-sm{width:14px;height:14px;}
     <div class="pad">
       <div class="row"><button class="nbtn" onclick="put(1)">1</button><button class="nbtn" onclick="put(2)">2</button><button class="nbtn" onclick="put(3)">3</button><button class="nbtn" onclick="put(4)">4</button><button class="nbtn" onclick="put(5)">5</button></div>
       <div class="row"><button class="nbtn" onclick="put(6)">6</button><button class="nbtn" onclick="put(7)">7</button><button class="nbtn" onclick="put(8)">8</button><button class="nbtn" onclick="put(9)">9</button></div>
+    </div>
+  </div>
+
+  <div class="modal" id="diffM">
+    <div class="wcard">
+      <div style="font-size:12px;font-weight:800;color:var(--acc)">СВОБОДНЫЙ ВЫБОР</div>
+      <div style="font-size:20px;font-weight:800;color:var(--txt);margin-top:2px">Уровень сложности</div>
+      <div class="diff-list" id="diffList"></div>
+      <button class="sec-btn" onclick="document.getElementById('diffM').classList.remove('show')">Закрыть</button>
     </div>
   </div>
 
@@ -288,7 +310,7 @@ svg.ico-sm{width:14px;height:14px;}
       <div class="cap"><div class="cap-f" id="mFill" style="width:0%"></div></div>
       <div style="font-size:12px;color:var(--mut);margin-top:8px" id="pHint"></div>
       <button class="battle-btn" style="margin-top:14px" id="shareBtn" onclick="copyChallenge()">Скопировать вызов другу</button>
-      <button class="play-btn" style="margin-top:8px" onclick="document.getElementById('winM').classList.remove('show');init(null,null)">Следующее судоку</button>
+      <button class="play-btn" style="margin-top:8px" onclick="document.getElementById('winM').classList.remove('show');init(null,null,curDiff)">Следующее судоку</button>
     </div>
   </div>
 
@@ -297,7 +319,7 @@ svg.ico-sm{width:14px;height:14px;}
       <div style="font-size:26px;color:var(--err);margin-bottom:6px">♡ ♡ ♡</div>
       <div style="font-size:22px;font-weight:800;color:var(--txt)">Попытки закончились</div>
       <div style="font-size:13px;color:var(--mut);margin-top:8px">Вы допустили 3 ошибки. Попробуйте ещё раз!</div>
-      <button class="play-btn" style="margin-top:18px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed,dailyKey)">Попробовать снова</button>
+      <button class="play-btn" style="margin-top:18px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed,dailyKey,curDiff)">Попробовать снова</button>
       <button class="sec-btn" onclick="document.getElementById('loseM').classList.remove('show');openHome()">В меню</button>
     </div>
   </div>
@@ -309,9 +331,15 @@ const MONTHS_NOM=Array.of('Январь','Февраль','Март','Апрел
 const MONTHS_GEN=Array.of('января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря');
 const THEMES=Array.of('','t-ice','t-rose','t-grey','t-night');
 const THEME_COLORS=Array.of('#F6F4FA','#E4FEFF','#FAF0F2','#F1F3F6','#1B1F30');
+const DIFFS={
+  easy:{name:'Лёгкий',empty:24,mult:1.0,desc:'Спокойная разминка'},
+  med:{name:'Средний',empty:34,mult:1.3,desc:'Классический баланс'},
+  hard:{name:'Сложный',empty:44,mult:1.7,desc:'Для внимательных'},
+  exp:{name:'Эксперт',empty:52,mult:2.2,desc:'Настоящий вызов'}
+};
+
 let themeIdx=Number(localStorage.getItem('sd_theme'))||0;
 if(themeIdx>=THEMES.length)themeIdx=0;
-
 function applyTheme(){
   THEMES.forEach(c=>{if(c)document.body.classList.remove(c);});
   if(THEMES[themeIdx])document.body.classList.add(THEMES[themeIdx]);
@@ -322,7 +350,7 @@ function applyTheme(){
 applyTheme();
 
 let sol=[],brd=[],fix=[],nts=[],hist=[],sel=40,nMode=false,elapsedBefore=0,t0=Date.now(),ctx=null,mus=false,amb=null,mistakes=0,hintsLeft=3;
-let currentSeed=1000,battleSeed=null,dailyKey=null,lastWinText='',curTab='all',activeMainTab='home';
+let currentSeed=1000,battleSeed=null,dailyKey=null,curDiff='easy',lastWinText='',curTab='league',activeMainTab='home';
 let nowD=new Date();
 let todayKey=nowD.getFullYear()+'-'+String(nowD.getMonth()+1).padStart(2,'0')+'-'+String(nowD.getDate()).padStart(2,'0');
 let todayStr=nowD.toLocaleDateString('ru-RU');
@@ -336,7 +364,14 @@ if(lastWinDay&&lastWinDay!==todayStr&&lastWinDay!==yesterdayStr){streak=0;localS
 
 let myId=localStorage.getItem('sd_uid');
 if(!myId){myId=String(Math.floor(1000+Math.random()*9000));localStorage.setItem('sd_uid',myId);}
-let lvl=Number(localStorage.getItem('sd_l'))||1,wins=Number(localStorage.getItem('sd_w'))||0,pts=Number(localStorage.getItem('sd_p'))||0;
+let totalSolved=Number(localStorage.getItem('sd_tot'))||0;
+let wins=Number(localStorage.getItem('sd_w'))||0;
+let lvl=Number(localStorage.getItem('sd_l'))||1;
+if(totalSolved===0&&lvl>1){totalSolved=(lvl-1)*3+wins;localStorage.setItem('sd_tot',totalSolved);}
+lvl=Math.floor(totalSolved/3)+1;
+wins=totalSolved%3;
+
+let pts=Number(localStorage.getItem('sd_p'))||0;
 let battleWins=Number(localStorage.getItem('sd_bw'))||0;
 let playedBattles=(localStorage.getItem('sd_b')||'').split(',').filter(Boolean);
 let friendsList=(localStorage.getItem('sd_fr')||'').split(',').filter(Boolean);
@@ -345,14 +380,16 @@ let unlockedAch=(localStorage.getItem('sd_ach')||'').split(',').filter(Boolean);
 let veteranMonths=(localStorage.getItem('sd_vet')||'').split(',').filter(Boolean);
 let myName=localStorage.getItem('sd_name')||('Игрок #'+myId);
 
-function unlockAch(code){if(!unlockedAch.includes(code)){unlockedAch.push(code);localStorage.setItem('sd_ach',unlockedAch.join(','));}}
-function getRankInfo(l){
-  if(l<=15)return{name:'Новичок',empty:Math.min(21+Math.floor(l*0.5),28),req:2};
-  if(l<=50)return{name:'Любитель',empty:Math.min(29+Math.floor((l-15)*0.22),36),req:3};
-  if(l<=120)return{name:'Профи',empty:Math.min(37+Math.floor((l-50)*0.12),45),req:3};
-  if(l<200)return{name:'Мастер',empty:Math.min(46+Math.floor((l-120)*0.08),52),req:3};
-  return{name:'Эксперт',empty:Math.min(53+Math.floor((l-200)*0.05),56),req:3};
+function getLeague(l){
+  if(l<=15)return{id:'bronze',name:'Бронзовая лига'};
+  if(l<=40)return{id:'silver',name:'Серебряная лига'};
+  if(l<=70)return{id:'gold',name:'Золотая лига'};
+  if(l<=100)return{id:'plat',name:'Платиновая лига'};
+  if(l<=150)return{id:'diam',name:'Алмазная лига'};
+  return{id:'obs',name:'Обсидиановая лига'};
 }
+
+function unlockAch(code){if(!unlockedAch.includes(code)){unlockedAch.push(code);localStorage.setItem('sd_ach',unlockedAch.join(','));}}
 function nextTheme(){themeIdx=(themeIdx+1)%THEMES.length;localStorage.setItem('sd_theme',themeIdx);applyTheme();tone(587,.1,.06);}
 function countSolutions(g,limit){
   let idx=g.indexOf(0);
@@ -400,8 +437,9 @@ function buildUniquePuzzle(rnd,targetEmpty){
 }
 
 async function syncOnline(){
+  let lg=getLeague(lvl);
   try{
-    await fetch(FB_URL+'/players/'+myId+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr,strk:streak})});
+    await fetch(FB_URL+'/players/'+myId+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:myId,name:myName,lvl:lvl,lg:lg.id,pts:pts,day:todayStr,strk:streak})});
   }catch(e){}
 }
 async function fetchLeaderboard(){
@@ -423,6 +461,7 @@ function showMainTab(tab){
 }
 function switchTab(t){
   curTab=t;
+  document.getElementById('tabLeague').classList.toggle('active',t==='league');
   document.getElementById('tabAll').classList.toggle('active',t==='all');
   document.getElementById('tabFr').classList.toggle('active',t==='friends');
   document.getElementById('addFrBtn').style.display=t==='friends'?'block':'none';
@@ -437,16 +476,29 @@ function addFriend(){
     renderSocial();
   }else alert('Введите корректный 4-значный ID друга');
 }
-function getSaveKey(bSeed,dKey){if(dKey)return 'sd_sav_day_'+dKey;if(bSeed)return 'sd_sav_bat';return 'sd_sav_norm';}
+function getSaveKey(bSeed,dKey,df){if(dKey)return 'sd_sav_day_'+dKey;if(bSeed)return 'sd_sav_bat';return 'sd_sav_df_'+(df||'easy');}
 function saveActiveGame(){
   let curElapsed=elapsedBefore+Math.floor((Date.now()-t0)/1000);
-  let state={sol:sol,brd:brd,fix:fix,nts:nts,mistakes:mistakes,hintsLeft:hintsLeft,currentSeed:currentSeed,battleSeed:battleSeed,dailyKey:dailyKey,elapsed:curElapsed};
-  localStorage.setItem(getSaveKey(battleSeed,dailyKey),JSON.stringify(state));
+  let state={sol:sol,brd:brd,fix:fix,nts:nts,mistakes:mistakes,hintsLeft:hintsLeft,currentSeed:currentSeed,battleSeed:battleSeed,dailyKey:dailyKey,diff:curDiff,elapsed:curElapsed};
+  localStorage.setItem(getSaveKey(battleSeed,dailyKey,curDiff),JSON.stringify(state));
 }
-function clearSavedGame(){localStorage.removeItem(getSaveKey(battleSeed,dailyKey));}
+function clearSavedGame(){localStorage.removeItem(getSaveKey(battleSeed,dailyKey,curDiff));}
 function hasSavedKey(k){return Boolean(localStorage.getItem(k));}
+function openDiffModal(){
+  let list=document.getElementById('diffList');list.innerHTML='';
+  Object.keys(DIFFS).forEach(k=>{
+    let d=DIFFS[k];
+    let hasSav=hasSavedKey('sd_sav_df_'+k);
+    let btn=document.createElement('button');btn.className='diff-btn';
+    btn.innerHTML='<div class="diff-left"><div class="diff-name">'+d.name+'</div><div class="diff-sub">'+d.desc+' • бонус ×'+d.mult.toFixed(1)+' ★</div></div><div class="diff-tag">'+(hasSav?'Продолжить':'Новая игра')+'</div>';
+    btn.onclick=()=>{document.getElementById('diffM').classList.remove('show');openGame(null,null,k);};
+    list.appendChild(btn);
+  });
+  document.getElementById('diffM').classList.add('show');
+}
+
 function dateToSeed(dKey){let h=0;for(let i=0;i<dKey.length;i++)h=(h*31+dKey.charCodeAt(i))%90000+10000;return h;}
-function playTodayDaily(){openGame(dateToSeed(todayKey),todayKey);}
+function playTodayDaily(){openGame(dateToSeed(todayKey),todayKey,'med');}
 function openCal(){calYear=nowD.getFullYear();calMonth=nowD.getMonth();renderCal();document.getElementById('calM').classList.add('show');}
 function shiftMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCal();}
 function renderCal(){
@@ -463,7 +515,7 @@ function renderCal(){
     let cell=document.createElement('div');
     cell.className='cal-day'+(isDone?' done':'')+(dKey===todayKey||isInProg?' today':'')+(isFuture?' future':'');
     cell.textContent=day;
-    cell.onclick=()=>{document.getElementById('calM').classList.remove('show');openGame(dateToSeed(dKey),dKey);};
+    cell.onclick=()=>{document.getElementById('calM').classList.remove('show');openGame(dateToSeed(dKey),dKey,'med');};
     grid.appendChild(cell);
   }
   document.getElementById('calProgress').textContent='Пройдено '+doneCount+' из '+daysInMonth+' дней';
@@ -491,78 +543,38 @@ function openAch(){
   });
   document.getElementById('achM').classList.add('show');
 }
-
-function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
-function tone(f,d=.15,v=.07){if(!mus)return;if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}
-function togMusic(){mus=!mus;Array.of('mBtn1','mBtn2','mBtn3').forEach(id=>{let el=document.getElementById(id);if(el)el.classList.toggle('on',mus);});if(mus){tone(523,.3,.12);let c=Array.of(261.6,329.6,392,493.8,523.2),s=0;amb=setInterval(()=>tone(c[s++%5],1.8,.035),2100);}else clearInterval(amb);}
-function openHome(){if(document.getElementById('gameScr').classList.contains('active')&&sol.length)saveActiveGame();showMainTab(activeMainTab);}
-
-function tryLoadSave(sKey){
-  let raw=localStorage.getItem(sKey);
-  if(!raw)return false;
-  try{
-    let st=JSON.parse(raw);
-    sol=st.sol;brd=st.brd;fix=st.fix;nts=st.nts;mistakes=st.mistakes;hintsLeft=st.hintsLeft;
-    currentSeed=st.currentSeed;battleSeed=st.battleSeed;dailyKey=st.dailyKey||null;elapsedBefore=st.elapsed||0;hist=Array();
-    let rk=getRankInfo(lvl);
-    t0=Date.now();updateLimits();
-    document.getElementById('lTitle').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+rk.name));
-    document.getElementById('cFill').style.width=Math.max(10,wins/rk.req*100)+'%';
-    draw();return true;
-  }catch(e){localStorage.removeItem(sKey);return false;}
-}
-
-function resumeOrNew(){openGame(null,null);}
-function openGame(seed,dKey){
-  document.getElementById('homeScr').classList.remove('active');
-  document.getElementById('socialScr').classList.remove('active');
-  document.getElementById('gameScr').classList.add('active');
-  let sKey=getSaveKey(seed,dKey);
-  if(sKey==='sd_sav_bat'&&seed){
-    let raw=localStorage.getItem(sKey);
-    if(raw){try{if(JSON.parse(raw).battleSeed===seed&&tryLoadSave(sKey))return;}catch(e){}}
-  }else if(tryLoadSave(sKey))return;
-  init(seed,dKey);
-}
-function openBattleModal(){
-  let btn=document.getElementById('resBatBtn');
-  let raw=localStorage.getItem('sd_sav_bat');
-  if(raw){try{let st=JSON.parse(raw);btn.style.display='flex';btn.textContent='Продолжить батл #'+st.battleSeed;}catch(e){btn.style.display='none';}}
-  else btn.style.display='none';
-  document.getElementById('battleM').classList.add('show');
-}
-function resumeSavedBattle(){
-  let raw=localStorage.getItem('sd_sav_bat');
-  if(raw){try{let st=JSON.parse(raw);document.getElementById('battleM').classList.remove('show');openGame(st.battleSeed,null);}catch(e){}}
-}
-function startNewBattle(){localStorage.removeItem('sd_sav_bat');document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null);}
-function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v,null);}else alert('Введите 4 цифры от 1000 до 9999');}
 function renderHome(){
-  let rk=getRankInfo(lvl);
+  let lg=getLeague(lvl);
   document.getElementById('myIdPill').textContent='Ваш ID: #'+myId;
-  document.getElementById('hLvl').textContent='LEVEL '+lvl+' • '+rk.name;
+  document.getElementById('hLvl').textContent='LEVEL '+lvl;
+  document.getElementById('hLeague').textContent=lg.name;
+  document.getElementById('hTotalWins').textContent='Пройдено: '+totalSolved;
   document.getElementById('streakNum').textContent=streak+' дн.';
-  document.getElementById('hFill').style.width=Math.max(10,wins/rk.req*100)+'%';
-  document.getElementById('mainPlayBtn').textContent=hasSavedKey('sd_sav_norm')?'Продолжить игру':'Играть';
+  document.getElementById('hFill').style.width=Math.max(10,wins/3*100)+'%';
+  let anySaved=Object.keys(DIFFS).some(k=>hasSavedKey('sd_sav_df_'+k));
+  document.getElementById('mainPlayBtn').textContent=anySaved?'Играть / Продолжить':'Выбрать сложность';
   let isTodayDone=dailyDone.includes(todayKey);
   let isTodaySaved=hasSavedKey('sd_sav_day_'+todayKey);
-  document.getElementById('dailySub').textContent=isTodayDone?'✓ Сегодня пройдено! Загляни в календарь':(isTodaySaved?'Есть начатая партия за сегодня':'Бонус ×2 ★ за прохождение сегодня');
+  document.getElementById('dailySub').textContent=isTodayDone?'✓ Сегодня пройдено! Загляни в календарь':(isTodaySaved?'Есть начатая партия за сегодня':'Награда: ровно 200 ★ за сегодня');
   document.getElementById('dailyPlayBtn').textContent=isTodaySaved?'Продолжить':(isTodayDone?'Ещё раз':'Играть');
   let totAch=unlockedAch.length+veteranMonths.length;
   document.getElementById('achBtnTxt').textContent='Достижения ('+totAch+' открыто)';
 }
 
 async function renderSocial(){
+  let lg=getLeague(lvl);
   document.getElementById('myIdPill2').textContent='Ваш ID: #'+myId;
   document.getElementById('dayTag').textContent=todayStr;
+  document.getElementById('lbMainTitle').textContent=curTab==='league'?lg.name:(curTab==='friends'?'Мои друзья':'Общий турнир');
   document.getElementById('openBatTxt').textContent=hasSavedKey('sd_sav_bat')?'Батл с другом (есть активный)':'Батл с другом';
   let list=document.getElementById('lbList');
   list.innerHTML='<div style="text-align:center;color:var(--mut);font-size:12px;padding:14px">Загрузка рейтинга...</div>';
   await syncOnline();
   let rows=await fetchLeaderboard();
-  if(!rows)rows=Array.of({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr,strk:streak});
-  if(!rows.some(x=>x.id===myId))rows.push({id:myId,name:myName,lvl:lvl,pts:pts,day:todayStr,strk:streak});
+  if(!rows)rows=Array.of({id:myId,name:myName,lvl:lvl,lg:lg.id,pts:pts,day:todayStr,strk:streak});
+  if(!rows.some(x=>x.id===myId))rows.push({id:myId,name:myName,lvl:lvl,lg:lg.id,pts:pts,day:todayStr,strk:streak});
   if(curTab==='friends')rows=rows.filter(x=>x.id===myId||friendsList.includes(x.id));
+  else if(curTab==='league')rows=rows.filter(x=>x.id===myId||((x.day===todayStr)&&(x.lg===lg.id||(!x.lg&&getLeague(x.lvl||1).id===lg.id))));
   else rows=rows.filter(x=>x.day===todayStr||x.id===myId);
   rows.sort((a,b)=>b.pts-a.pts);
   list.innerHTML='';
@@ -573,10 +585,10 @@ async function renderSocial(){
   }
   rows.forEach((p,idx)=>{
     let isMe=p.id===myId;
+    let pLg=getLeague(p.lvl||1).name.replace(' лига','');
     let r=document.createElement('div');r.className='lb-row'+(isMe?' me':'');
     let rc=idx===0?' top1':idx===1?' top2':idx===2?' top3':'';
-    let sBadge=p.strk>0?(' • '+p.strk+' дн.'):'';
-    r.innerHTML='<div class="lb-left"><div class="rank'+rc+'">'+(idx+1)+'</div><div><div class="pname">'+p.name+(isMe?' ✎':'')+'</div><div class="plvl">Level '+p.lvl+' • #'+p.id+sBadge+'</div></div></div><div class="ppts">'+p.pts+' ★</div>';
+    r.innerHTML='<div class="lb-left"><div class="rank'+rc+'">'+(idx+1)+'</div><div><div class="pname">'+p.name+(isMe?' ✎':'')+'</div><div class="plvl">Level '+(p.lvl||1)+' ('+pLg+') • #'+p.id+'</div></div></div><div class="ppts">'+p.pts+' ★</div>';
     if(isMe)r.onclick=()=>{let n=prompt('Введите ваше имя для турнира:',myName);if(n&&n.trim()){myName=n.trim();localStorage.setItem('sd_name',myName);renderSocial();}};
     list.appendChild(r);
   });
@@ -584,19 +596,18 @@ async function renderSocial(){
 
 function updateLimits(){document.querySelectorAll('.heart').forEach((h,i)=>h.classList.toggle('lost',i>=3-mistakes));document.getElementById('hBadge').textContent=hintsLeft;document.getElementById('hBtn').classList.toggle('disabled',hintsLeft<=0);}
 
-function init(seed,dKey){
+function init(seed,dKey,df){
   mistakes=0;hintsLeft=3;elapsedBefore=0;updateLimits();
-  battleSeed=seed;dailyKey=dKey||null;
+  battleSeed=seed;dailyKey=dKey||null;curDiff=df||curDiff||'easy';
   currentSeed=seed||Math.floor(1000+Math.random()*9000);
   let rnd=seededRng(currentSeed);
-  let rk=getRankInfo(lvl);
-  let emptyCnt=dailyKey?34:(battleSeed?32:rk.empty);
+  let emptyCnt=dailyKey?34:(battleSeed?32:DIFFS[curDiff].empty);
   let built=buildUniquePuzzle(rnd,emptyCnt);
   sol=built.sol;brd=Array(81).fill(0);fix=Array(81).fill(false);nts=Array.from({length:81},()=>Array());hist=Array();
   for(let i=0;i<81;i++){if(built.puzzle[i]!==0){brd[i]=built.puzzle[i];fix[i]=true;}}
   t0=Date.now();
-  document.getElementById('lTitle').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+rk.name));
-  document.getElementById('cFill').style.width=Math.max(10,wins/rk.req*100)+'%';
+  document.getElementById('lTitle').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+DIFFS[curDiff].name));
+  document.getElementById('cFill').style.width=Math.max(10,wins/3*100)+'%';
   saveActiveGame();draw();
 }
 function draw(){let b=document.getElementById('board');b.innerHTML='';let sr=Math.floor(sel/9),sc=sel%9,sb=Math.floor(sr/3)*3+Math.floor(sc/3),sv=brd[sel],cnt=Array(10).fill(0);for(let i=0;i<81;i++){let r=Math.floor(i/9),c=i%9,box=Math.floor(r/3)*3+Math.floor(c/3),v=brd[i];if(v)cnt[v]++;let d=document.createElement('div');d.className='cell'+(c==2||c==5?' br':'')+(r==2||r==5?' bb':'')+(fix[i]?' fix':'');if(i==sel)d.classList.add('sel');else if(v&&v==sv)d.classList.add('same');else if(r==sr||c==sc||box==sb)d.classList.add('rel');if(v){d.textContent=v;if(!fix[i]&&v!=sol[r][c])d.classList.add('err');}else if(nts[i].length){let g=document.createElement('div');g.className='notes';for(let k=1;k<=9;k++){let s=document.createElement('span');s.textContent=nts[i].includes(k)?k:'';g.appendChild(s);}d.appendChild(g);}d.onclick=()=>{sel=i;tone(440,.06,.04);draw();};b.appendChild(d);}document.querySelectorAll('.nbtn').forEach((btn,k)=>btn.classList.toggle('done',cnt[k+1]>=9));}
@@ -618,16 +629,13 @@ async function win(){
   }
   if(streak>=7)unlockAch('fire7');
 
-  let basePts=Math.max(50,200-Math.floor(sec/3)-mistakes*20)+Math.min(lvl,200);
-  let bonusMult=1+Math.min(streak,5)*0.1;
-  let add=Math.round(basePts*bonusMult);
   let tStr=String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0');
-  let ptsLabel='';
+  let add=0,ptsLabel='';
 
   if(dailyKey){
     if(dailyDone.includes(dailyKey)){add=0;ptsLabel='0 ★ (уже пройдено)';}
     else{
-      if(dailyKey===todayKey)add*=2;
+      add=(dailyKey===todayKey)?200:100;
       dailyDone.push(dailyKey);localStorage.setItem('sd_daily',dailyDone.join(','));
       ptsLabel='+'+add+' ★ (Судоку дня!)';
       let ym=dailyKey.slice(0,7);
@@ -638,27 +646,34 @@ async function win(){
   }else if(battleSeed){
     if(playedBattles.includes(String(battleSeed))){add=0;ptsLabel='0 ★ (повтор батла)';}
     else{
-      add+=50;playedBattles.push(String(battleSeed));localStorage.setItem('sd_b',playedBattles.join(','));
+      add=150;playedBattles.push(String(battleSeed));localStorage.setItem('sd_b',playedBattles.join(','));
       battleWins++;localStorage.setItem('sd_bw',battleWins);if(battleWins>=5)unlockAch('duelist');
-      ptsLabel='+'+add+' ★ (бонус дуэли!)';
+      ptsLabel='+150 ★ (бонус дуэли!)';
     }
-  }else{ptsLabel='+'+add+' ★ (×'+bonusMult.toFixed(1)+')';}
+  }else{
+    add=Math.round(100*DIFFS[curDiff].mult);
+    ptsLabel='+'+add+' ★ ('+DIFFS[curDiff].name+' ×'+DIFFS[curDiff].mult.toFixed(1)+')';
+  }
 
-  pts+=add;wins++;
-  let rk=getRankInfo(lvl);
-  let txt='Пройдено '+wins+' из '+rk.req+' до следующего уровня';
-  if(wins>=rk.req){lvl++;wins=0;rk=getRankInfo(lvl);txt='Новый уровень: LEVEL '+lvl+' ('+rk.name+')!';}
-  localStorage.setItem('sd_l',lvl);localStorage.setItem('sd_w',wins);localStorage.setItem('sd_p',pts);
+  pts+=add;totalSolved++;
+  let oldLg=getLeague(lvl).id;
+  lvl=Math.floor(totalSolved/3)+1;
+  wins=totalSolved%3;
+  let newLg=getLeague(lvl);
+  let txt='Всего пройдено: '+totalSolved+' • До LEVEL '+(lvl+1)+': '+(3-wins)+' побед';
+  if(wins===0)txt='Новый уровень: LEVEL '+lvl+(newLg.id!==oldLg?(' • '+newLg.name+'!'):'!');
+
+  localStorage.setItem('sd_tot',totalSolved);localStorage.setItem('sd_l',lvl);localStorage.setItem('sd_w',wins);localStorage.setItem('sd_p',pts);
   syncOnline();
   tone(523,.15,.1);setTimeout(()=>tone(659,.15,.1),120);setTimeout(()=>tone(784,.3,.1),240);
   document.getElementById('sTime').textContent=tStr;
   document.getElementById('sPts').textContent=ptsLabel;
-  document.getElementById('wBadge').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed+' ПРОЙДЕН'):('LEVEL '+lvl+' • '+rk.name.toUpperCase()));
+  document.getElementById('wBadge').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed+' ПРОЙДЕН'):('LEVEL '+lvl+' • '+newLg.name.toUpperCase()));
   document.getElementById('pHint').textContent=txt;
   document.getElementById('shareBtn').textContent='Скопировать вызов другу (#'+currentSeed+')';
   lastWinText='Вызов в Aesthetic Sudoku! Поле #'+currentSeed+'\nМоё время: '+tStr+' | Ошибок: '+mistakes+'/3 | Баллы: '+add+' ★\nВведи код '+currentSeed+' в разделе «Батл с другом» и попробуй быстрее!';
   document.getElementById('winM').classList.add('show');
-  setTimeout(()=>document.getElementById('mFill').style.width=(wins==0?100:wins/rk.req*100)+'%',150);
+  setTimeout(()=>document.getElementById('mFill').style.width=(wins==0?100:wins/3*100)+'%',150);
 }
 
 function copyChallenge(){
