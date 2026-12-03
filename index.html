@@ -12,7 +12,8 @@
 @import url('https://googleapis.com');
 :root{--outer:#E8E3F2;--bg:#F6F4FA;--card:#FFF;--l1:#EAE5F5;--l2:#C5B9E2;--acc:#8A76C4;--sel:#DFD6F5;--rel:#F1EEF9;--same:#E5DDF7;--txt:#3A3153;--mut:#8E84A8;--err:#E0637C;}
 body.t-ice{--outer:#C8F2F5;--bg:#E4FEFF;--card:#FFF;--l1:#D5F5F7;--l2:#9ED8DE;--acc:#4A9AA3;--sel:#C7F0F4;--rel:#EDFDFD;--same:#D6F6F8;--txt:#21464B;--mut:#6D969B;}
-body.t-cream{--outer:#EFEFD4;--bg:#FDFDEA;--card:#FFF;--l1:#EFEFD8;--l2:#D4CE9E;--acc:#A8934A;--sel:#EFEBC6;--rel:#F9F9E3;--same:#F3F0D2;--txt:#453E22;--mut:#948B68;}
+body.t-rose{--outer:#EEDCE0;--bg:#FAF0F2;--card:#FFF;--l1:#F2E1E5;--l2:#D9B2BC;--acc:#B86B7D;--sel:#F0D3DA;--rel:#F7EAED;--same:#F3DCE1;--txt:#4A2630;--mut:#9E7680;}
+body.t-grey{--outer:#E1E5EC;--bg:#F1F3F6;--card:#FFF;--l1:#E3E7EE;--l2:#BCC4D2;--acc:#5E6C84;--sel:#DCE2EC;--rel:#E9EDF3;--same:#E2E7F0;--txt:#252F3F;--mut:#7A869A;}
 body.t-night{--outer:#131622;--bg:#1B1F30;--card:#252A40;--l1:#2F3652;--l2:#47527A;--acc:#C9A66B;--sel:#3C4466;--rel:#21263B;--same:#323957;--txt:#F2EFE9;--mut:#8D96B8;}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Nunito',sans-serif;user-select:none;-webkit-tap-highlight-color:transparent;}
 html,body{width:100%;height:100%;background:var(--bg);display:flex;justify-content:center;align-items:center;overflow:hidden;transition:background .3s;}
@@ -34,9 +35,9 @@ svg.ico-sm{width:14px;height:14px;}
 .cbtn.on{background:var(--acc);color:#fff;}
 .cbtn.disabled{opacity:.4;pointer-events:none;}
 .badge{position:absolute;top:-3px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--acc);color:#fff;font-size:10px;font-weight:800;display:flex;justify-content:center;align-items:center;}
-.card{background:var(--card);border-radius:20px;padding:13px 16px;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.05);flex-shrink:0;}
+.card{background:var(--card);border-radius:20px;padding:13px 16px;margin:0 auto;width:100%;box-shadow:0 6px 20px rgba(0,0,0,.05);flex-shrink:0;}
 .lvl-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;}
-.lvl-t{font-size:16px;font-weight:800;letter-spacing:.8px;color:var(--txt);}
+.lvl-t{font-size:16px;font-weight:800;letter-spacing:.8px;color:var(--txt);text-align:center;}
 .streak-pill{display:flex;align-items:center;gap:4px;background:var(--rel);color:var(--acc);font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px;}
 .cap{width:100%;height:8px;background:var(--l1);border-radius:99px;overflow:hidden;}
 .cap-f{height:100%;width:15%;background:var(--acc);border-radius:99px;transition:width .8s ease;}
@@ -222,7 +223,7 @@ svg.ico-sm{width:14px;height:14px;}
       <div class="hearts" id="heartsBox"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div>
       <button class="cbtn" id="mBtn2" onclick="togMusic()">♪</button>
     </div>
-    <div class="card" style="width:84%;padding:8px 14px;text-align:center">
+    <div class="card" style="width:84%;margin:0 auto;padding:8px 14px;text-align:center">
       <div class="lvl-t" id="lTitle" style="margin-bottom:5px;font-size:15px">LEVEL 1 • Новичок</div>
       <div class="cap"><div class="cap-f" id="cFill"></div></div>
     </div>
@@ -305,9 +306,10 @@ const FB_URL="https://"+"aesthetic-sudoku-default-rtdb"+".europe-west1.firebased
 const ROWS=["534678912","672195348","198342567","859761423","426853791","713924856","961537284","287419635","345286179"];
 const MONTHS_NOM=Array.of('Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь');
 const MONTHS_GEN=Array.of('января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря');
-const THEMES=Array.of('','t-ice','t-cream','t-night');
-const THEME_COLORS=Array.of('#F6F4FA','#E4FEFF','#FDFDEA','#1B1F30');
+const THEMES=Array.of('','t-ice','t-rose','t-grey','t-night');
+const THEME_COLORS=Array.of('#F6F4FA','#E4FEFF','#FAF0F2','#F1F3F6','#1B1F30');
 let themeIdx=Number(localStorage.getItem('sd_theme'))||0;
+if(themeIdx>=THEMES.length)themeIdx=0;
 
 function applyTheme(){
   THEMES.forEach(c=>{if(c)document.body.classList.remove(c);});
@@ -458,19 +460,12 @@ function addFriend(){
     renderSocial();
   }else alert('Введите корректный 4-значный ID друга');
 }
+
 function dateToSeed(dKey){let h=0;for(let i=0;i<dKey.length;i++)h=(h*31+dKey.charCodeAt(i))%90000+10000;return h;}
 function playTodayDaily(){openGame(dateToSeed(todayKey),todayKey);}
 
-function openCal(){
-  calYear=nowD.getFullYear();calMonth=nowD.getMonth();
-  renderCal();document.getElementById('calM').classList.add('show');
-}
-function shiftMonth(d){
-  calMonth+=d;
-  if(calMonth<0){calMonth=11;calYear--;}
-  if(calMonth>11){calMonth=0;calYear++;}
-  renderCal();
-}
+function openCal(){calYear=nowD.getFullYear();calMonth=nowD.getMonth();renderCal();document.getElementById('calM').classList.add('show');}
+function shiftMonth(d){calMonth+=d;if(calMonth<0){calMonth=11;calYear--;}if(calMonth>11){calMonth=0;calYear++;}renderCal();}
 function renderCal(){
   document.getElementById('calMonthTitle').textContent=MONTHS_NOM[calMonth]+' '+calYear;
   let daysInMonth=new Date(calYear,calMonth+1,0).getDate();
@@ -489,7 +484,6 @@ function renderCal(){
   }
   document.getElementById('calProgress').textContent='Пройдено '+doneCount+' из '+daysInMonth+' дней';
 }
-
 function openAch(){
   let baseAch=Array.of(
     {id:'sniper',name:'Снайпер',desc:'Решить судоку без единой ошибки'},
@@ -549,12 +543,7 @@ function resumeOrNew(){
   init(null,null);
 }
 
-function openGame(seed,dKey){
-  document.getElementById('homeScr').classList.remove('active');
-  document.getElementById('socialScr').classList.remove('active');
-  document.getElementById('gameScr').classList.add('active');
-  init(seed,dKey);
-}
+function openGame(seed,dKey){document.getElementById('homeScr').classList.remove('active');document.getElementById('socialScr').classList.remove('active');document.getElementById('gameScr').classList.add('active');init(seed,dKey);}
 function startNewBattle(){document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null);}
 function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v,null);}else alert('Введите 4 цифры от 1000 до 9999');}
 function renderHome(){
