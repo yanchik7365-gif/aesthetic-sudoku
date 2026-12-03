@@ -543,6 +543,52 @@ function openAch(){
   });
   document.getElementById('achM').classList.add('show');
 }
+  function seededRng(s){let x=s;return()=>{x=(x*9301+49297)%233280;return x/233280;};}
+function tone(f,d=.15,v=.07){if(!mus)return;if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(v,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+d);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+d);}
+function togMusic(){mus=!mus;Array.of('mBtn1','mBtn2','mBtn3').forEach(id=>{let el=document.getElementById(id);if(el)el.classList.toggle('on',mus);});if(mus){tone(523,.3,.12);let c=Array.of(261.6,329.6,392,493.8,523.2),s=0;amb=setInterval(()=>tone(c[s++%5],1.8,.035),2100);}else clearInterval(amb);}
+function openHome(){if(document.getElementById('gameScr').classList.contains('active')&&sol.length)saveActiveGame();showMainTab(activeMainTab);}
+
+function tryLoadSave(sKey){
+  let raw=localStorage.getItem(sKey);
+  if(!raw)return false;
+  try{
+    let st=JSON.parse(raw);
+    sol=st.sol;brd=st.brd;fix=st.fix;nts=st.nts;mistakes=st.mistakes;hintsLeft=st.hintsLeft;
+    currentSeed=st.currentSeed;battleSeed=st.battleSeed;dailyKey=st.dailyKey||null;curDiff=st.diff||'easy';elapsedBefore=st.elapsed||0;hist=Array();
+    t0=Date.now();updateLimits();
+    document.getElementById('lTitle').textContent=dailyKey?('СУДОКУ ДНЯ • '+dailyKey):(battleSeed?('БАТЛ #'+battleSeed):('LEVEL '+lvl+' • '+DIFFS[curDiff].name));
+    document.getElementById('cFill').style.width=Math.max(10,wins/3*100)+'%';
+    draw();return true;
+  }catch(e){localStorage.removeItem(sKey);return false;}
+}
+
+function openGame(seed,dKey,df){
+  document.getElementById('homeScr').classList.remove('active');
+  document.getElementById('socialScr').classList.remove('active');
+  document.getElementById('gameScr').classList.add('active');
+  curDiff=df||'easy';
+  let sKey=getSaveKey(seed,dKey,curDiff);
+  if(sKey==='sd_sav_bat'&&seed){
+    let raw=localStorage.getItem(sKey);
+    if(raw){try{if(JSON.parse(raw).battleSeed===seed&&tryLoadSave(sKey))return;}catch(e){}}
+  }else if(tryLoadSave(sKey))return;
+  init(seed,dKey,curDiff);
+}
+
+function openBattleModal(){
+  let btn=document.getElementById('resBatBtn');
+  let raw=localStorage.getItem('sd_sav_bat');
+  if(raw){try{let st=JSON.parse(raw);btn.style.display='flex';btn.textContent='Продолжить батл #'+st.battleSeed;}catch(e){btn.style.display='none';}}
+  else btn.style.display='none';
+  document.getElementById('battleM').classList.add('show');
+}
+function resumeSavedBattle(){
+  let raw=localStorage.getItem('sd_sav_bat');
+  if(raw){try{let st=JSON.parse(raw);document.getElementById('battleM').classList.remove('show');openGame(st.battleSeed,null,'med');}catch(e){}}
+}
+function startNewBattle(){localStorage.removeItem('sd_sav_bat');document.getElementById('battleM').classList.remove('show');let s=Math.floor(1000+Math.random()*9000);openGame(s,null,'med');}
+function joinBattle(){let v=Number(document.getElementById('seedInp').value);if(v>=1000&&v<=9999){document.getElementById('battleM').classList.remove('show');openGame(v,null,'med');}else alert('Введите 4 цифры от 1000 до 9999');}
+
 function renderHome(){
   let lg=getLeague(lvl);
   document.getElementById('myIdPill').textContent='Ваш ID: #'+myId;
