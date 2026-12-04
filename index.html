@@ -1125,7 +1125,9 @@ function openAch() {
     { id: 'flash',   name: 'Молния',         desc: 'Быстрее чем за 1 минуту' },
     { id: 'pure',    name: 'Чистый разум',   desc: 'Победа без подсказок' },
     { id: 'duelist', name: 'Дуэлянт',        desc: '5 побед в батлах' },
-    { id: 'fire7',   name: 'Огненная серия', desc: '7 дней подряд в игре' }
+    { id: 'fire7',   name: 'Огненная серия', desc: '7 дней подряд в игре' },
+    { id: 'top1day', name: 'Призёр дня',     desc: 'Занять 1-е место в общем турнире' },
+    { id: 'top1lg',  name: 'Король лиги',    desc: 'Занять 1-е место в своей лиге' }
   ];
   veteranMonths.forEach(ym => {
     let parts = ym.split('-');
@@ -1164,7 +1166,7 @@ function seededRng(s) {
 }
 
 function tone(f, d = .15, v = .07) {
-  if (!mus) return;
+  if (!mus || document.hidden) return;
   if (!ctx)
     ctx = new (window.AudioContext || window.webkitAudioContext)();
   if (ctx.state === 'suspended') ctx.resume();
@@ -1179,6 +1181,15 @@ function tone(f, d = .15, v = .07) {
   o.stop(ctx.currentTime + d);
 }
 
+function startAmbLoop() {
+  clearInterval(amb);
+  let c = [261.6, 329.6, 392, 493.8, 523.2];
+  let s = 0;
+  amb = setInterval(() => {
+    if (!document.hidden && mus) tone(c[s++ % 5], 1.8, .035);
+  }, 2100);
+}
+
 function togMusic() {
   mus = !mus;
   ['mBtn1', 'mBtn2', 'mBtn3'].forEach(id => {
@@ -1187,11 +1198,22 @@ function togMusic() {
   });
   if (mus) {
     tone(523, .3, .12);
-    let c = [261.6, 329.6, 392, 493.8, 523.2];
-    let s = 0;
-    amb = setInterval(() => tone(c[s++ % 5], 1.8, .035), 2100);
-  } else clearInterval(amb);
+    startAmbLoop();
+  } else {
+    clearInterval(amb);
+    if (ctx && ctx.state === 'running') ctx.suspend();
+  }
 }
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    clearInterval(amb);
+    if (ctx && ctx.state === 'running') ctx.suspend();
+  } else if (mus) {
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    startAmbLoop();
+  }
+});
 
 function openHome() {
   let gScr = document.getElementById('gameScr');
@@ -1228,7 +1250,6 @@ function tryLoadSave(sKey) {
     return false;
   }
 }
-
 function openGame(seed, dKey, df) {
   document.getElementById('homeScr').classList.remove('active');
   document.getElementById('socialScr').classList.remove('active');
@@ -1297,6 +1318,7 @@ function joinBattle() {
     openGame(v, null, 'med');
   } else alert('Введите 4 цифры от 1000 до 9999');
 }
+
 function renderHome() {
   checkNewDay();
   syncBranchTabs('homeBranchTabs', curDiff);
@@ -1385,6 +1407,13 @@ async function renderSocial() {
     rows = rows.filter(x => x.day === todayStr || x.id === myId);
   }
   rows.sort((a, b) => b.pts - a.pts);
+
+  let myRank = rows.findIndex(x => x.id === myId);
+  if (myRank === 0 && rows.length >= 2 && pts > 0) {
+    if (curTab === 'league') unlockAch('top1lg');
+    if (curTab === 'all') unlockAch('top1day');
+  }
+
   list.innerHTML = '';
   if (curTab === 'friends' && rows.length === 1) {
     let tip = document.createElement('div');
