@@ -1,4 +1,4 @@
-const CACHE = 'aesthetic-sudoku-v16';
+const CACHE = 'aesthetic-sudoku-v17';
 const FILES = ['./', './index.html', './manifest.json', './icon.png'];
 self.addEventListener('install', e => {
   self.skipWaiting();
