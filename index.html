@@ -793,6 +793,7 @@ let calYear = nowD.getFullYear(), calMonth = nowD.getMonth();
 let streak = Number(localStorage.getItem('sd_strk')) || 0;
 let lastWinDay = localStorage.getItem('sd_wday') || '';
 let pts = Number(localStorage.getItem('sd_p')) || 0;
+let branchPts = { easy: 0, med: 0, hard: 0, exp: 0 };
 let battleWins = Number(localStorage.getItem('sd_bw')) || 0;
 let playedBattles = (localStorage.getItem('sd_b') || '').split(',').filter(Boolean);
 let friendsList = (localStorage.getItem('sd_fr') || '').split(',').filter(Boolean);
@@ -809,12 +810,23 @@ function checkNewDay() {
     localStorage.setItem('sd_p', '0');
     localStorage.setItem('sd_b', '');
     pts = 0; playedBattles = [];
+    branchPts = { easy: 0, med: 0, hard: 0, exp: 0 };
+    ['easy', 'med', 'hard', 'exp'].forEach(k =>
+      localStorage.setItem('sd_p_' + k, '0')
+    );
   }
   if (lastWinDay && lastWinDay !== todayStr && lastWinDay !== yesterdayStr) {
     streak = 0; localStorage.setItem('sd_strk', '0');
   }
 }
 checkNewDay();
+
+if (localStorage.getItem('sd_date') === todayStr) {
+  branchPts.easy = Number(localStorage.getItem('sd_p_easy')) || pts;
+  branchPts.med  = Number(localStorage.getItem('sd_p_med'))  || 0;
+  branchPts.hard = Number(localStorage.getItem('sd_p_hard')) || 0;
+  branchPts.exp  = Number(localStorage.getItem('sd_p_exp'))  || 0;
+}
 
 let myId = localStorage.getItem('sd_uid');
 if (!myId) {
@@ -865,7 +877,6 @@ function nextTheme() {
   localStorage.setItem('sd_theme', themeIdx);
   applyTheme(); tone(587, .1, .06);
 }
-
 let solverOps = 0;
 function countSolutions(g, limit) {
   if (++solverOps > 6000) return limit;
@@ -921,11 +932,17 @@ function buildUniquePuzzle(rnd, targetEmpty) {
   }
   return { sol: g, puzzle: puzzle };
 }
+
 async function syncOnline() {
   let branchesPayload = {};
   Object.keys(DIFFS).forEach(k => {
     let s = getBranchStats(k);
-    branchesPayload[k] = { lvl: s.lvl, lg: s.league.id, tot: s.tot };
+    branchesPayload[k] = {
+      lvl: s.lvl,
+      lg: s.league.id,
+      tot: s.tot,
+      pts: branchPts[k] || 0
+    };
   });
   let curSt = getBranchStats(curDiff);
   try {
@@ -1374,9 +1391,16 @@ async function renderSocial() {
   let rows = await fetchLeaderboard();
   if (!rows) rows = [];
   if (!rows.some(x => x.id === myId)) {
+    let myBranches = {};
+    Object.keys(DIFFS).forEach(k => {
+      let s = getBranchStats(k);
+      myBranches[k] = {
+        lvl: s.lvl, lg: s.league.id, tot: s.tot, pts: branchPts[k] || 0
+      };
+    });
     rows.push({
-      id: myId, name: myName, lvl: myBr.lvl,
-      lg: myBr.league.id, pts: pts, day: todayStr, strk: streak
+      id: myId, name: myName, lvl: myBr.lvl, lg: myBr.league.id,
+      branches: myBranches, pts: pts, day: todayStr, strk: streak
     });
   }
   rows = rows.map(p => {
@@ -1385,7 +1409,9 @@ async function renderSocial() {
       let pLvl = bData
         ? bData.lvl : (socialDiff === 'easy' ? (p.lvl || 1) : 1);
       let pLgId = bData ? bData.lg : getLeague(pLvl).id;
-      return Object.assign({}, p, { _lvl: pLvl, _lg: pLgId });
+      let pPts = (bData && bData.pts !== undefined)
+        ? bData.pts : (socialDiff === 'easy' ? (p.pts || 0) : 0);
+      return Object.assign({}, p, { _lvl: pLvl, _lg: pLgId, _pts: pPts });
     } else {
       let totAll = 0;
       if (p.branches) {
@@ -1394,7 +1420,9 @@ async function renderSocial() {
         totAll = ((p.lvl || 1) - 1) * 3;
       }
       let pLvl = Math.floor(totAll / 3) + 1;
-      return Object.assign({}, p, { _lvl: pLvl, _lg: getLeague(pLvl).id });
+      return Object.assign({}, p, {
+        _lvl: pLvl, _lg: getLeague(pLvl).id, _pts: p.pts || 0
+      });
     }
   });
   if (curTab === 'friends') {
@@ -1406,10 +1434,10 @@ async function renderSocial() {
   } else {
     rows = rows.filter(x => x.day === todayStr || x.id === myId);
   }
-  rows.sort((a, b) => b.pts - a.pts);
+  rows.sort((a, b) => b._pts - a._pts);
 
   let myRank = rows.findIndex(x => x.id === myId);
-  if (myRank === 0 && rows.length >= 2 && pts > 0) {
+  if (myRank === 0 && rows.length >= 2 && rows[0]._pts > 0) {
     if (curTab === 'league') unlockAch('top1lg');
     if (curTab === 'all') unlockAch('top1day');
   }
@@ -1434,7 +1462,7 @@ async function renderSocial() {
       (idx + 1) + '</div><div><div class="pname">' + p.name +
       (isMe ? ' ✎' : '') + '</div><div class="plvl">Level ' +
       p._lvl + ' (' + pLg + ') • #' + p.id +
-      '</div></div></div><div class="ppts">' + p.pts + ' ★</div>';
+      '</div></div></div><div class="ppts">' + p._pts + ' ★</div>';
     if (isMe) {
       r.onclick = () => {
         let n = prompt('Введите ваше имя для турнира:', myName);
@@ -1713,6 +1741,9 @@ async function win() {
   }
 
   pts += add;
+  branchPts[targetBranch] = (branchPts[targetBranch] || 0) + add;
+  localStorage.setItem('sd_p_' + targetBranch, branchPts[targetBranch]);
+
   let oldSt = getBranchStats(targetBranch);
   branchSolved[targetBranch] = (branchSolved[targetBranch] || 0) + 1;
   localStorage.setItem('sd_tot_' + targetBranch, branchSolved[targetBranch]);
