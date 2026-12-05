@@ -690,11 +690,18 @@ function addFriend() {
 }
 
 function openDiffModal() {
+  let html = '';
   if (st.saved.regular) {
-    resumeGame('regular');
-    return;
+    const savedDf = st.saved.regular.curDiff || 'easy';
+    html += `<button class="diff-btn" style="border-color:var(--acc);background:var(--sel)" onclick="document.getElementById('diffM').classList.remove('show');resumeGame('regular')">
+      <div class="diff-left">
+        <div class="diff-name">▶ Продолжить игру</div>
+        <div class="diff-sub">Незавершённое судоку • ${DIFFS[savedDf].name}</div>
+      </div>
+      <div class="diff-tag">Продолжить</div>
+    </button>`;
   }
-  document.getElementById('diffList').innerHTML = Object.keys(DIFFS).map(k => {
+  html += Object.keys(DIFFS).map(k => {
     const d = DIFFS[k], br = st.branch[k];
     return `<button class="diff-btn" onclick="startDiff('${k}')">
       <div class="diff-left">
@@ -704,8 +711,10 @@ function openDiffModal() {
       <div class="diff-tag">+${d.pts} ★</div>
     </button>`;
   }).join('');
+  document.getElementById('diffList').innerHTML = html;
   document.getElementById('diffM').classList.add('show');
 }
+
 function startDiff(df) {
   document.getElementById('diffM').classList.remove('show');
   init(null, null, df);
