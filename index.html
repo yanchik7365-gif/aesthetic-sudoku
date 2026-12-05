@@ -758,7 +758,8 @@ function makeRng(seed) {
 function gen(seed, df) {
   const rnd = seed ? makeRng(seed) : Math.random;
   const sh = a => [...a].sort(() => rnd() - .5);
-  const b =, r = sh([0, 1, 2]), c = sh([0, 1, 2]);
+   const b = new Array(1, 2, 3, 4, 5, 6, 7, 8, 9), r = sh(new Array(0, 1, 2)), c = sh(new Array(0, 1, 2));
+
   const rows = r.flatMap(g => sh([0, 1, 2]).map(x => g * 3 + x));
   const cols = c.flatMap(g => sh([0, 1, 2]).map(x => g * 3 + x));
   const nums = sh(b);
