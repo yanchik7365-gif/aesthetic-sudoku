@@ -782,9 +782,45 @@ function saveBoard() {
   save();
 }
 function openHome() { saveBoard(); showMainTab('home'); }
-let actx = null, mOn = false, mTmr = null;
+let actx = null, mOn = false, mTmr = null, mPausedByHide = false;
+
+function startMusicLoop() {
+  clearTimeout(mTmr);
+  if (!mOn || document.hidden) return;
+  let i = 0;
+  const n = [261.6, 329.6, 392, 493.9, 523.3, 493.9, 392, 329.6];
+  const pl = () => {
+    if (!mOn || document.hidden) return;
+    beep(n[i++ % n.length], 1.8, .025);
+    mTmr = setTimeout(pl, 1400);
+  };
+  pl();
+}
+
+function pauseMusicAuto() {
+  clearTimeout(mTmr);
+  if (actx && actx.state === 'running') actx.suspend().catch(() => {});
+}
+
+function resumeMusicAuto() {
+  if (!mOn || document.hidden) return;
+  if (actx && actx.state === 'suspended') actx.resume().catch(() => {});
+  startMusicLoop();
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    pauseMusicAuto();
+  } else {
+    resumeMusicAuto();
+  }
+});
+
+window.addEventListener('blur', pauseMusicAuto);
+window.addEventListener('focus', resumeMusicAuto);
+
 function beep(f, d, v = .04) {
-  if (!mOn) return;
+  if (!mOn || document.hidden) return;
   if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
   if (actx.state === 'suspended') actx.resume();
   const o = actx.createOscillator(), g = actx.createGain();
@@ -793,19 +829,27 @@ function beep(f, d, v = .04) {
   g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
   o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
 }
+
 function togMusic() {
   mOn = !mOn;
   ['mBtn1', 'mBtn2', 'mBtn3'].forEach(id => document.getElementById(id).classList.toggle('on', mOn));
-  if (mOn) {
-    let i = 0; const n = [261.6, 329.6, 392, 493.9, 523.3, 493.9, 392, 329.6];
-    const pl = () => { if (!mOn) return; beep(n[i++ % n.length], 1.8, .025); mTmr = setTimeout(pl, 1400); }; pl();
-  } else clearTimeout(mTmr);
+  if (mOn) startMusicLoop();
+  else pauseMusicAuto();
 }
+
 function showRewarded(onReward) {
   if (ysdk && ysdk.adv) {
-    ysdk.adv.showRewardedVideo({ callbacks: { onRewarded: () => onReward(), onError: () => onReward() } });
+    pauseMusicAuto();
+    ysdk.adv.showRewardedVideo({
+      callbacks: {
+        onRewarded: () => onReward(),
+        onClose: () => resumeMusicAuto(),
+        onError: () => { resumeMusicAuto(); onReward(); }
+      }
+    });
   } else onReward();
 }
+
 function strHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
 function makeRng(seed) {
   let s = typeof seed === 'string' ? strHash(seed) : seed;
