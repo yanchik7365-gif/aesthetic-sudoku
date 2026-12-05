@@ -6,13 +6,8 @@
   initial-scale=1.0, maximum-scale=1.0,
   user-scalable=no, viewport-fit=cover">
 <title>Aesthetic Sudoku</title>
-<meta name="theme-color" id="metaTheme" content="#F6F4FA">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<script src="/sdk.js"></script>
 <style>
-@import url('https://googleapis.com');
-
 :root {
   --outer: #E8E3F2; --bg: #F6F4FA; --card: #FFF;
   --l1: #EAE5F5; --l2: #C5B9E2; --acc: #8A76C4;
@@ -45,7 +40,8 @@ body.t-night {
 }
 * {
   box-sizing: border-box; margin: 0; padding: 0;
-  font-family: 'Nunito', sans-serif;
+  font-family: 'Nunito', -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
   user-select: none; -webkit-tap-highlight-color: transparent;
 }
 html, body {
@@ -117,8 +113,8 @@ svg.ico-sm { width: 14px; height: 14px; }
 .cbtn.disabled { opacity: .4; pointer-events: none; }
 .badge {
   position: absolute; top: -3px; right: -3px;
-  width: 16px; height: 16px; border-radius: 50%;
-  background: var(--acc); color: #fff;
+  min-width: 16px; height: 16px; padding: 0 3px;
+  border-radius: 99px; background: var(--acc); color: #fff;
   font-size: 10px; font-weight: 800;
   display: flex; justify-content: center; align-items: center;
 }
@@ -598,7 +594,7 @@ svg.ico-sm { width: 14px; height: 14px; }
         <button class="cbtn" id="hBtn" onclick="hint()">
           ✦<span class="badge" id="hBadge">3</span>
         </button>
-        <span>Подсказка</span>
+        <span id="hLbl">Подсказка</span>
       </div>
     </div>
     <div class="pad">
@@ -722,10 +718,13 @@ svg.ico-sm { width: 14px; height: 14px; }
       <div style="font-size:26px;color:var(--err);margin-bottom:6px">♡ ♡ ♡</div>
       <div style="font-size:22px;font-weight:800;color:var(--txt)">Попытки закончились</div>
       <div style="font-size:13px;color:var(--mut);margin-top:8px">
-        Вы допустили 3 ошибки. Попробуйте ещё раз!
+        Вы допустили 3 ошибки. Восстановите сердце за рекламу или начните заново!
       </div>
-      <button class="play-btn" style="margin-top:18px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed,dailyKey,curDiff)">
-        Попробовать снова
+      <button class="play-btn" style="margin-top:16px" onclick="reviveWithAd()">
+        ▶ Продолжить (+1 ♥ за рекламу)
+      </button>
+      <button class="battle-btn" style="margin-top:8px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed,dailyKey,curDiff)">
+        Начать заново
       </button>
       <button class="sec-btn" onclick="document.getElementById('loseM').classList.remove('show');openHome()">
         В меню
@@ -734,6 +733,59 @@ svg.ico-sm { width: 14px; height: 14px; }
   </div>
 </div>
 <script>
+let ysdk = null;
+function initYandexSDK() {
+  if (typeof YaGames !== 'undefined') {
+    YaGames.init().then(sdk => {
+      ysdk = sdk;
+      if (ysdk.features && ysdk.features.LoadingAPI) {
+        ysdk.features.LoadingAPI.ready();
+      }
+      if (ysdk.adv && ysdk.adv.showBannerAdv) {
+        ysdk.adv.showBannerAdv();
+      }
+    }).catch(() => {});
+  }
+}
+
+function showRewardedAd(onReward) {
+  if (!ysdk || !ysdk.adv) {
+    onReward();
+    return;
+  }
+  let wasMus = mus;
+  if (wasMus) togMusic();
+  ysdk.adv.showRewardedVideo({
+    callbacks: {
+      onRewarded: () => { onReward(); },
+      onClose: () => { if (wasMus && !mus) togMusic(); },
+      onError: () => { if (wasMus && !mus) togMusic(); }
+    }
+  });
+}
+
+function copySafe(text, onDone) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(onDone).catch(() => {
+      fallbackCopy(text, onDone);
+    });
+  } else {
+    fallbackCopy(text, onDone);
+  }
+}
+
+function fallbackCopy(text, onDone) {
+  let ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  if (onDone) onDone();
+}
+
 const FB_URL = "https://" + "aesthetic-sudoku-default-rtdb" +
   ".europe-west1.firebasedatabase.app";
 const ROWS = [
@@ -750,7 +802,6 @@ const MONTHS_GEN = [
   'июля','августа','сентября','октября','ноября','декабря'
 ];
 const THEMES = ['', 't-ice', 't-rose', 't-grey', 't-night'];
-const THEME_COLORS = ['#F6F4FA', '#E4FEFF', '#FAF0F2', '#F1F3F6', '#1B1F30'];
 const DIFFS = {
   easy: { name: 'Лёгкий', empty: 24, mult: 1.0, desc: 'Спокойная разминка' },
   med:  { name: 'Средний', empty: 34, mult: 1.3, desc: 'Классический баланс' },
@@ -764,9 +815,6 @@ if (themeIdx >= THEMES.length) themeIdx = 0;
 function applyTheme() {
   THEMES.forEach(c => { if (c) document.body.classList.remove(c); });
   if (THEMES[themeIdx]) document.body.classList.add(THEMES[themeIdx]);
-  document.documentElement.style.background = THEME_COLORS[themeIdx];
-  let m = document.getElementById('metaTheme');
-  if (m) m.setAttribute('content', THEME_COLORS[themeIdx]);
 }
 applyTheme();
 
@@ -970,13 +1018,14 @@ async function fetchLeaderboard() {
 }
 
 function copyMyId() {
-  if (navigator.clipboard) navigator.clipboard.writeText(myId);
-  document.getElementById('myIdPill').textContent = '✓ #' + myId;
-  document.getElementById('myIdPill2').textContent = '✓ #' + myId;
-  setTimeout(() => {
-    document.getElementById('myIdPill').textContent = 'Ваш ID: #' + myId;
-    document.getElementById('myIdPill2').textContent = 'Ваш ID: #' + myId;
-  }, 1800);
+  copySafe(myId, () => {
+    document.getElementById('myIdPill').textContent = '✓ #' + myId;
+    document.getElementById('myIdPill2').textContent = '✓ #' + myId;
+    setTimeout(() => {
+      document.getElementById('myIdPill').textContent = 'Ваш ID: #' + myId;
+      document.getElementById('myIdPill2').textContent = 'Ваш ID: #' + myId;
+    }, 1800);
+  });
 }
 
 function selectHomeBranch(df) {
@@ -1481,10 +1530,31 @@ function updateLimits() {
   document.querySelectorAll('.heart').forEach((h, i) =>
     h.classList.toggle('lost', i >= 3 - mistakes)
   );
-  document.getElementById('hBadge').textContent = hintsLeft;
-  document.getElementById('hBtn').classList.toggle(
-    'disabled', hintsLeft <= 0
-  );
+  let hb = document.getElementById('hBadge');
+  let hl = document.getElementById('hLbl');
+  if (hintsLeft > 0) {
+    hb.textContent = hintsLeft;
+    hl.textContent = 'Подсказка';
+  } else {
+    hb.textContent = '+1';
+    hl.textContent = 'За рекл.';
+  }
+}
+
+function reviveWithAd() {
+  showRewardedAd(() => {
+    mistakes = 2;
+    for (let i = 0; i < 81; i++) {
+      if (!fix[i] && brd[i] !== 0 &&
+          brd[i] !== sol[Math.floor(i / 9)][i % 9]) {
+        brd[i] = 0;
+      }
+    }
+    updateLimits();
+    document.getElementById('loseM').classList.remove('show');
+    saveActiveGame();
+    draw();
+  });
 }
 
 function init(seed, dKey, df) {
@@ -1617,7 +1687,6 @@ function put(v) {
       mistakes++;
       updateLimits();
       if (mistakes >= 3) {
-        clearSavedGame();
         draw();
         setTimeout(() =>
           document.getElementById('loseM').classList.add('show'), 250
@@ -1662,14 +1731,25 @@ function togNote() {
 }
 
 function hint() {
-  if (hintsLeft <= 0) return;
   let e = [];
   for (let i = 0; i < 81; i++) {
     if (brd[i] != sol[Math.floor(i / 9)][i % 9]) e.push(i);
   }
   if (!e.length) return;
+  if (hintsLeft <= 0) {
+    showRewardedAd(() => {
+      hintsLeft = 1;
+      updateLimits();
+      applyHintMove(e);
+    });
+    return;
+  }
   hintsLeft--;
   updateLimits();
+  applyHintMove(e);
+}
+
+function applyHintMove(e) {
   let t = e.includes(sel) ? sel : e[0];
   sel = t;
   let val = sol[Math.floor(t / 9)][t % 9];
@@ -1785,9 +1865,10 @@ async function win() {
 }
 
 function copyChallenge() {
-  if (navigator.clipboard) navigator.clipboard.writeText(lastWinText);
-  document.getElementById('shareBtn').textContent =
-    '✓ Скопировано! Отправьте другу';
+  copySafe(lastWinText, () => {
+    document.getElementById('shareBtn').textContent =
+      '✓ Скопировано! Отправьте другу';
+  });
 }
 
 document.addEventListener('keydown', e => {
@@ -1803,9 +1884,7 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowRight') { sel = (sel % 9 === 8 ? sel - 8 : sel + 1); draw(); }
 });
 
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js');
-}
+initYandexSDK();
 renderHome();
 </script>
 </body>
