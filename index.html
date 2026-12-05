@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,
   initial-scale=1.0, maximum-scale=1.0,
   user-scalable=no, viewport-fit=cover">
-<title>Aesthetic Sudoku</title>
+<title>Эстетичное Судоку</title>
 <script src="/sdk.js"></script>
 <style>
 :root {
@@ -364,8 +364,8 @@ svg.ico-sm { width: 14px; height: 14px; }
 .code-input {
   width: 100%; padding: 12px; border-radius: 14px;
   border: 1.5px solid var(--l2); background: var(--bg);
-  font-size: 20px; font-weight: 800; text-align: center;
-  letter-spacing: 4px; color: var(--txt); margin: 10px 0; outline: none;
+  font-size: 18px; font-weight: 800; text-align: center;
+  letter-spacing: 2px; color: var(--txt); margin: 10px 0; outline: none;
 }
 .cal-head { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0; }
@@ -420,7 +420,7 @@ svg.ico-sm { width: 14px; height: 14px; }
         <button class="btab" data-df="exp" onclick="selectHomeBranch('exp')">Эксперт</button>
       </div>
       <div class="lvl-head">
-        <div class="lvl-t" id="hLvl">LEVEL 1</div>
+        <div class="lvl-t" id="hLvl">УРОВЕНЬ 1</div>
         <div class="streak-pill" id="streakPill">
           <svg class="ico ico-sm" viewBox="0 0 24 24">
             <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
@@ -573,7 +573,7 @@ svg.ico-sm { width: 14px; height: 14px; }
     </div>
     <div class="card" style="width:88%;margin:0 auto;padding:8px 14px;text-align:center">
       <div class="lvl-t" id="lTitle" style="margin-bottom:5px;font-size:14px">
-        LEVEL 1 • Лёгкий
+        УРОВЕНЬ 1 • Лёгкий
       </div>
       <div class="cap"><div class="cap-f" id="cFill"></div></div>
     </div>
@@ -689,7 +689,7 @@ svg.ico-sm { width: 14px; height: 14px; }
   <div class="modal" id="winM">
     <div class="wcard">
       <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:6px" id="wBadge">
-        LEVEL 1
+        УРОВЕНЬ 1
       </div>
       <div style="font-size:22px;font-weight:800;color:var(--txt)">Прекрасно решено!</div>
       <div class="sgrid">
@@ -731,21 +731,57 @@ svg.ico-sm { width: 14px; height: 14px; }
       </button>
     </div>
   </div>
+
+  <div class="modal" id="dlgM" style="z-index:20">
+    <div class="wcard">
+      <div style="font-size:19px;font-weight:800;color:var(--txt)" id="dlgTitle">Сообщение</div>
+      <div style="font-size:13px;color:var(--mut);margin-top:6px" id="dlgMsg"></div>
+      <input class="code-input" id="dlgInp" style="display:none;letter-spacing:1px">
+      <button class="play-btn" style="margin-top:14px" id="dlgOkBtn">Хорошо</button>
+      <button class="sec-btn" id="dlgCancelBtn" style="display:none">Отмена</button>
+    </div>
+  </div>
 </div>
 <script>
 let ysdk = null;
+let pausedBySDK = false;
+
 function initYandexSDK() {
-  if (typeof YaGames !== 'undefined') {
-    YaGames.init().then(sdk => {
-      ysdk = sdk;
-      if (ysdk.features && ysdk.features.LoadingAPI) {
-        ysdk.features.LoadingAPI.ready();
-      }
-      if (ysdk.adv && ysdk.adv.showBannerAdv) {
-        ysdk.adv.showBannerAdv();
-      }
-    }).catch(() => {});
-  }
+  if (typeof YaGames === 'undefined') return;
+  YaGames.init().then(sdk => {
+    ysdk = sdk;
+    if (ysdk.features && ysdk.features.LoadingAPI) {
+      ysdk.features.LoadingAPI.ready();
+    }
+    if (ysdk.adv && ysdk.adv.showBannerAdv) {
+      ysdk.adv.showBannerAdv();
+    }
+    if (ysdk.on) {
+      ysdk.on('game_api_pause', () => {
+        if (mus) {
+          pausedBySDK = true;
+          clearInterval(amb);
+          if (ctx && ctx.state === 'running') ctx.suspend();
+        }
+      });
+      ysdk.on('game_api_resume', () => {
+        if (pausedBySDK && mus && !document.hidden) {
+          pausedBySDK = false;
+          if (ctx && ctx.state === 'suspended') ctx.resume();
+          startAmbLoop();
+        }
+      });
+    }
+    if (ysdk.getPlayer && !localStorage.getItem('sd_name')) {
+      ysdk.getPlayer({ scopes: false }).then(player => {
+        let yName = player.getName && player.getName();
+        if (yName && isCleanName(yName)) {
+          myName = yName.slice(0, 18);
+          localStorage.setItem('sd_name', myName);
+        }
+      }).catch(() => {});
+    }
+  }).catch(() => {});
 }
 
 function showRewardedAd(onReward) {
@@ -762,6 +798,49 @@ function showRewardedAd(onReward) {
       onError: () => { if (wasMus && !mus) togMusic(); }
     }
   });
+}
+
+function openDialog(opts) {
+  let m = document.getElementById('dlgM');
+  document.getElementById('dlgTitle').textContent = opts.title || 'Сообщение';
+  document.getElementById('dlgMsg').textContent = opts.msg || '';
+  let inp = document.getElementById('dlgInp');
+  if (opts.input) {
+    inp.style.display = 'block';
+    inp.value = opts.val || '';
+    inp.maxLength = opts.maxLen || 20;
+    inp.placeholder = opts.placeholder || '';
+    inp.inputMode = opts.num ? 'numeric' : 'text';
+  } else {
+    inp.style.display = 'none';
+  }
+  let okBtn = document.getElementById('dlgOkBtn');
+  let cBtn = document.getElementById('dlgCancelBtn');
+  okBtn.textContent = opts.okText || 'Хорошо';
+  cBtn.style.display = opts.cancel ? 'block' : 'none';
+  cBtn.textContent = opts.cancelText || 'Отмена';
+  okBtn.onclick = () => {
+    let val = inp.value;
+    m.classList.remove('show');
+    if (opts.onOk) opts.onOk(val);
+  };
+  cBtn.onclick = () => {
+    m.classList.remove('show');
+    if (opts.onCancel) opts.onCancel();
+  };
+  m.classList.add('show');
+  if (opts.input) setTimeout(() => inp.focus(), 100);
+}
+
+const BAD_WORDS = [
+  'хуй','хуе','хуя','пизд','бля','еба','ёба','ебл','сук','суч',
+  'муд','гандон','гондон','шлюх','педик','пидор','пидар','fuck',
+  'shit','bitch','dick','cock','pussy','nigger','fag','whore'
+];
+
+function isCleanName(str) {
+  let low = str.toLowerCase().replace(/[^a-zа-яё0-9]/g, '');
+  return !BAD_WORDS.some(w => low.includes(w));
 }
 
 function copySafe(text, onDone) {
@@ -1070,16 +1149,31 @@ function switchTab(t) {
 }
 
 function addFriend() {
-  let fid = prompt('Введите 4-значный ID друга:');
-  if (!fid) return;
-  fid = fid.replace('#', '').trim();
-  if (fid.length === 4 && !isNaN(fid) && fid !== myId) {
-    if (!friendsList.includes(fid)) {
-      friendsList.push(fid);
-      localStorage.setItem('sd_fr', friendsList.join(','));
+  openDialog({
+    title: 'Добавить друга',
+    msg: 'Введите 4-значный ID друга:',
+    input: true,
+    num: true,
+    maxLen: 4,
+    placeholder: '1234',
+    okText: 'Добавить',
+    cancel: true,
+    onOk: (raw) => {
+      let fid = (raw || '').replace('#', '').trim();
+      if (fid.length === 4 && !isNaN(fid) && fid !== myId) {
+        if (!friendsList.includes(fid)) {
+          friendsList.push(fid);
+          localStorage.setItem('sd_fr', friendsList.join(','));
+        }
+        renderSocial();
+      } else {
+        openDialog({
+          title: 'Неверный код',
+          msg: 'Введите корректный 4-значный ID друга (например, 4821).'
+        });
+      }
     }
-    renderSocial();
-  } else alert('Введите корректный 4-значный ID друга');
+  });
 }
 function getSaveKey(bSeed, dKey, df) {
   if (dKey) return 'sd_sav_day_' + dKey;
@@ -1113,7 +1207,7 @@ function openDiffModal() {
     let btn = document.createElement('button');
     btn.className = 'diff-btn';
     btn.innerHTML = '<div class="diff-left"><div class="diff-name">' +
-      d.name + ' • LVL ' + st.lvl + '</div><div class="diff-sub">' +
+      d.name + ' • УР. ' + st.lvl + '</div><div class="diff-sub">' +
       st.league.name + ' • ' + Math.round(100 * d.mult) +
       ' ★</div></div><div class="diff-tag">' +
       (hasSav ? 'Продолжить' : 'Играть') + '</div>';
@@ -1232,7 +1326,7 @@ function seededRng(s) {
 }
 
 function tone(f, d = .15, v = .07) {
-  if (!mus || document.hidden) return;
+  if (!mus || document.hidden || pausedBySDK) return;
   if (!ctx)
     ctx = new (window.AudioContext || window.webkitAudioContext)();
   if (ctx.state === 'suspended') ctx.resume();
@@ -1252,7 +1346,9 @@ function startAmbLoop() {
   let c = [261.6, 329.6, 392, 493.8, 523.2];
   let s = 0;
   amb = setInterval(() => {
-    if (!document.hidden && mus) tone(c[s++ % 5], 1.8, .035);
+    if (!document.hidden && !pausedBySDK && mus) {
+      tone(c[s++ % 5], 1.8, .035);
+    }
   }, 2100);
 }
 
@@ -1263,6 +1359,7 @@ function togMusic() {
     if (el) el.classList.toggle('on', mus);
   });
   if (mus) {
+    pausedBySDK = false;
     tone(523, .3, .12);
     startAmbLoop();
   } else {
@@ -1275,7 +1372,7 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     clearInterval(amb);
     if (ctx && ctx.state === 'running') ctx.suspend();
-  } else if (mus) {
+  } else if (mus && !pausedBySDK) {
     if (ctx && ctx.state === 'suspended') ctx.resume();
     startAmbLoop();
   }
@@ -1303,7 +1400,7 @@ function tryLoadSave(sKey) {
     t0 = Date.now();
     updateLimits();
     let brSt = getBranchStats(curDiff);
-    let title = 'LEVEL ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
+    let title = 'УРОВЕНЬ ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
     if (dailyKey) title = 'СУДОКУ ДНЯ • ' + dailyKey;
     else if (battleSeed) title = 'БАТЛ #' + battleSeed;
     document.getElementById('lTitle').textContent = title;
@@ -1316,262 +1413,8 @@ function tryLoadSave(sKey) {
     return false;
   }
 }
-function openGame(seed, dKey, df) {
-  document.getElementById('homeScr').classList.remove('active');
-  document.getElementById('socialScr').classList.remove('active');
-  document.getElementById('gameScr').classList.add('active');
-  curDiff = df || 'easy';
-  let sKey = getSaveKey(seed, dKey, curDiff);
-  if (sKey === 'sd_sav_bat' && seed) {
-    let raw = localStorage.getItem(sKey);
-    if (raw) {
-      try {
-        let parsed = JSON.parse(raw);
-        if (parsed.battleSeed === seed && tryLoadSave(sKey)) return;
-      } catch (e) {}
-    }
-  } else if (tryLoadSave(sKey)) return;
-  init(seed, dKey, curDiff);
-}
-
-function openBattleModal() {
-  let btn = document.getElementById('resBatBtn');
-  let raw = localStorage.getItem('sd_sav_bat');
-  if (raw) {
-    try {
-      let st = JSON.parse(raw);
-      btn.style.display = 'flex';
-      btn.textContent = 'Продолжить батл #' + st.battleSeed;
-    } catch (e) { btn.style.display = 'none'; }
-  } else btn.style.display = 'none';
-  document.getElementById('battleM').classList.add('show');
-}
-
-function resumeSavedBattle() {
-  let raw = localStorage.getItem('sd_sav_bat');
-  if (raw) {
-    try {
-      let st = JSON.parse(raw);
-      document.getElementById('battleM').classList.remove('show');
-      openGame(st.battleSeed, null, 'med');
-    } catch (e) {}
-  }
-}
-
-function startNewBattle() {
-  let raw = localStorage.getItem('sd_sav_bat');
-  if (raw && !confirm('Есть незавершённый батл. Начать новый?')) {
-    return;
-  }
-  localStorage.removeItem('sd_sav_bat');
-  document.getElementById('battleM').classList.remove('show');
-  let s = Math.floor(1000 + Math.random() * 9000);
-  openGame(s, null, 'med');
-}
-
-function joinBattle() {
-  let v = Number(document.getElementById('seedInp').value);
-  if (v >= 1000 && v <= 9999) {
-    let raw = localStorage.getItem('sd_sav_bat');
-    if (raw) {
-      try {
-        let st = JSON.parse(raw);
-        let msg = 'Заменить батл #' + st.battleSeed + ' на #' + v + '?';
-        if (st.battleSeed !== v && !confirm(msg)) return;
-      } catch (e) {}
-    }
-    document.getElementById('battleM').classList.remove('show');
-    openGame(v, null, 'med');
-  } else alert('Введите 4 цифры от 1000 до 9999');
-}
-
-function renderHome() {
-  checkNewDay();
-  syncBranchTabs('homeBranchTabs', curDiff);
-  let st = getBranchStats(curDiff);
-  document.getElementById('myIdPill').textContent = 'Ваш ID: #' + myId;
-  document.getElementById('hLvl').textContent =
-    'LEVEL ' + st.lvl + ' • ' + DIFFS[curDiff].name;
-  document.getElementById('hLeague').textContent = st.league.name;
-  document.getElementById('hTotalWins').textContent =
-    'Пройдено: ' + st.tot;
-  document.getElementById('streakNum').textContent = streak + ' дн.';
-  document.getElementById('hFill').style.width =
-    Math.max(10, st.wins / 3 * 100) + '%';
-  let hasSav = hasSavedKey('sd_sav_df_' + curDiff);
-  document.getElementById('mainPlayBtn').textContent =
-    (hasSav ? 'Продолжить: ' : 'Играть: ') + DIFFS[curDiff].name;
-  let isDone = dailyDone.includes(todayKey);
-  let isSav = hasSavedKey('sd_sav_day_' + todayKey);
-  let subTxt = 'Награда: ровно 200 ★ за сегодня';
-  if (isDone) subTxt = '✓ Сегодня пройдено! Загляни в календарь';
-  else if (isSav) subTxt = 'Есть начатая партия за сегодня';
-  document.getElementById('dailySub').textContent = subTxt;
-  let dBtnTxt = isSav ? 'Продолжить' : (isDone ? 'Ещё раз' : 'Играть');
-  document.getElementById('dailyPlayBtn').textContent = dBtnTxt;
-  let totAch = unlockedAch.length + veteranMonths.length;
-  document.getElementById('achBtnTxt').textContent =
-    'Достижения (' + totAch + ' открыто)';
-}
-
-async function renderSocial() {
-  checkNewDay();
-  syncBranchTabs('socialBranchTabs', socialDiff);
-  document.getElementById('socialBranchTabs').style.display =
-    curTab === 'league' ? 'flex' : 'none';
-  let myBr = getBranchStats(socialDiff);
-  document.getElementById('myIdPill2').textContent = 'Ваш ID: #' + myId;
-  document.getElementById('dayTag').textContent = todayStr;
-  let lbTitle = 'Общий турнир';
-  if (curTab === 'league') {
-    lbTitle = myBr.league.name + ' (' + DIFFS[socialDiff].name + ')';
-  } else if (curTab === 'friends') {
-    lbTitle = 'Мои друзья';
-  }
-  document.getElementById('lbMainTitle').textContent = lbTitle;
-  let batTxt = hasSavedKey('sd_sav_bat')
-    ? 'Батл с другом (есть активный)' : 'Батл с другом';
-  document.getElementById('openBatTxt').textContent = batTxt;
-  let list = document.getElementById('lbList');
-  list.innerHTML = '<div style="text-align:center;' +
-    'color:var(--mut);font-size:12px;padding:14px">' +
-    'Загрузка рейтинга...</div>';
-  await syncOnline();
-  let rows = await fetchLeaderboard();
-  if (!rows) rows = [];
-  if (!rows.some(x => x.id === myId)) {
-    let myBranches = {};
-    Object.keys(DIFFS).forEach(k => {
-      let s = getBranchStats(k);
-      myBranches[k] = {
-        lvl: s.lvl, lg: s.league.id, tot: s.tot, pts: branchPts[k] || 0
-      };
-    });
-    rows.push({
-      id: myId, name: myName, lvl: myBr.lvl, lg: myBr.league.id,
-      branches: myBranches, pts: pts, day: todayStr, strk: streak
-    });
-  }
-  rows = rows.map(p => {
-    if (curTab === 'league') {
-      let bData = p.branches && p.branches[socialDiff];
-      let pLvl = bData
-        ? bData.lvl : (socialDiff === 'easy' ? (p.lvl || 1) : 1);
-      let pLgId = bData ? bData.lg : getLeague(pLvl).id;
-      let pPts = (bData && bData.pts !== undefined)
-        ? bData.pts : (socialDiff === 'easy' ? (p.pts || 0) : 0);
-      return Object.assign({}, p, { _lvl: pLvl, _lg: pLgId, _pts: pPts });
-    } else {
-      let totAll = 0;
-      if (p.branches) {
-        Object.values(p.branches).forEach(b => totAll += (b.tot || 0));
-      } else {
-        totAll = ((p.lvl || 1) - 1) * 3;
-      }
-      let pLvl = Math.floor(totAll / 3) + 1;
-      return Object.assign({}, p, {
-        _lvl: pLvl, _lg: getLeague(pLvl).id, _pts: p.pts || 0
-      });
-    }
-  });
-  if (curTab === 'friends') {
-    rows = rows.filter(x =>
-      x.id === myId || friendsList.includes(x.id));
-  } else if (curTab === 'league') {
-    rows = rows.filter(x =>
-      x.id === myId || (x.day === todayStr && x._lg === myBr.league.id));
-  } else {
-    rows = rows.filter(x => x.day === todayStr || x.id === myId);
-  }
-  rows.sort((a, b) => b._pts - a._pts);
-
-  let myRank = rows.findIndex(x => x.id === myId);
-  if (myRank === 0 && rows.length >= 2 && rows[0]._pts > 0) {
-    if (curTab === 'league') unlockAch('top1lg');
-    if (curTab === 'all') unlockAch('top1day');
-  }
-
-  list.innerHTML = '';
-  if (curTab === 'friends' && rows.length === 1) {
-    let tip = document.createElement('div');
-    tip.style.cssText =
-      'font-size:12px;color:var(--mut);text-align:center;padding:8px';
-    tip.textContent =
-      'Пока здесь только вы. Нажмите кнопку выше и введите ID друга!';
-    list.appendChild(tip);
-  }
-  rows.forEach((p, idx) => {
-    let isMe = p.id === myId;
-    let pLg = getLeague(p._lvl).name.replace(' лига', '');
-    let r = document.createElement('div');
-    r.className = 'lb-row' + (isMe ? ' me' : '');
-    let rc = idx === 0 ? ' top1'
-      : (idx === 1 ? ' top2' : (idx === 2 ? ' top3' : ''));
-    r.innerHTML = '<div class="lb-left"><div class="rank' + rc + '">' +
-      (idx + 1) + '</div><div><div class="pname">' + p.name +
-      (isMe ? ' ✎' : '') + '</div><div class="plvl">Level ' +
-      p._lvl + ' (' + pLg + ') • #' + p.id +
-      '</div></div></div><div class="ppts">' + p._pts + ' ★</div>';
-    if (isMe) {
-      r.onclick = () => {
-        let n = prompt('Введите ваше имя для турнира:', myName);
-        if (n && n.trim()) {
-          myName = n.trim();
-          localStorage.setItem('sd_name', myName);
-          renderSocial();
-        }
-      };
-    }
-    list.appendChild(r);
-  });
-}
-
-function updateLimits() {
-  document.querySelectorAll('.heart').forEach((h, i) =>
-    h.classList.toggle('lost', i >= 3 - mistakes)
-  );
-  let hb = document.getElementById('hBadge');
-  let hl = document.getElementById('hLbl');
-  if (hintsLeft > 0) {
-    hb.textContent = hintsLeft;
-    hl.textContent = 'Подсказка';
-  } else {
-    hb.textContent = '+1';
-    hl.textContent = 'За рекл.';
-  }
-}
-
-function reviveWithAd() {
-  showRewardedAd(() => {
-    mistakes = 2;
-    for (let i = 0; i < 81; i++) {
-      if (!fix[i] && brd[i] !== 0 &&
-          brd[i] !== sol[Math.floor(i / 9)][i % 9]) {
-        brd[i] = 0;
-      }
-    }
-    updateLimits();
-    document.getElementById('loseM').classList.remove('show');
-    saveActiveGame();
-    draw();
-  });
-}
-
-function init(seed, dKey, df) {
-  mistakes = 0; hintsLeft = 3; elapsedBefore = 0;
-  updateLimits();
-  battleSeed = seed; dailyKey = dKey || null;
-  curDiff = df || curDiff || 'easy';
-  currentSeed = seed || Math.floor(1000 + Math.random() * 9000);
-  let rnd = seededRng(currentSeed);
-  let emptyCnt = dailyKey
-    ? 34 : (battleSeed ? 32 : DIFFS[curDiff].empty);
-  let built = buildUniquePuzzle(rnd, emptyCnt);
-  sol = built.sol;
-  brd = Array(81).fill(0);
-  fix = Array(81).fill(false);
-  nts = Array.from({ length: 81 }, () => []);
-  hist = [];
+  nts = Array.from({ length: 81 }, () => new Array());
+  hist = new Array();
   for (let i = 0; i < 81; i++) {
     if (built.puzzle[i] !== 0) {
       brd[i] = built.puzzle[i];
@@ -1580,7 +1423,7 @@ function init(seed, dKey, df) {
   }
   t0 = Date.now();
   let brSt = getBranchStats(curDiff);
-  let title = 'LEVEL ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
+  let title = 'УРОВЕНЬ ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
   if (dailyKey) title = 'СУДОКУ ДНЯ • ' + dailyKey;
   else if (battleSeed) title = 'БАТЛ #' + battleSeed;
   document.getElementById('lTitle').textContent = title;
@@ -1677,7 +1520,7 @@ function put(v) {
     tone(587, .08, .05);
   } else {
     pushHist();
-    nts[sel] = [];
+    nts[sel] = new Array();
     brd[sel] = v;
     if (v === sol[r][c]) {
       cleanNotesAround(sel, v);
@@ -1704,7 +1547,7 @@ function erase() {
   if (!fix[sel]) {
     pushHist();
     brd[sel] = 0;
-    nts[sel] = [];
+    nts[sel] = new Array();
     tone(330, .08, .05);
     saveActiveGame();
     draw();
@@ -1731,7 +1574,7 @@ function togNote() {
 }
 
 function hint() {
-  let e = [];
+  let e = new Array();
   for (let i = 0; i < 81; i++) {
     if (brd[i] != sol[Math.floor(i / 9)][i % 9]) e.push(i);
   }
@@ -1754,7 +1597,7 @@ function applyHintMove(e) {
   sel = t;
   let val = sol[Math.floor(t / 9)][t % 9];
   brd[t] = val;
-  nts[t] = [];
+  nts[t] = new Array();
   cleanNotesAround(t, val);
   tone(784, .25, .09);
   saveActiveGame();
@@ -1830,13 +1673,13 @@ async function win() {
   let newSt = getBranchStats(targetBranch);
 
   let txt = 'Ветка «' + DIFFS[targetBranch].name + '»: пройдено ' +
-    newSt.tot + ' • До LEVEL ' + (newSt.lvl + 1) + ': ' +
+    newSt.tot + ' • До УРОВНЯ ' + (newSt.lvl + 1) + ': ' +
     (3 - newSt.wins) + ' побед';
   if (newSt.wins === 0) {
     let lgBonus = newSt.league.id !== oldSt.league.id
       ? (' • ' + newSt.league.name + '!') : '!';
     txt = 'Новый уровень (' + DIFFS[targetBranch].name +
-      '): LEVEL ' + newSt.lvl + lgBonus;
+      '): УРОВЕНЬ ' + newSt.lvl + lgBonus;
   }
   localStorage.setItem('sd_p', pts);
   syncOnline();
@@ -1846,14 +1689,14 @@ async function win() {
 
   document.getElementById('sTime').textContent = tStr;
   document.getElementById('sPts').textContent = ptsLabel;
-  let wBadge = 'LEVEL ' + newSt.lvl + ' • ' + newSt.league.name.toUpperCase();
+  let wBadge = 'УРОВЕНЬ ' + newSt.lvl + ' • ' + newSt.league.name.toUpperCase();
   if (dailyKey) wBadge = 'СУДОКУ ДНЯ • ' + dailyKey;
   else if (battleSeed) wBadge = 'БАТЛ #' + battleSeed + ' ПРОЙДЕН';
   document.getElementById('wBadge').textContent = wBadge;
   document.getElementById('pHint').textContent = txt;
   document.getElementById('shareBtn').textContent =
     'Скопировать вызов другу (#' + currentSeed + ')';
-  lastWinText = 'Вызов в Aesthetic Sudoku! Поле #' + currentSeed +
+  lastWinText = 'Вызов в Эстетичное Судоку! Поле #' + currentSeed +
     '\nМоё время: ' + tStr + ' | Ошибок: ' + mistakes +
     '/3 | Баллы: ' + add + ' ★\nВведи код ' + currentSeed +
     ' в разделе «Батл с другом» и попробуй быстрее!';
