@@ -577,39 +577,94 @@ function renderHome() {
     ? `Продолжить (${DIFFS[st.saved.regular.curDiff || 'easy'].name})`
     : 'Выбрать сложность';
 }
-function renderSocial() {
-  const br = st.branch[socialBranch], myLg = getLeague(br.wins);
+let realLbCache = null;
+
+async function fetchYandexLeaderboard() {
+  if (!ysdk || !ysdk.leaderboards) return null;
+  try {
+    const res = await ysdk.leaderboards.getEntries('main_leaderboard', {
+      quantityTop: 20,
+      includeUser: true,
+      quantityAround: 5
+    });
+    realLbCache = res.entries || [];
+    return realLbCache;
+  } catch (e) {
+    return null;
+  }
+}
+
+async function renderSocial() {
+  const isLeague = curTab === 'league';
+  document.getElementById('socialBranchTabs').style.display = isLeague ? 'flex' : 'none';
   document.getElementById('myIdPill2').innerText = `Ваш ID: #${st.id}`;
-  document.getElementById('lbMainTitle').innerText = `${myLg} • ${DIFFS[socialBranch].name}`;
-  document.getElementById('dayTag').innerText = `Сегодня: ${br.pts} ★`;
-  const h = new Date().getHours() + 1;
-  const mult = socialBranch === 'easy' ? 1 : socialBranch === 'med' ? 1.4 : socialBranch === 'hard' ? 1.8 : 2.3;
-  const bots = [
-    { name: 'Алиса', pts: Math.round(h * 18 * mult), wins: br.wins + 2, id: '4821' },
-    { name: 'Максим', pts: Math.round(h * 14 * mult), wins: Math.max(0, br.wins - 1), id: '7390' },
-    { name: 'София', pts: Math.round(h * 11 * mult), wins: br.wins + 1, id: '1954' },
-    { name: 'Артём', pts: Math.round(h * 7 * mult), wins: Math.max(0, br.wins - 2), id: '8042' },
-    { name: 'Мия', pts: Math.round(h * 4 * mult), wins: br.wins, id: '3319' }
-  ];
-  const me = { name: `${st.name} (#${st.id})`, pts: br.pts, wins: br.wins, me: true };
-  let list = curTab === 'friends'
-    ? [me, ...st.friends.map(f => ({ name: `${f.name} (#${f.id})`, pts: Math.round((h * 12 + (+f.id % 50)) * mult), wins: f.lvl * 3 }))]
-    : [me, ...bots];
-  if (curTab === 'league') list = list.filter(p => p.me || getLeague(p.wins) === myLg);
-  list.sort((a, b) => b.pts - a.pts);
-  document.getElementById('lbList').innerHTML = list.map((p, i) => `
-    <div class="lb-row ${p.me ? 'me' : ''}">
+
+  const totalScore = Object.values(st.branch).reduce((sum, b) => sum + (b.exp || 0), 0);
+  const br = st.branch[socialBranch];
+  const myLg = getLeague(br.wins);
+
+  if (curTab === 'league') {
+    document.getElementById('lbMainTitle').innerText = `${myLg} • ${DIFFS[socialBranch].name}`;
+    document.getElementById('dayTag').innerText = `Сегодня: ${br.pts} ★`;
+    const list = [{ name: `${st.name} (#${st.id})`, pts: br.pts, sub: `${myLg} • ${br.wins} побед`, me: true }];
+    document.getElementById('lbList').innerHTML = renderLbRows(list);
+  } else if (curTab === 'all') {
+    document.getElementById('lbMainTitle').innerText = 'Онлайн-рейтинг • Все игроки';
+    document.getElementById('dayTag').innerText = `Очки: ${totalScore} ★`;
+    const entries = await fetchYandexLeaderboard();
+    let list = [];
+    if (entries && entries.length > 0) {
+      list = entries.map(e => ({
+        rank: e.rank,
+        name: e.player.publicName || `Игрок #${e.player.uniqueID.slice(0, 4)}`,
+        pts: e.score,
+        sub: `Место #${e.rank} в Яндекс Играх`,
+        me: player && e.player.uniqueID === player.getUniqueID()
+      }));
+    } else {
+      list = [{
+        rank: 1,
+        name: `${st.name} (#${st.id})`,
+        pts: totalScore,
+        sub: ysdk ? 'Вы первый в таблице! Сыграйте партию' : 'Откройте через Яндекс Игры для онлайн-таблицы',
+        me: true
+      }];
+    }
+    document.getElementById('lbList').innerHTML = renderLbRows(list);
+  } else if (curTab === 'friends') {
+    document.getElementById('lbMainTitle').innerText = 'Рейтинг друзей';
+    document.getElementById('dayTag').innerText = `Очки: ${totalScore} ★`;
+    const list = [
+      { name: `${st.name} (#${st.id})`, pts: totalScore, sub: `Всего побед: ${st.totalWins || 0}`, me: true },
+      ...st.friends.map(f => ({
+        name: `${f.name} (#${f.id})`,
+        pts: f.pts || 0,
+        sub: `Добавлен по ID #${f.id}`,
+        me: false
+      }))
+    ].sort((a, b) => b.pts - a.pts);
+    document.getElementById('lbList').innerHTML = renderLbRows(list);
+  }
+  document.getElementById('openBatTxt').innerText = st.saved.battle ? 'Продолжить батл с другом' : 'Батл с другом';
+}
+
+function renderLbRows(list) {
+  return list.map((p, i) => {
+    const pos = p.rank || (i + 1);
+    const topCls = pos === 1 ? 'top1' : pos === 2 ? 'top2' : pos === 3 ? 'top3' : '';
+    return `<div class="lb-row ${p.me ? 'me' : ''}">
       <div class="lb-left">
-        <div class="rank ${i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : ''}">${i + 1}</div>
+        <div class="rank ${topCls}">${pos}</div>
         <div>
           <div class="pname">${p.name}</div>
-          <div class="plvl">${getLeague(p.wins)} • ${p.wins} побед</div>
+          <div class="plvl">${p.sub}</div>
         </div>
       </div>
       <div class="ppts">${p.pts} ★</div>
-    </div>`).join('');
-  document.getElementById('openBatTxt').innerText = st.saved.battle ? 'Продолжить батл с другом' : 'Батл с другом';
+    </div>`;
+  }).join('');
 }
+
 function switchTab(t) {
   curTab = t;
   document.getElementById('tabLeague').classList.toggle('active', t === 'league');
@@ -618,6 +673,7 @@ function switchTab(t) {
   document.getElementById('addFrBtn').style.display = t === 'friends' ? 'block' : 'none';
   renderSocial();
 }
+
 function copyMyId() {
   navigator.clipboard?.writeText(st.id);
   showDialog('Ваш ID скопирован', `Код #${st.id} скопирован! Отправьте его другу для рейтинга.`);
@@ -864,6 +920,13 @@ function win() {
   document.getElementById('shareBtn').dataset.sec = s;
   document.getElementById('winM').classList.add('show');
   setTimeout(() => document.getElementById('mFill').style.width = ((br.exp % 300) / 3) + '%', 150);
+    const totalScore = Object.values(st.branch).reduce((sum, b) => sum + (b.exp || 0), 0);
+  if (ysdk && ysdk.leaderboards) {
+    ysdk.isAvailableMethod('leaderboards.setScore').then(ok => {
+      if (ok) ysdk.leaderboards.setScore('main_leaderboard', totalScore);
+    }).catch(() => {});
+  }
+
   if (ysdk && ysdk.adv) ysdk.adv.showFullscreenAdv();
 }
 function copyChallenge() {
