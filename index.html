@@ -82,8 +82,7 @@ svg.ico-sm { width: 14px; height: 14px; }
 .screen.active { display: flex; }
 .top {
   display: flex; justify-content: space-between;
-  align-items: center; width: 100%;
-  flex-shrink: 0; gap: 8px;
+  align-items: center; width: 100%; flex-shrink: 0; gap: 8px;
 }
 .top-right { display: flex; align-items: center; gap: 8px; }
 .id-pill {
@@ -105,8 +104,7 @@ svg.ico-sm { width: 14px; height: 14px; }
   display: flex; justify-content: center;
   align-items: center; cursor: pointer;
   box-shadow: 0 4px 12px rgba(0,0,0,.05);
-  transition: .15s; font-size: 16px;
-  position: relative; flex-shrink: 0;
+  transition: .15s; font-size: 16px; position: relative; flex-shrink: 0;
 }
 .cbtn:active { transform: scale(.9); }
 .cbtn.on { background: var(--acc); color: #fff; }
@@ -125,8 +123,7 @@ svg.ico-sm { width: 14px; height: 14px; }
 }
 .branch-tabs {
   display: flex; background: var(--bg); padding: 3px;
-  border-radius: 12px; margin-bottom: 10px;
-  gap: 3px; flex-shrink: 0;
+  border-radius: 12px; margin-bottom: 10px; gap: 3px; flex-shrink: 0;
 }
 .btab {
   flex: 1; padding: 6px 2px; border: none;
@@ -148,128 +145,69 @@ svg.ico-sm { width: 14px; height: 14px; }
 }
 .league-sub {
   font-size: 11px; font-weight: 700; color: var(--acc);
-  margin-bottom: 7px; display: flex;
-  justify-content: space-between;
+  margin-bottom: 7px; display: flex; justify-content: space-between;
 }
 .streak-pill {
   display: flex; align-items: center; gap: 4px;
   background: var(--rel); color: var(--acc);
-  font-size: 12px; font-weight: 800;
-  padding: 4px 10px; border-radius: 99px;
+  font-size: 12px; font-weight: 800; padding: 4px 10px; border-radius: 99px;
 }
-.cap {
-  width: 100%; height: 8px; background: var(--l1);
-  border-radius: 99px; overflow: hidden;
-}
-.cap-f {
-  height: 100%; width: 15%; background: var(--acc);
-  border-radius: 99px; transition: width .8s ease;
-}
-.daily-box {
-  display: flex; justify-content: space-between;
-  align-items: center; gap: 10px;
-}
+.cap { width: 100%; height: 8px; background: var(--l1); border-radius: 99px; overflow: hidden; }
+.cap-f { height: 100%; width: 15%; background: var(--acc); border-radius: 99px; transition: width .8s ease; }
+.daily-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
 .daily-info { display: flex; flex-direction: column; gap: 3px; }
-.daily-title {
-  font-size: 15px; font-weight: 800; color: var(--txt);
-  display: flex; align-items: center; gap: 6px;
-}
+.daily-title { font-size: 15px; font-weight: 800; color: var(--txt); display: flex; align-items: center; gap: 6px; }
 .daily-sub { font-size: 12px; color: var(--mut); font-weight: 600; }
 .daily-btns { display: flex; gap: 6px; }
-.mini-btn {
-  padding: 9px 13px; border-radius: 13px; border: none;
-  background: var(--acc); color: #fff;
-  font-size: 12px; font-weight: 800; cursor: pointer;
-}
+.mini-btn { padding: 9px 13px; border-radius: 13px; border: none; background: var(--acc); color: #fff; font-size: 12px; font-weight: 800; cursor: pointer; }
 .mini-btn.sec { background: var(--rel); color: var(--acc); }
-.menu-stack {
-  display: flex; flex-direction: column;
-  gap: 9px; margin-top: auto;
-}
+.menu-stack { display: flex; flex-direction: column; gap: 9px; margin-top: auto; }
 .play-btn {
-  width: 100%; padding: 14px; border-radius: 16px;
-  border: none; background: var(--acc); color: #fff;
-  font-size: 15px; font-weight: 800; letter-spacing: .4px;
-  cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.12);
-  transition: .15s; display: flex; justify-content: center;
-  align-items: center; gap: 8px;
+  width: 100%; padding: 14px; border-radius: 16px; border: none;
+  background: var(--acc); color: #fff; font-size: 15px; font-weight: 800;
+  letter-spacing: .4px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.12);
+  transition: .15s; display: flex; justify-content: center; align-items: center; gap: 8px;
 }
 .play-btn:active { transform: scale(.97); }
 .battle-btn {
-  width: 100%; padding: 12px; border-radius: 16px;
-  border: 1.5px solid var(--l2); background: var(--card);
-  color: var(--acc); font-size: 14px; font-weight: 800;
-  cursor: pointer; transition: .15s; display: flex;
-  justify-content: center; align-items: center; gap: 8px;
+  width: 100%; padding: 12px; border-radius: 16px; border: 1.5px solid var(--l2);
+  background: var(--card); color: var(--acc); font-size: 14px; font-weight: 800;
+  cursor: pointer; transition: .15s; display: flex; justify-content: center; align-items: center; gap: 8px;
 }
 .battle-btn:active { transform: scale(.97); background: var(--rel); }
 .sec-btn {
-  width: 100%; padding: 11px; border-radius: 16px;
-  border: none; background: var(--bg); color: var(--txt);
-  font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px;
+  width: 100%; padding: 11px; border-radius: 16px; border: none;
+  background: var(--bg); color: var(--txt); font-size: 14px; font-weight: 700; cursor: pointer; margin-top: 8px;
 }
 .nav-bar {
-  display: flex; background: var(--card); padding: 5px;
-  border-radius: 18px; box-shadow: 0 4px 16px rgba(0,0,0,.06);
-  flex-shrink: 0; gap: 6px;
+  display: flex; background: var(--card); padding: 5px; border-radius: 18px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.06); flex-shrink: 0; gap: 6px;
 }
 .nav-btn {
-  flex: 1; padding: 9px; border: none; border-radius: 13px;
-  background: transparent; color: var(--mut);
-  font-size: 12px; font-weight: 800; cursor: pointer;
-  display: flex; justify-content: center;
-  align-items: center; gap: 6px; transition: .2s;
+  flex: 1; padding: 9px; border: none; border-radius: 13px; background: transparent;
+  color: var(--mut); font-size: 12px; font-weight: 800; cursor: pointer;
+  display: flex; justify-content: center; align-items: center; gap: 6px; transition: .2s;
 }
 .nav-btn.active { background: var(--sel); color: var(--acc); }
 .lb-card {
-  background: var(--card); border-radius: 22px; padding: 13px;
-  flex: 1; min-height: 0; display: flex; flex-direction: column;
-  box-shadow: 0 8px 24px rgba(0,0,0,.05); overflow: hidden;
+  background: var(--card); border-radius: 22px; padding: 13px; flex: 1; min-height: 0;
+  display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(0,0,0,.05); overflow: hidden;
 }
-.lb-head {
-  display: flex; justify-content: space-between;
-  align-items: center; margin-bottom: 8px; flex-shrink: 0;
-}
+.lb-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-shrink: 0; }
 .lb-title { font-size: 15px; font-weight: 800; color: var(--txt); }
-.lb-tag {
-  font-size: 11px; font-weight: 700; color: var(--acc);
-  background: var(--rel); padding: 3px 9px; border-radius: 99px;
-}
-.tabs {
-  display: flex; background: var(--bg); padding: 3px;
-  border-radius: 12px; margin-bottom: 6px; flex-shrink: 0;
-}
-.tab {
-  flex: 1; padding: 6px 4px; border: none; border-radius: 9px;
-  background: transparent; font-size: 11px; font-weight: 800;
-  color: var(--mut); cursor: pointer;
-}
-.tab.active {
-  background: var(--card); color: var(--acc);
-  box-shadow: 0 2px 6px rgba(0,0,0,.06);
-}
+.lb-tag { font-size: 11px; font-weight: 700; color: var(--acc); background: var(--rel); padding: 3px 9px; border-radius: 99px; }
+.tabs { display: flex; background: var(--bg); padding: 3px; border-radius: 12px; margin-bottom: 6px; flex-shrink: 0; }
+.tab { flex: 1; padding: 6px 4px; border: none; border-radius: 9px; background: transparent; font-size: 11px; font-weight: 800; color: var(--mut); cursor: pointer; }
+.tab.active { background: var(--card); color: var(--acc); box-shadow: 0 2px 6px rgba(0,0,0,.06); }
 .add-fr-btn {
-  width: 100%; padding: 8px; border-radius: 11px;
-  border: 1.5px dashed var(--l2); background: var(--rel);
-  color: var(--acc); font-size: 12px; font-weight: 800;
-  cursor: pointer; margin-bottom: 8px; flex-shrink: 0;
+  width: 100%; padding: 8px; border-radius: 11px; border: 1.5px dashed var(--l2);
+  background: var(--rel); color: var(--acc); font-size: 12px; font-weight: 800; cursor: pointer; margin-bottom: 8px; flex-shrink: 0;
 }
-.lb-list {
-  display: flex; flex-direction: column; gap: 6px;
-  overflow-y: auto; padding-right: 2px;
-}
-.lb-row {
-  display: flex; align-items: center;
-  justify-content: space-between; padding: 8px 11px;
-  border-radius: 13px; background: var(--bg);
-}
+.lb-list { display: flex; flex-direction: column; gap: 6px; overflow-y: auto; padding-right: 2px; }
+.lb-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 11px; border-radius: 13px; background: var(--bg); }
 .lb-row.me { background: var(--sel); border: 1.5px solid var(--acc); }
 .lb-left { display: flex; align-items: center; gap: 9px; }
-.rank {
-  width: 23px; height: 23px; border-radius: 50%;
-  background: var(--card); display: flex; justify-content: center;
-  align-items: center; font-size: 11px; font-weight: 800; color: var(--txt);
-}
+.rank { width: 23px; height: 23px; border-radius: 50%; background: var(--card); display: flex; justify-content: center; align-items: center; font-size: 11px; font-weight: 800; color: var(--txt); }
 .rank.top1 { background: #FDE68A; color: #92400E; }
 .rank.top2 { background: #E5E7EB; color: #374151; }
 .rank.top3 { background: #FDBA74; color: #7C2D12; }
@@ -278,42 +216,19 @@ svg.ico-sm { width: 14px; height: 14px; }
 .ppts { font-size: 13px; font-weight: 800; color: var(--acc); }
 .diff-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
 .diff-btn {
-  width: 100%; padding: 12px 14px; border-radius: 15px;
-  border: 1.5px solid var(--l2); background: var(--bg);
-  display: flex; justify-content: space-between;
-  align-items: center; cursor: pointer; transition: .15s;
+  width: 100%; padding: 12px 14px; border-radius: 15px; border: 1.5px solid var(--l2);
+  background: var(--bg); display: flex; justify-content: space-between; align-items: center; cursor: pointer; transition: .15s;
 }
 .diff-btn:active { transform: scale(.98); background: var(--sel); }
 .diff-left { text-align: left; }
 .diff-name { font-size: 14px; font-weight: 800; color: var(--txt); }
 .diff-sub { font-size: 11px; color: var(--mut); }
-.diff-tag {
-  font-size: 11px; font-weight: 800; color: var(--acc);
-  background: var(--card); padding: 4px 10px; border-radius: 99px;
-}
-.board-area {
-  flex: 1; min-height: 0; display: flex;
-  justify-content: center; align-items: center; width: 100%;
-}
-.bwrap {
-  background: var(--card); border-radius: 20px; padding: 7px;
-  box-shadow: 0 10px 28px rgba(0,0,0,.06);
-  aspect-ratio: 1/1; height: 100%; max-height: 100%;
-  max-width: 100%; width: auto;
-}
+.diff-tag { font-size: 11px; font-weight: 800; color: var(--acc); background: var(--card); padding: 4px 10px; border-radius: 99px; }
+.board-area { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; width: 100%; }
+.bwrap { background: var(--card); border-radius: 20px; padding: 7px; box-shadow: 0 10px 28px rgba(0,0,0,.06); aspect-ratio: 1/1; height: 100%; max-height: 100%; max-width: 100%; width: auto; }
 @media (max-aspect-ratio: 3/4) { .bwrap { width: 100%; height: auto; } }
-.board {
-  display: grid; grid-template-columns: repeat(9, 1fr);
-  grid-template-rows: repeat(9, 1fr); width: 100%; height: 100%;
-  border-radius: 14px; overflow: hidden; border: 1.5px solid var(--l2);
-}
-.cell {
-  display: flex; justify-content: center; align-items: center;
-  font-size: clamp(16px, 4.5vw, 22px); font-weight: 700;
-  color: var(--acc); border-right: 1px solid var(--l1);
-  border-bottom: 1px solid var(--l1); cursor: pointer;
-  transition: background .15s, transform .15s;
-}
+.board { display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); width: 100%; height: 100%; border-radius: 14px; overflow: hidden; border: 1.5px solid var(--l2); }
+.cell { display: flex; justify-content: center; align-items: center; font-size: clamp(16px, 4.5vw, 22px); font-weight: 700; color: var(--acc); border-right: 1px solid var(--l1); border-bottom: 1px solid var(--l1); cursor: pointer; transition: background .15s, transform .15s; }
 .cell:nth-child(9n) { border-right: none; }
 .cell:nth-child(n+73) { border-bottom: none; }
 .cell.br { border-right: 1.5px solid var(--l2); }
@@ -323,72 +238,31 @@ svg.ico-sm { width: 14px; height: 14px; }
 .cell.same { background: var(--same); }
 .cell.sel { background: var(--sel); transform: scale(1.06); z-index: 2; border-radius: 6px; }
 .cell.err { background: #FDE8EC; color: var(--err); }
-.notes {
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  width: 100%; height: 100%; padding: 1px;
-  font-size: 8px; color: var(--mut);
-}
+.notes { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; height: 100%; padding: 1px; font-size: 8px; color: var(--mut); }
 .notes span { display: flex; justify-content: center; align-items: center; }
-.tools {
-  display: flex; justify-content: center; gap: 20px;
-  margin: 2px 0; flex-shrink: 0;
-}
-.titem {
-  display: flex; flex-direction: column; align-items: center;
-  gap: 3px; font-size: 11px; font-weight: 600; color: var(--mut);
-}
+.tools { display: flex; justify-content: center; gap: 20px; margin: 2px 0; flex-shrink: 0; }
+.titem { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--mut); }
 .pad { display: flex; flex-direction: column; gap: 7px; align-items: center; flex-shrink: 0; }
 .row { display: flex; gap: 8px; justify-content: center; width: 100%; }
-.nbtn {
-  flex: 1; max-width: 56px; height: 42px; border-radius: 14px;
-  border: none; background: var(--card); color: var(--txt);
-  font-size: 19px; font-weight: 700; cursor: pointer;
-  box-shadow: 0 4px 12px rgba(0,0,0,.05); transition: .12s;
-}
+.nbtn { flex: 1; max-width: 56px; height: 42px; border-radius: 14px; border: none; background: var(--card); color: var(--txt); font-size: 19px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 12px rgba(0,0,0,.05); transition: .12s; }
 .nbtn:active { transform: scale(.9); background: var(--sel); }
 .nbtn.done { opacity: .3; pointer-events: none; }
-.modal {
-  position: absolute; inset: 0; background: rgba(0,0,0,.4);
-  backdrop-filter: blur(5px); display: flex; justify-content: center;
-  align-items: center; padding: 18px; opacity: 0;
-  pointer-events: none; transition: .3s; z-index: 10;
-}
+.modal { position: absolute; inset: 0; background: rgba(0,0,0,.4); backdrop-filter: blur(5px); display: flex; justify-content: center; align-items: center; padding: 18px; opacity: 0; pointer-events: none; transition: .3s; z-index: 10; }
 .modal.show { opacity: 1; pointer-events: auto; }
-.wcard {
-  background: var(--card); width: 100%; max-height: 88%;
-  overflow-y: auto; border-radius: 26px; padding: 20px 16px;
-  text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.2);
-}
+.wcard { background: var(--card); width: 100%; max-height: 88%; overflow-y: auto; border-radius: 26px; padding: 20px 16px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,.2); }
 .sgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
 .sbox { background: var(--bg); padding: 10px; border-radius: 14px; }
-.code-input {
-  width: 100%; padding: 12px; border-radius: 14px;
-  border: 1.5px solid var(--l2); background: var(--bg);
-  font-size: 18px; font-weight: 800; text-align: center;
-  letter-spacing: 2px; color: var(--txt); margin: 10px 0; outline: none;
-}
+.code-input { width: 100%; padding: 12px; border-radius: 14px; border: 1.5px solid var(--l2); background: var(--bg); font-size: 18px; font-weight: 800; text-align: center; letter-spacing: 2px; color: var(--txt); margin: 10px 0; outline: none; }
 .cal-head { display: flex; justify-content: space-between; align-items: center; margin: 10px 0; }
 .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 10px 0; }
-.cal-day {
-  aspect-ratio: 1/1; border-radius: 11px; background: var(--bg);
-  display: flex; justify-content: center; align-items: center;
-  font-size: 13px; font-weight: 800; color: var(--txt);
-  cursor: pointer; border: 1.5px solid transparent;
-}
+.cal-day { aspect-ratio: 1/1; border-radius: 11px; background: var(--bg); display: flex; justify-content: center; align-items: center; font-size: 13px; font-weight: 800; color: var(--txt); cursor: pointer; border: 1.5px solid transparent; }
 .cal-day.done { background: var(--acc); color: #fff; }
 .cal-day.today { border-color: var(--acc); }
 .cal-day.future { opacity: .35; pointer-events: none; }
 .ach-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; text-align: left; }
-.ach-item {
-  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
-  border-radius: 15px; background: var(--bg); opacity: .55; transition: .2s;
-}
+.ach-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 15px; background: var(--bg); opacity: .55; transition: .2s; }
 .ach-item.unlocked { opacity: 1; background: var(--rel); border: 1.5px solid var(--acc); }
-.ach-ico {
-  width: 36px; height: 36px; border-radius: 12px;
-  background: var(--card); color: var(--acc);
-  display: flex; justify-content: center; align-items: center; flex-shrink: 0;
-}
+.ach-ico { width: 36px; height: 36px; border-radius: 12px; background: var(--card); color: var(--acc); display: flex; justify-content: center; align-items: center; flex-shrink: 0; }
 .ach-name { font-size: 13px; font-weight: 800; color: var(--txt); }
 .ach-desc { font-size: 11px; color: var(--mut); }
 </style>
@@ -400,18 +274,11 @@ svg.ico-sm { width: 14px; height: 14px; }
       <div class="id-pill" id="myIdPill" onclick="copyMyId()">Ваш ID: #0000</div>
       <div class="top-right">
         <button class="cbtn" onclick="nextTheme()" title="Сменить тему">
-          <svg class="ico" viewBox="0 0 24 24">
-            <circle cx="13.5" cy="6.5" r=".5"/>
-            <circle cx="17.5" cy="10.5" r=".5"/>
-            <circle cx="8.5" cy="7.5" r=".5"/>
-            <circle cx="6.5" cy="12.5" r=".5"/>
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>
-          </svg>
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
         </button>
         <button class="cbtn" id="mBtn1" onclick="togMusic()">♪</button>
       </div>
     </div>
-
     <div class="card">
       <div class="branch-tabs" id="homeBranchTabs">
         <button class="btab active" data-df="easy" onclick="selectHomeBranch('easy')">Лёгкий</button>
@@ -422,9 +289,7 @@ svg.ico-sm { width: 14px; height: 14px; }
       <div class="lvl-head">
         <div class="lvl-t" id="hLvl">УРОВЕНЬ 1</div>
         <div class="streak-pill" id="streakPill">
-          <svg class="ico ico-sm" viewBox="0 0 24 24">
-            <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>
-          </svg>
+          <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
           <span id="streakNum">0 дн.</span>
         </div>
       </div>
@@ -434,16 +299,10 @@ svg.ico-sm { width: 14px; height: 14px; }
       </div>
       <div class="cap"><div class="cap-f" id="hFill"></div></div>
     </div>
-
     <div class="card daily-box">
       <div class="daily-info">
         <div class="daily-title">
-          <svg class="ico" viewBox="0 0 24 24">
-            <rect x="3" y="4" width="18" height="18" rx="2"/>
-            <line x1="16" y1="2" x2="16" y2="6"/>
-            <line x1="8" y1="2" x2="8" y2="6"/>
-            <line x1="3" y1="10" x2="21" y2="10"/>
-          </svg>
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           <span>Судоку дня</span>
         </div>
         <div class="daily-sub" id="dailySub">Награда: ровно 200 ★ за сегодня</div>
@@ -453,61 +312,34 @@ svg.ico-sm { width: 14px; height: 14px; }
         <button class="mini-btn" id="dailyPlayBtn" onclick="playTodayDaily()">Играть</button>
       </div>
     </div>
-
     <div class="menu-stack">
       <button class="play-btn" id="mainPlayBtn" onclick="openDiffModal()">Выбрать сложность</button>
       <button class="battle-btn" onclick="openAch()">
-        <svg class="ico" viewBox="0 0 24 24">
-          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
-          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
-          <path d="M4 22h16"/>
-          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
-          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
-          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-        </svg>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
         <span id="achBtnTxt">Коллекция достижений</span>
       </button>
     </div>
-
     <div class="nav-bar">
       <button class="nav-btn active" onclick="showMainTab('home')">
-        <svg class="ico ico-sm" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7"/>
-          <rect x="14" y="3" width="7" height="7"/>
-          <rect x="14" y="14" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/>
-        </svg>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         <span>Главная</span>
       </button>
       <button class="nav-btn" onclick="showMainTab('social')">
-        <svg class="ico ico-sm" viewBox="0 0 24 24">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>Турнир и батлы</span>
       </button>
     </div>
   </div>
-
   <div class="screen" id="socialScr">
     <div class="top">
       <div class="id-pill" id="myIdPill2" onclick="copyMyId()">Ваш ID: #0000</div>
       <div class="top-right">
         <button class="cbtn" onclick="nextTheme()">
-          <svg class="ico" viewBox="0 0 24 24">
-            <circle cx="13.5" cy="6.5" r=".5"/>
-            <circle cx="17.5" cy="10.5" r=".5"/>
-            <circle cx="8.5" cy="7.5" r=".5"/>
-            <circle cx="6.5" cy="12.5" r=".5"/>
-            <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/>
-          </svg>
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16c3.3 0 6-2.7 6-6 0-4.9-4.5-8.6-10-8.6z"/></svg>
         </button>
         <button class="cbtn" id="mBtn3" onclick="togMusic()">♪</button>
       </div>
     </div>
-
     <div class="lb-card">
       <div class="lb-head">
         <span class="lb-title" id="lbMainTitle">Бронзовая лига</span>
@@ -529,34 +361,17 @@ svg.ico-sm { width: 14px; height: 14px; }
       </button>
       <div class="lb-list" id="lbList"></div>
     </div>
-
     <button class="battle-btn" id="openBatBtn" onclick="openBattleModal()">
-      <svg class="ico" viewBox="0 0 24 24">
-        <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-        <line x1="13" y1="19" x2="19" y2="13"/>
-        <line x1="16" y1="16" x2="20" y2="20"/>
-        <line x1="19" y1="21" x2="21" y2="19"/>
-      </svg>
+      <svg class="ico" viewBox="0 0 24 24"><polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/><line x1="13" y1="19" x2="19" y2="13"/><line x1="16" y1="16" x2="20" y2="20"/><line x1="19" y1="21" x2="21" y2="19"/></svg>
       <span id="openBatTxt">Батл с другом</span>
     </button>
-
     <div class="nav-bar">
       <button class="nav-btn" onclick="showMainTab('home')">
-        <svg class="ico ico-sm" viewBox="0 0 24 24">
-          <rect x="3" y="3" width="7" height="7"/>
-          <rect x="14" y="3" width="7" height="7"/>
-          <rect x="14" y="14" width="7" height="7"/>
-          <rect x="3" y="14" width="7" height="7"/>
-        </svg>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
         <span>Главная</span>
       </button>
       <button class="nav-btn active" onclick="showMainTab('social')">
-        <svg class="ico ico-sm" viewBox="0 0 24 24">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-          <circle cx="9" cy="7" r="4"/>
-          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-        </svg>
+        <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         <span>Турнир и батлы</span>
       </button>
     </div>
@@ -564,174 +379,91 @@ svg.ico-sm { width: 14px; height: 14px; }
   <div class="screen" id="gameScr">
     <div class="top">
       <button class="cbtn" onclick="openHome()">←</button>
-      <div class="hearts" id="heartsBox">
-        <span class="heart">♥</span>
-        <span class="heart">♥</span>
-        <span class="heart">♥</span>
-      </div>
+      <div class="hearts" id="heartsBox"><span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span></div>
       <button class="cbtn" id="mBtn2" onclick="togMusic()">♪</button>
     </div>
     <div class="card" style="width:88%;margin:0 auto;padding:8px 14px;text-align:center">
-      <div class="lvl-t" id="lTitle" style="margin-bottom:5px;font-size:14px">
-        УРОВЕНЬ 1 • Лёгкий
-      </div>
+      <div class="lvl-t" id="lTitle" style="margin-bottom:5px;font-size:14px">УРОВЕНЬ 1 • Лёгкий</div>
       <div class="cap"><div class="cap-f" id="cFill"></div></div>
     </div>
-    <div class="board-area">
-      <div class="bwrap"><div class="board" id="board"></div></div>
-    </div>
+    <div class="board-area"><div class="bwrap"><div class="board" id="board"></div></div></div>
     <div class="tools">
-      <div class="titem">
-        <button class="cbtn" onclick="undo()">↶</button><span>Назад</span>
-      </div>
-      <div class="titem">
-        <button class="cbtn" onclick="erase()">⌫</button><span>Ластик</span>
-      </div>
-      <div class="titem">
-        <button class="cbtn" id="nBtn" onclick="togNote()">✎</button><span>Заметки</span>
-      </div>
-      <div class="titem">
-        <button class="cbtn" id="hBtn" onclick="hint()">
-          ✦<span class="badge" id="hBadge">3</span>
-        </button>
-        <span id="hLbl">Подсказка</span>
-      </div>
+      <div class="titem"><button class="cbtn" onclick="undo()">↶</button><span>Назад</span></div>
+      <div class="titem"><button class="cbtn" onclick="erase()">⌫</button><span>Ластик</span></div>
+      <div class="titem"><button class="cbtn" id="nBtn" onclick="togNote()">✎</button><span>Заметки</span></div>
+      <div class="titem"><button class="cbtn" id="hBtn" onclick="hint()">✦<span class="badge" id="hBadge">3</span></button><span id="hLbl">Подсказка</span></div>
     </div>
     <div class="pad">
-      <div class="row">
-        <button class="nbtn" onclick="put(1)">1</button>
-        <button class="nbtn" onclick="put(2)">2</button>
-        <button class="nbtn" onclick="put(3)">3</button>
-        <button class="nbtn" onclick="put(4)">4</button>
-        <button class="nbtn" onclick="put(5)">5</button>
-      </div>
-      <div class="row">
-        <button class="nbtn" onclick="put(6)">6</button>
-        <button class="nbtn" onclick="put(7)">7</button>
-        <button class="nbtn" onclick="put(8)">8</button>
-        <button class="nbtn" onclick="put(9)">9</button>
-      </div>
+      <div class="row"><button class="nbtn" onclick="put(1)">1</button><button class="nbtn" onclick="put(2)">2</button><button class="nbtn" onclick="put(3)">3</button><button class="nbtn" onclick="put(4)">4</button><button class="nbtn" onclick="put(5)">5</button></div>
+      <div class="row"><button class="nbtn" onclick="put(6)">6</button><button class="nbtn" onclick="put(7)">7</button><button class="nbtn" onclick="put(8)">8</button><button class="nbtn" onclick="put(9)">9</button></div>
     </div>
   </div>
-
   <div class="modal" id="diffM">
     <div class="wcard">
       <div style="font-size:12px;font-weight:800;color:var(--acc)">СВОБОДНЫЙ ВЫБОР</div>
-      <div style="font-size:20px;font-weight:800;color:var(--txt);margin-top:2px">
-        Уровень сложности
-      </div>
+      <div style="font-size:20px;font-weight:800;color:var(--txt);margin-top:2px">Уровень сложности</div>
       <div class="diff-list" id="diffList"></div>
-      <button class="sec-btn" onclick="document.getElementById('diffM').classList.remove('show')">
-        Закрыть
-      </button>
+      <button class="sec-btn" onclick="document.getElementById('diffM').classList.remove('show')">Закрыть</button>
     </div>
   </div>
-
   <div class="modal" id="calM">
     <div class="wcard">
       <div style="font-size:12px;font-weight:800;color:var(--acc)">ЕЖЕДНЕВНЫЙ ЧЕЛЛЕНДЖ</div>
       <div class="cal-head">
         <button class="cbtn" onclick="shiftMonth(-1)">‹</button>
-        <div style="font-size:17px;font-weight:800;color:var(--txt)" id="calMonthTitle">
-          Декабрь 2026
-        </div>
+        <div style="font-size:17px;font-weight:800;color:var(--txt)" id="calMonthTitle">Декабрь 2026</div>
         <button class="cbtn" onclick="shiftMonth(1)">›</button>
       </div>
-      <div style="font-size:12px;color:var(--mut)" id="calProgress">
-        Пройдено 0 из 31 дней
-      </div>
+      <div style="font-size:12px;color:var(--mut)" id="calProgress">Пройдено 0 из 31 дней</div>
       <div class="cal-grid" id="calGrid"></div>
-      <button class="sec-btn" onclick="document.getElementById('calM').classList.remove('show')">
-        Закрыть
-      </button>
+      <button class="sec-btn" onclick="document.getElementById('calM').classList.remove('show')">Закрыть</button>
     </div>
   </div>
-
   <div class="modal" id="achM">
     <div class="wcard">
       <div style="font-size:12px;font-weight:800;color:var(--acc)">ТВОИ НАГРАДЫ</div>
-      <div style="font-size:20px;font-weight:800;color:var(--txt);margin-top:2px">
-        Коллекция достижений
-      </div>
+      <div style="font-size:20px;font-weight:800;color:var(--txt);margin-top:2px">Коллекция достижений</div>
       <div class="ach-list" id="achList"></div>
-      <button class="sec-btn" onclick="document.getElementById('achM').classList.remove('show')">
-        Закрыть
-      </button>
+      <button class="sec-btn" onclick="document.getElementById('achM').classList.remove('show')">Закрыть</button>
     </div>
   </div>
-
   <div class="modal" id="battleM">
     <div class="wcard">
-      <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:4px">
-        ДУЭЛЬ ДЛЯ ЛЮБОГО УРОВНЯ
-      </div>
+      <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:4px">ДУЭЛЬ ДЛЯ ЛЮБОГО УРОВНЯ</div>
       <div style="font-size:21px;font-weight:800;color:var(--txt)">Батл с другом</div>
-      <div style="font-size:13px;color:var(--mut);margin-top:6px">
-        Одинаковое поле для двоих, даже если у вас разные уровни.
-      </div>
-      <button class="play-btn" id="resBatBtn" style="display:none;margin-top:14px" onclick="resumeSavedBattle()">
-        Продолжить батл
-      </button>
-      <button class="play-btn" style="margin-top:10px" onclick="startNewBattle()">
-        Создать новое поле батла
-      </button>
-      <div style="font-size:12px;color:var(--mut);margin-top:14px">
-        Или введите 4-значный код поля от друга:
-      </div>
+      <div style="font-size:13px;color:var(--mut);margin-top:6px">Одинаковое поле для двоих, даже если у вас разные уровни.</div>
+      <button class="play-btn" id="resBatBtn" style="display:none;margin-top:14px" onclick="resumeSavedBattle()">Продолжить батл</button>
+      <button class="play-btn" style="margin-top:10px" onclick="startNewBattle()">Создать новое поле батла</button>
+      <div style="font-size:12px;color:var(--mut);margin-top:14px">Или введите 4-значный код поля от друга:</div>
       <input class="code-input" id="seedInp" maxlength="4" placeholder="1234" inputmode="numeric">
       <button class="battle-btn" onclick="joinBattle()">Принять вызов по коду</button>
-      <button class="sec-btn" onclick="document.getElementById('battleM').classList.remove('show')">
-        Закрыть
-      </button>
+      <button class="sec-btn" onclick="document.getElementById('battleM').classList.remove('show')">Закрыть</button>
     </div>
   </div>
-
   <div class="modal" id="winM">
     <div class="wcard">
-      <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:6px" id="wBadge">
-        УРОВЕНЬ 1
-      </div>
+      <div style="font-size:12px;font-weight:800;color:var(--acc);margin-bottom:6px" id="wBadge">УРОВЕНЬ 1</div>
       <div style="font-size:22px;font-weight:800;color:var(--txt)">Прекрасно решено!</div>
       <div class="sgrid">
-        <div class="sbox">
-          <div style="font-size:18px;font-weight:800;color:var(--txt)" id="sTime">00:00</div>
-          <div style="font-size:12px;color:var(--mut)">Время</div>
-        </div>
-        <div class="sbox">
-          <div style="font-size:18px;font-weight:800;color:var(--txt)" id="sPts">+100 ★</div>
-          <div style="font-size:12px;color:var(--mut)">Баллы дня</div>
-        </div>
+        <div class="sbox"><div style="font-size:18px;font-weight:800;color:var(--txt)" id="sTime">00:00</div><div style="font-size:12px;color:var(--mut)">Время</div></div>
+        <div class="sbox"><div style="font-size:18px;font-weight:800;color:var(--txt)" id="sPts">+100 ★</div><div style="font-size:12px;color:var(--mut)">Баллы дня</div></div>
       </div>
       <div class="cap"><div class="cap-f" id="mFill" style="width:0%"></div></div>
       <div style="font-size:12px;color:var(--mut);margin-top:8px" id="pHint"></div>
-      <button class="battle-btn" style="margin-top:14px" id="shareBtn" onclick="copyChallenge()">
-        Скопировать вызов другу
-      </button>
-      <button class="play-btn" style="margin-top:8px" onclick="document.getElementById('winM').classList.remove('show');init(null,null,curDiff)">
-        Следующее судоку
-      </button>
+      <button class="battle-btn" style="margin-top:14px" id="shareBtn" onclick="copyChallenge()">Скопировать вызов другу</button>
+      <button class="play-btn" style="margin-top:8px" onclick="document.getElementById('winM').classList.remove('show');init(null,null,curDiff)">Следующее судоку</button>
     </div>
   </div>
-
   <div class="modal" id="loseM">
     <div class="wcard">
       <div style="font-size:26px;color:var(--err);margin-bottom:6px">♡ ♡ ♡</div>
       <div style="font-size:22px;font-weight:800;color:var(--txt)">Попытки закончились</div>
-      <div style="font-size:13px;color:var(--mut);margin-top:8px">
-        Вы допустили 3 ошибки. Восстановите сердце за рекламу или начните заново!
-      </div>
-      <button class="play-btn" style="margin-top:16px" onclick="reviveWithAd()">
-        ▶ Продолжить (+1 ♥ за рекламу)
-      </button>
-      <button class="battle-btn" style="margin-top:8px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed,dailyKey,curDiff)">
-        Начать заново
-      </button>
-      <button class="sec-btn" onclick="document.getElementById('loseM').classList.remove('show');openHome()">
-        В меню
-      </button>
+      <div style="font-size:13px;color:var(--mut);margin-top:8px">Вы допустили 3 ошибки. Восстановите сердце за рекламу или начните заново!</div>
+      <button class="play-btn" style="margin-top:16px" onclick="reviveWithAd()">▶ Продолжить (+1 ♥ за рекламу)</button>
+      <button class="battle-btn" style="margin-top:8px" onclick="document.getElementById('loseM').classList.remove('show');init(battleSeed,dailyKey,curDiff)">Начать заново</button>
+      <button class="sec-btn" onclick="document.getElementById('loseM').classList.remove('show');openHome()">В меню</button>
     </div>
   </div>
-
   <div class="modal" id="dlgM" style="z-index:20">
     <div class="wcard">
       <div style="font-size:19px;font-weight:800;color:var(--txt)" id="dlgTitle">Сообщение</div>
@@ -743,1007 +475,421 @@ svg.ico-sm { width: 14px; height: 14px; }
   </div>
 </div>
 <script>
-let ysdk = null;
-let pausedBySDK = false;
-
-function initYandexSDK() {
-  if (typeof YaGames === 'undefined') return;
-  YaGames.init().then(sdk => {
-    ysdk = sdk;
-    if (ysdk.features && ysdk.features.LoadingAPI) {
-      ysdk.features.LoadingAPI.ready();
-    }
-    if (ysdk.adv && ysdk.adv.showBannerAdv) {
-      ysdk.adv.showBannerAdv();
-    }
-    if (ysdk.on) {
-      ysdk.on('game_api_pause', () => {
-        if (mus) {
-          pausedBySDK = true;
-          clearInterval(amb);
-          if (ctx && ctx.state === 'running') ctx.suspend();
-        }
-      });
-      ysdk.on('game_api_resume', () => {
-        if (pausedBySDK && mus && !document.hidden) {
-          pausedBySDK = false;
-          if (ctx && ctx.state === 'suspended') ctx.resume();
-          startAmbLoop();
-        }
-      });
-    }
-    if (ysdk.getPlayer && !localStorage.getItem('sd_name')) {
-      ysdk.getPlayer({ scopes: false }).then(player => {
-        let yName = player.getName && player.getName();
-        if (yName && isCleanName(yName)) {
-          myName = yName.slice(0, 18);
-          localStorage.setItem('sd_name', myName);
-        }
-      }).catch(() => {});
-    }
-  }).catch(() => {});
-}
-
-function showRewardedAd(onReward) {
-  if (!ysdk || !ysdk.adv) {
-    onReward();
-    return;
-  }
-  let wasMus = mus;
-  if (wasMus) togMusic();
-  ysdk.adv.showRewardedVideo({
-    callbacks: {
-      onRewarded: () => { onReward(); },
-      onClose: () => { if (wasMus && !mus) togMusic(); },
-      onError: () => { if (wasMus && !mus) togMusic(); }
-    }
-  });
-}
-
-function openDialog(opts) {
-  let m = document.getElementById('dlgM');
-  document.getElementById('dlgTitle').textContent = opts.title || 'Сообщение';
-  document.getElementById('dlgMsg').textContent = opts.msg || '';
-  let inp = document.getElementById('dlgInp');
-  if (opts.input) {
-    inp.style.display = 'block';
-    inp.value = opts.val || '';
-    inp.maxLength = opts.maxLen || 20;
-    inp.placeholder = opts.placeholder || '';
-    inp.inputMode = opts.num ? 'numeric' : 'text';
-  } else {
-    inp.style.display = 'none';
-  }
-  let okBtn = document.getElementById('dlgOkBtn');
-  let cBtn = document.getElementById('dlgCancelBtn');
-  okBtn.textContent = opts.okText || 'Хорошо';
-  cBtn.style.display = opts.cancel ? 'block' : 'none';
-  cBtn.textContent = opts.cancelText || 'Отмена';
-  okBtn.onclick = () => {
-    let val = inp.value;
-    m.classList.remove('show');
-    if (opts.onOk) opts.onOk(val);
-  };
-  cBtn.onclick = () => {
-    m.classList.remove('show');
-    if (opts.onCancel) opts.onCancel();
-  };
-  m.classList.add('show');
-  if (opts.input) setTimeout(() => inp.focus(), 100);
-}
-
-const BAD_WORDS = [
-  'хуй','хуе','хуя','пизд','бля','еба','ёба','ебл','сук','суч',
-  'муд','гандон','гондон','шлюх','педик','пидор','пидар','fuck',
-  'shit','bitch','dick','cock','pussy','nigger','fag','whore'
-];
-
-function isCleanName(str) {
-  let low = str.toLowerCase().replace(/[^a-zа-яё0-9]/g, '');
-  return !BAD_WORDS.some(w => low.includes(w));
-}
-
-function copySafe(text, onDone) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(onDone).catch(() => {
-      fallbackCopy(text, onDone);
-    });
-  } else {
-    fallbackCopy(text, onDone);
-  }
-}
-
-function fallbackCopy(text, onDone) {
-  let ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); } catch (e) {}
-  document.body.removeChild(ta);
-  if (onDone) onDone();
-}
-
-const FB_URL = "https://" + "aesthetic-sudoku-default-rtdb" +
-  ".europe-west1.firebasedatabase.app";
-const ROWS = [
-  "534678912", "672195348", "198342567",
-  "859761423", "426853791", "713924856",
-  "961537284", "287419635", "345286179"
-];
-const MONTHS_NOM = [
-  'Январь','Февраль','Март','Апрель','Май','Июнь',
-  'Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'
-];
-const MONTHS_GEN = [
-  'января','февраля','марта','апреля','мая','июня',
-  'июля','августа','сентября','октября','ноября','декабря'
-];
-const THEMES = ['', 't-ice', 't-rose', 't-grey', 't-night'];
+let ysdk = null, player = null;
+const todayStr = () => new Date().toISOString().slice(0, 10);
 const DIFFS = {
-  easy: { name: 'Лёгкий', empty: 24, mult: 1.0, desc: 'Спокойная разминка' },
-  med:  { name: 'Средний', empty: 34, mult: 1.3, desc: 'Классический баланс' },
-  hard: { name: 'Сложный', empty: 44, mult: 1.7, desc: 'Для внимательных' },
-  exp:  { name: 'Эксперт', empty: 52, mult: 2.2, desc: 'Настоящий вызов' }
+  easy: { name: 'Лёгкий', sub: 'Комфортный старт', empty: 35, pts: 100 },
+  med:  { name: 'Средний', sub: 'Умеренная логика', empty: 45, pts: 150 },
+  hard: { name: 'Сложный', sub: 'Глубокий анализ', empty: 53, pts: 220 },
+  exp:  { name: 'Эксперт', sub: 'Для гроссмейстеров', empty: 59, pts: 300 }
 };
-
-let themeIdx = Number(localStorage.getItem('sd_theme')) || 0;
-if (themeIdx >= THEMES.length) themeIdx = 0;
-
-function applyTheme() {
-  THEMES.forEach(c => { if (c) document.body.classList.remove(c); });
-  if (THEMES[themeIdx]) document.body.classList.add(THEMES[themeIdx]);
-}
-applyTheme();
-
-let sol = [], brd = [], fix = [], nts = [], hist = [];
-let sel = 40, nMode = false, elapsedBefore = 0, t0 = Date.now();
-let ctx = null, mus = false, amb = null, mistakes = 0, hintsLeft = 3;
-let currentSeed = 1000, battleSeed = null, dailyKey = null;
-let curDiff = localStorage.getItem('sd_cur_df') || 'easy';
-if (!DIFFS[curDiff]) curDiff = 'easy';
-let socialDiff = curDiff, lastWinText = '', curTab = 'league', activeMainTab = 'home';
-
-function getTodayInfo() {
-  let d = new Date();
-  let key = d.getFullYear() + '-' +
-    String(d.getMonth() + 1).padStart(2, '0') + '-' +
-    String(d.getDate()).padStart(2, '0');
-  let str = d.toLocaleDateString('ru-RU');
-  let yest = new Date(d.getTime() - 86400000).toLocaleDateString('ru-RU');
-  return { d, key, str, yest };
-}
-let { d: nowD, key: todayKey, str: todayStr, yest: yesterdayStr } = getTodayInfo();
-let calYear = nowD.getFullYear(), calMonth = nowD.getMonth();
-
-let streak = Number(localStorage.getItem('sd_strk')) || 0;
-let lastWinDay = localStorage.getItem('sd_wday') || '';
-let pts = Number(localStorage.getItem('sd_p')) || 0;
-let branchPts = { easy: 0, med: 0, hard: 0, exp: 0 };
-let battleWins = Number(localStorage.getItem('sd_bw')) || 0;
-let playedBattles = (localStorage.getItem('sd_b') || '').split(',').filter(Boolean);
-let friendsList = (localStorage.getItem('sd_fr') || '').split(',').filter(Boolean);
-let dailyDone = (localStorage.getItem('sd_daily') || '').split(',').filter(Boolean);
-let unlockedAch = (localStorage.getItem('sd_ach') || '').split(',').filter(Boolean);
-let veteranMonths = (localStorage.getItem('sd_vet') || '').split(',').filter(Boolean);
-
-function checkNewDay() {
-  let info = getTodayInfo();
-  nowD = info.d; todayKey = info.key;
-  todayStr = info.str; yesterdayStr = info.yest;
-  if (localStorage.getItem('sd_date') !== todayStr) {
-    localStorage.setItem('sd_date', todayStr);
-    localStorage.setItem('sd_p', '0');
-    localStorage.setItem('sd_b', '');
-    pts = 0; playedBattles = [];
-    branchPts = { easy: 0, med: 0, hard: 0, exp: 0 };
-    ['easy', 'med', 'hard', 'exp'].forEach(k =>
-      localStorage.setItem('sd_p_' + k, '0')
-    );
+const ACH_LIST = [
+  { id: 'first', name: 'Первый шаг', desc: 'Решите своё первое судоку' },
+  { id: 's3', name: 'Трёхдневный ритм', desc: 'Играйте 3 дня подряд без пропусков' },
+  { id: 's7', name: 'Неделя фокуса', desc: 'Серия из 7 дней подряд' },
+  { id: 'clean', name: 'Безупречно', desc: 'Пройдите уровень без единой ошибки' },
+  { id: 'fast', name: 'Молниеносный ум', desc: 'Решите судоку быстрее чем за 3 минуты' },
+  { id: 'm10', name: 'Знаток цифр', desc: 'Пройдите 10 судоку за всё время' },
+  { id: 'd5', name: 'Хранитель календаря', desc: 'Решите 5 ежедневных судоку' },
+  { id: 'exp1', name: 'Гроссмейстер', desc: 'Пройдите судоку уровня Эксперт' }
+];
+let st = JSON.parse(localStorage.getItem('sdk_v11')) || {
+  lvl: 1, exp: 0, dayPts: 0, day: todayStr(),
+  id: '' + Math.floor(1000 + Math.random() * 9000),
+  name: 'Вы', friends: [], theme: 0,
+  streak: 0, lastWinDay: '', totalWins: 0,
+  dailyDone: [], ach: [], saved: {},
+  branch: {
+    easy: { lvl: 1, exp: 0, wins: 0, pts: 0 },
+    med:  { lvl: 1, exp: 0, wins: 0, pts: 0 },
+    hard: { lvl: 1, exp: 0, wins: 0, pts: 0 },
+    exp:  { lvl: 1, exp: 0, wins: 0, pts: 0 }
   }
-  if (lastWinDay && lastWinDay !== todayStr && lastWinDay !== yesterdayStr) {
-    streak = 0; localStorage.setItem('sd_strk', '0');
-  }
-}
-checkNewDay();
-
-if (localStorage.getItem('sd_date') === todayStr) {
-  branchPts.easy = Number(localStorage.getItem('sd_p_easy')) || pts;
-  branchPts.med  = Number(localStorage.getItem('sd_p_med'))  || 0;
-  branchPts.hard = Number(localStorage.getItem('sd_p_hard')) || 0;
-  branchPts.exp  = Number(localStorage.getItem('sd_p_exp'))  || 0;
-}
-
-let myId = localStorage.getItem('sd_uid');
-if (!myId) {
-  myId = String(Math.floor(1000 + Math.random() * 9000));
-  localStorage.setItem('sd_uid', myId);
-}
-let myName = localStorage.getItem('sd_name') || ('Игрок #' + myId);
-
-let branchSolved = {
-  easy: Number(localStorage.getItem('sd_tot_easy')) || 0,
-  med:  Number(localStorage.getItem('sd_tot_med'))  || 0,
-  hard: Number(localStorage.getItem('sd_tot_hard')) || 0,
-  exp:  Number(localStorage.getItem('sd_tot_exp'))  || 0
 };
-let legacyTot = Number(localStorage.getItem('sd_tot')) || 0;
-if (legacyTot > 0 && !localStorage.getItem('sd_migrated_v2')) {
-  branchSolved.easy += legacyTot;
-  localStorage.setItem('sd_tot_easy', branchSolved.easy);
-  localStorage.setItem('sd_migrated_v2', '1');
+if (!st.branch) {
+  st.branch = {
+    easy: { lvl: st.lvl || 1, exp: st.exp || 0, wins: st.totalWins || 0, pts: st.dayPts || 0 },
+    med:  { lvl: 1, exp: 0, wins: 0, pts: 0 },
+    hard: { lvl: 1, exp: 0, wins: 0, pts: 0 },
+    exp:  { lvl: 1, exp: 0, wins: 0, pts: 0 }
+  };
 }
+if (st.day !== todayStr()) {
+  st.day = todayStr(); st.dayPts = 0;
+  Object.keys(st.branch).forEach(k => st.branch[k].pts = 0);
+}
+const save = () => {
+  localStorage.setItem('sdk_v11', JSON.stringify(st));
+  if (player) player.setData(st).catch(() => {});
+};
+const THEMES = ['', 't-ice', 't-rose', 't-grey', 't-night'];
+document.body.className = THEMES[st.theme || 0];
+const nextTheme = () => {
+  st.theme = ((st.theme || 0) + 1) % THEMES.length;
+  document.body.className = THEMES[st.theme]; save();
+};
+let curTab = 'league', homeBranch = 'easy', socialBranch = 'easy', calDate = new Date();
+const getLeague = w => w >= 50 ? 'Алмазная лига' : w >= 25 ? 'Золотая лига' : w >= 10 ? 'Серебряная лига' : 'Бронзовая лига';
 
-function getLeague(l) {
-  if (l <= 15)  return { id: 'bronze', name: 'Бронзовая лига' };
-  if (l <= 40)  return { id: 'silver', name: 'Серебряная лига' };
-  if (l <= 70)  return { id: 'gold',   name: 'Золотая лига' };
-  if (l <= 100) return { id: 'plat',   name: 'Платиновая лига' };
-  if (l <= 150) return { id: 'diam',   name: 'Алмазная лига' };
-  return { id: 'obs', name: 'Обсидиановая лига' };
+function showDialog(title, msg, isPrompt, defVal, onOk) {
+  document.getElementById('dlgTitle').innerText = title;
+  document.getElementById('dlgMsg').innerText = msg;
+  const inp = document.getElementById('dlgInp'), cBtn = document.getElementById('dlgCancelBtn');
+  inp.style.display = isPrompt ? 'block' : 'none';
+  inp.value = defVal || '';
+  cBtn.style.display = isPrompt ? 'block' : 'none';
+  document.getElementById('dlgM').classList.add('show');
+  document.getElementById('dlgOkBtn').onclick = () => {
+    document.getElementById('dlgM').classList.remove('show');
+    if (onOk) onOk(inp.value);
+  };
+  cBtn.onclick = () => document.getElementById('dlgM').classList.remove('show');
 }
-
-function getBranchStats(df) {
-  let safeDf = DIFFS[df] ? df : 'easy';
-  let tot = branchSolved[safeDf] || 0;
-  let l = Math.floor(tot / 3) + 1;
-  let w = tot % 3;
-  return { tot, lvl: l, wins: w, league: getLeague(l) };
-}
-
-function unlockAch(code) {
-  if (!unlockedAch.includes(code)) {
-    unlockedAch.push(code);
-    localStorage.setItem('sd_ach', unlockedAch.join(','));
-  }
-}
-
-function nextTheme() {
-  themeIdx = (themeIdx + 1) % THEMES.length;
-  localStorage.setItem('sd_theme', themeIdx);
-  applyTheme(); tone(587, .1, .06);
-}
-let solverOps = 0;
-function countSolutions(g, limit) {
-  if (++solverOps > 6000) return limit;
-  let idx = g.indexOf(0);
-  if (idx === -1) return 1;
-  let r = Math.floor(idx / 9), c = idx % 9;
-  let br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3, cnt = 0;
-  for (let num = 1; num <= 9; num++) {
-    let ok = true;
-    for (let k = 0; k < 9; k++) {
-      if (g[r * 9 + k] === num || g[k * 9 + c] === num) { ok = false; break; }
-      let rr = br + Math.floor(k / 3), cc = bc + (k % 3);
-      if (g[rr * 9 + cc] === num) { ok = false; break; }
-    }
-    if (ok) {
-      g[idx] = num;
-      cnt += countSolutions(g, limit - cnt);
-      g[idx] = 0;
-      if (cnt >= limit) return cnt;
-    }
-  }
-  return cnt;
-}
-
-function buildUniquePuzzle(rnd, targetEmpty) {
-  let d = Array.from({ length: 9 }, (_, i) => i + 1).sort(() => rnd() - .5);
-  let g = ROWS.map(r => r.split('').map(x => d[Number(x) - 1]));
-  for (let b = 0; b < 3; b++) {
-    let ord = [0, 1, 2].sort(() => rnd() - .5);
-    let cp = [g[b * 3 + ord[0]], g[b * 3 + ord[1]], g[b * 3 + ord[2]]];
-    g[b * 3] = cp[0]; g[b * 3 + 1] = cp[1]; g[b * 3 + 2] = cp[2];
-  }
-  for (let b = 0; b < 3; b++) {
-    let ord = [0, 1, 2].sort(() => rnd() - .5);
-    for (let r = 0; r < 9; r++) {
-      let c0 = g[r][b * 3 + ord[0]];
-      let c1 = g[r][b * 3 + ord[1]];
-      let c2 = g[r][b * 3 + ord[2]];
-      g[r][b * 3] = c0; g[r][b * 3 + 1] = c1; g[r][b * 3 + 2] = c2;
-    }
-  }
-  let flat = Array(81);
-  for (let i = 0; i < 81; i++) flat[i] = g[Math.floor(i / 9)][i % 9];
-  let puzzle = Array.from(flat);
-  let order = Array.from({ length: 81 }, (_, i) => i).sort(() => rnd() - .5);
-  let removed = 0;
-  for (let k = 0; k < 81 && removed < targetEmpty; k++) {
-    let pos = order[k], bak = puzzle[pos];
-    puzzle[pos] = 0;
-    solverOps = 0;
-    if (countSolutions(Array.from(puzzle), 2) === 1) removed++;
-    else puzzle[pos] = bak;
-  }
-  return { sol: g, puzzle: puzzle };
-}
-
-async function syncOnline() {
-  let branchesPayload = {};
-  Object.keys(DIFFS).forEach(k => {
-    let s = getBranchStats(k);
-    branchesPayload[k] = {
-      lvl: s.lvl,
-      lg: s.league.id,
-      tot: s.tot,
-      pts: branchPts[k] || 0
-    };
-  });
-  let curSt = getBranchStats(curDiff);
-  try {
-    await fetch(FB_URL + '/players/' + myId + '.json', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        id: myId, name: myName, lvl: curSt.lvl,
-        lg: curSt.league.id, branches: branchesPayload,
-        pts: pts, day: todayStr, strk: streak
-      })
-    });
-  } catch (e) {}
-}
-
-async function fetchLeaderboard() {
-  try {
-    let res = await fetch(FB_URL + '/players.json');
-    if (res.ok) {
-      let data = await res.json();
-      return data ? Object.values(data) : [];
-    }
-  } catch (e) {}
-  return null;
-}
-
-function copyMyId() {
-  copySafe(myId, () => {
-    document.getElementById('myIdPill').textContent = '✓ #' + myId;
-    document.getElementById('myIdPill2').textContent = '✓ #' + myId;
-    setTimeout(() => {
-      document.getElementById('myIdPill').textContent = 'Ваш ID: #' + myId;
-      document.getElementById('myIdPill2').textContent = 'Ваш ID: #' + myId;
-    }, 1800);
-  });
-}
-
 function selectHomeBranch(df) {
-  curDiff = df; socialDiff = df;
-  localStorage.setItem('sd_cur_df', df);
-  tone(480, .06, .04);
+  homeBranch = df;
+  document.querySelectorAll('#homeBranchTabs .btab').forEach(b => b.classList.toggle('active', b.dataset.df === df));
   renderHome();
 }
-
 function selectSocialBranch(df) {
-  socialDiff = df;
-  tone(480, .06, .04);
+  socialBranch = df;
+  document.querySelectorAll('#socialBranchTabs .btab').forEach(b => b.classList.toggle('active', b.dataset.df === df));
   renderSocial();
 }
-
-function syncBranchTabs(containerId, activeDf) {
-  let box = document.getElementById(containerId);
-  if (!box) return;
-  box.querySelectorAll('.btab').forEach(b =>
-    b.classList.toggle('active', b.dataset.df === activeDf)
-  );
-}
-
 function showMainTab(tab) {
-  activeMainTab = tab;
-  document.getElementById('gameScr').classList.remove('active');
-  document.getElementById('homeScr').classList.toggle('active', tab === 'home');
-  document.getElementById('socialScr').classList.toggle('active', tab === 'social');
-  if (tab === 'social') renderSocial(); else renderHome();
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(tab === 'home' ? 'homeScr' : 'socialScr').classList.add('active');
+  if (tab === 'home') renderHome(); else renderSocial();
 }
-
+function renderHome() {
+  const br = st.branch[homeBranch];
+  document.getElementById('myIdPill').innerText = `Ваш ID: #${st.id}`;
+  document.getElementById('hLvl').innerText = `УРОВЕНЬ ${br.lvl} • ${DIFFS[homeBranch].name}`;
+  document.getElementById('streakNum').innerText = `${st.streak || 0} дн.`;
+  document.getElementById('hLeague').innerText = getLeague(br.wins);
+  document.getElementById('hTotalWins').innerText = `Пройдено: ${br.wins}`;
+  document.getElementById('hFill').style.width = ((br.exp % 300) / 3) + '%';
+  document.getElementById('achBtnTxt').innerText = `Достижения (${st.ach.length}/${ACH_LIST.length})`;
+  const doneToday = st.dailyDone.includes(todayStr());
+  document.getElementById('dailySub').innerText = doneToday ? 'Сегодняшнее судоку выполнено!' : 'Награда: ровно 200 ★ за сегодня';
+  document.getElementById('dailyPlayBtn').innerText = doneToday ? 'Готово' : 'Играть';
+  const hasSaved = !!st.saved.regular;
+  document.getElementById('mainPlayBtn').innerText = hasSaved
+    ? `Продолжить (${DIFFS[st.saved.regular.curDiff || 'easy'].name})`
+    : 'Выбрать сложность';
+}
+function renderSocial() {
+  const br = st.branch[socialBranch], myLg = getLeague(br.wins);
+  document.getElementById('myIdPill2').innerText = `Ваш ID: #${st.id}`;
+  document.getElementById('lbMainTitle').innerText = `${myLg} • ${DIFFS[socialBranch].name}`;
+  document.getElementById('dayTag').innerText = `Сегодня: ${br.pts} ★`;
+  const h = new Date().getHours() + 1;
+  const mult = socialBranch === 'easy' ? 1 : socialBranch === 'med' ? 1.4 : socialBranch === 'hard' ? 1.8 : 2.3;
+  const bots = [
+    { name: 'Алиса', pts: Math.round(h * 18 * mult), wins: br.wins + 2, id: '4821' },
+    { name: 'Максим', pts: Math.round(h * 14 * mult), wins: Math.max(0, br.wins - 1), id: '7390' },
+    { name: 'София', pts: Math.round(h * 11 * mult), wins: br.wins + 1, id: '1954' },
+    { name: 'Артём', pts: Math.round(h * 7 * mult), wins: Math.max(0, br.wins - 2), id: '8042' },
+    { name: 'Мия', pts: Math.round(h * 4 * mult), wins: br.wins, id: '3319' }
+  ];
+  const me = { name: `${st.name} (#${st.id})`, pts: br.pts, wins: br.wins, me: true };
+  let list = curTab === 'friends'
+    ? [me, ...st.friends.map(f => ({ name: `${f.name} (#${f.id})`, pts: Math.round((h * 12 + (+f.id % 50)) * mult), wins: f.lvl * 3 }))]
+    : [me, ...bots];
+  if (curTab === 'league') list = list.filter(p => p.me || getLeague(p.wins) === myLg);
+  list.sort((a, b) => b.pts - a.pts);
+  document.getElementById('lbList').innerHTML = list.map((p, i) => `
+    <div class="lb-row ${p.me ? 'me' : ''}">
+      <div class="lb-left">
+        <div class="rank ${i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : ''}">${i + 1}</div>
+        <div>
+          <div class="pname">${p.name}</div>
+          <div class="plvl">${getLeague(p.wins)} • ${p.wins} побед</div>
+        </div>
+      </div>
+      <div class="ppts">${p.pts} ★</div>
+    </div>`).join('');
+  document.getElementById('openBatTxt').innerText = st.saved.battle ? 'Продолжить батл с другом' : 'Батл с другом';
+}
 function switchTab(t) {
   curTab = t;
   document.getElementById('tabLeague').classList.toggle('active', t === 'league');
   document.getElementById('tabAll').classList.toggle('active', t === 'all');
   document.getElementById('tabFr').classList.toggle('active', t === 'friends');
-  document.getElementById('socialBranchTabs').style.display =
-    t === 'league' ? 'flex' : 'none';
-  document.getElementById('addFrBtn').style.display =
-    t === 'friends' ? 'block' : 'none';
+  document.getElementById('addFrBtn').style.display = t === 'friends' ? 'block' : 'none';
   renderSocial();
 }
-
+function copyMyId() {
+  navigator.clipboard?.writeText(st.id);
+  showDialog('Ваш ID скопирован', `Код #${st.id} скопирован! Отправьте его другу для рейтинга.`);
+}
 function addFriend() {
-  openDialog({
-    title: 'Добавить друга',
-    msg: 'Введите 4-значный ID друга:',
-    input: true,
-    num: true,
-    maxLen: 4,
-    placeholder: '1234',
-    okText: 'Добавить',
-    cancel: true,
-    onOk: (raw) => {
-      let fid = (raw || '').replace('#', '').trim();
-      if (fid.length === 4 && !isNaN(fid) && fid !== myId) {
-        if (!friendsList.includes(fid)) {
-          friendsList.push(fid);
-          localStorage.setItem('sd_fr', friendsList.join(','));
-        }
-        renderSocial();
-      } else {
-        openDialog({
-          title: 'Неверный код',
-          msg: 'Введите корректный 4-значный ID друга (например, 4821).'
-        });
-      }
-    }
+  showDialog('Добавить друга', 'Введите 4-значный ID друга:', true, '', code => {
+    if (!/^\d{4}$/.test(code) || code === st.id) return;
+    if (st.friends.some(f => f.id === code)) return;
+    showDialog('Имя друга', 'Как записать этого друга?', true, 'Друг #' + code, fname => {
+      st.friends.push({ id: code, name: (fname || 'Друг').trim(), lvl: Math.max(1, st.lvl - 1 + (+code % 3)) });
+      save(); renderSocial();
+    });
   });
 }
-function getSaveKey(bSeed, dKey, df) {
-  if (dKey) return 'sd_sav_day_' + dKey;
-  if (bSeed) return 'sd_sav_bat';
-  return 'sd_sav_df_' + (df || 'easy');
-}
-
-function saveActiveGame() {
-  let curElapsed = elapsedBefore + Math.floor((Date.now() - t0) / 1000);
-  let state = {
-    sol, brd, fix, nts, mistakes, hintsLeft,
-    currentSeed, battleSeed, dailyKey,
-    diff: curDiff, elapsed: curElapsed
-  };
-  let key = getSaveKey(battleSeed, dailyKey, curDiff);
-  localStorage.setItem(key, JSON.stringify(state));
-}
-
-function clearSavedGame() {
-  localStorage.removeItem(getSaveKey(battleSeed, dailyKey, curDiff));
-}
-function hasSavedKey(k) { return Boolean(localStorage.getItem(k)); }
 
 function openDiffModal() {
-  let list = document.getElementById('diffList');
-  list.innerHTML = '';
-  Object.keys(DIFFS).forEach(k => {
-    let d = DIFFS[k];
-    let st = getBranchStats(k);
-    let hasSav = hasSavedKey('sd_sav_df_' + k);
-    let btn = document.createElement('button');
-    btn.className = 'diff-btn';
-    btn.innerHTML = '<div class="diff-left"><div class="diff-name">' +
-      d.name + ' • УР. ' + st.lvl + '</div><div class="diff-sub">' +
-      st.league.name + ' • ' + Math.round(100 * d.mult) +
-      ' ★</div></div><div class="diff-tag">' +
-      (hasSav ? 'Продолжить' : 'Играть') + '</div>';
-    btn.onclick = () => {
-      curDiff = k; socialDiff = k;
-      localStorage.setItem('sd_cur_df', k);
-      document.getElementById('diffM').classList.remove('show');
-      openGame(null, null, k);
-    };
-    list.appendChild(btn);
-  });
-  document.getElementById('diffM').classList.add('show');
-}
-
-function dateToSeed(dKey) {
-  let h = 0;
-  for (let i = 0; i < dKey.length; i++)
-    h = (h * 31 + dKey.charCodeAt(i)) % 90000 + 10000;
-  return h;
-}
-
-function playTodayDaily() {
-  checkNewDay();
-  openGame(dateToSeed(todayKey), todayKey, 'med');
-}
-
-function openCal() {
-  checkNewDay();
-  calYear = nowD.getFullYear();
-  calMonth = nowD.getMonth();
-  renderCal();
-  document.getElementById('calM').classList.add('show');
-}
-
-function shiftMonth(d) {
-  calMonth += d;
-  if (calMonth < 0) { calMonth = 11; calYear--; }
-  if (calMonth > 11) { calMonth = 0; calYear++; }
-  renderCal();
-}
-
-function renderCal() {
-  document.getElementById('calMonthTitle').textContent =
-    MONTHS_NOM[calMonth] + ' ' + calYear;
-  let daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
-  let grid = document.getElementById('calGrid');
-  grid.innerHTML = '';
-  let doneCount = 0;
-  for (let day = 1; day <= daysInMonth; day++) {
-    let dKey = calYear + '-' + String(calMonth + 1).padStart(2, '0') +
-      '-' + String(day).padStart(2, '0');
-    let isDone = dailyDone.includes(dKey);
-    let isInProg = !isDone && hasSavedKey('sd_sav_day_' + dKey);
-    if (isDone) doneCount++;
-    let isFuture = new Date(calYear, calMonth, day) >
-      new Date(nowD.getFullYear(), nowD.getMonth(), nowD.getDate());
-    let cell = document.createElement('div');
-    cell.className = 'cal-day' + (isDone ? ' done' : '') +
-      (dKey === todayKey || isInProg ? ' today' : '') +
-      (isFuture ? ' future' : '');
-    cell.textContent = day;
-    cell.onclick = () => {
-      document.getElementById('calM').classList.remove('show');
-      openGame(dateToSeed(dKey), dKey, 'med');
-    };
-    grid.appendChild(cell);
-  }
-  document.getElementById('calProgress').textContent =
-    'Пройдено ' + doneCount + ' из ' + daysInMonth + ' дней';
-}
-
-function openAch() {
-  let baseAch = [
-    { id: 'sniper',  name: 'Снайпер',        desc: 'Решить без ошибок' },
-    { id: 'flash',   name: 'Молния',         desc: 'Быстрее чем за 1 минуту' },
-    { id: 'pure',    name: 'Чистый разум',   desc: 'Победа без подсказок' },
-    { id: 'duelist', name: 'Дуэлянт',        desc: '5 побед в батлах' },
-    { id: 'fire7',   name: 'Огненная серия', desc: '7 дней подряд в игре' },
-    { id: 'top1day', name: 'Призёр дня',     desc: 'Занять 1-е место в общем турнире' },
-    { id: 'top1lg',  name: 'Король лиги',    desc: 'Занять 1-е место в своей лиге' }
-  ];
-  veteranMonths.forEach(ym => {
-    let parts = ym.split('-');
-    let mName = MONTHS_GEN[Number(parts[1]) - 1] || 'месяца';
-    baseAch.push({
-      id: 'vet_' + ym,
-      name: 'Ветеран ' + mName + ' ' + parts[0],
-      desc: 'Все «Судоку дня» за месяц!'
-    });
-  });
-  let list = document.getElementById('achList');
-  list.innerHTML = '';
-  baseAch.forEach(a => {
-    let ok = a.id.startsWith('vet_') || unlockedAch.includes(a.id);
-    let div = document.createElement('div');
-    div.className = 'ach-item' + (ok ? ' unlocked' : '');
-    div.innerHTML = '<div class="ach-ico"><svg class="ico" viewBox="0 0 24 24">' +
-      '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>' +
-      '<path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>' +
-      '<path d="M4 22h16"/>' +
-      '<path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>' +
-      '<path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>' +
-      '<path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg></div>' +
-      '<div><div class="ach-name">' + a.name + '</div>' +
-      '<div class="ach-desc">' + a.desc + '</div></div>';
-    list.appendChild(div);
-  });
-  document.getElementById('achM').classList.add('show');
-}
-function seededRng(s) {
-  let x = s;
-  return () => {
-    x = (x * 9301 + 49297) % 233280;
-    return x / 233280;
-  };
-}
-
-function tone(f, d = .15, v = .07) {
-  if (!mus || document.hidden || pausedBySDK) return;
-  if (!ctx)
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-  if (ctx.state === 'suspended') ctx.resume();
-  let o = ctx.createOscillator();
-  let g = ctx.createGain();
-  o.frequency.value = f;
-  g.gain.setValueAtTime(v, ctx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.0001, ctx.currentTime + d);
-  o.connect(g);
-  g.connect(ctx.destination);
-  o.start();
-  o.stop(ctx.currentTime + d);
-}
-
-function startAmbLoop() {
-  clearInterval(amb);
-  let c = [261.6, 329.6, 392, 493.8, 523.2];
-  let s = 0;
-  amb = setInterval(() => {
-    if (!document.hidden && !pausedBySDK && mus) {
-      tone(c[s++ % 5], 1.8, .035);
-    }
-  }, 2100);
-}
-
-function togMusic() {
-  mus = !mus;
-  ['mBtn1', 'mBtn2', 'mBtn3'].forEach(id => {
-    let el = document.getElementById(id);
-    if (el) el.classList.toggle('on', mus);
-  });
-  if (mus) {
-    pausedBySDK = false;
-    tone(523, .3, .12);
-    startAmbLoop();
-  } else {
-    clearInterval(amb);
-    if (ctx && ctx.state === 'running') ctx.suspend();
-  }
-}
-
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) {
-    clearInterval(amb);
-    if (ctx && ctx.state === 'running') ctx.suspend();
-  } else if (mus && !pausedBySDK) {
-    if (ctx && ctx.state === 'suspended') ctx.resume();
-    startAmbLoop();
-  }
-});
-
-function openHome() {
-  let gScr = document.getElementById('gameScr');
-  if (gScr.classList.contains('active') && sol.length) {
-    saveActiveGame();
-  }
-  showMainTab(activeMainTab);
-}
-
-function tryLoadSave(sKey) {
-  let raw = localStorage.getItem(sKey);
-  if (!raw) return false;
-  try {
-    let st = JSON.parse(raw);
-    sol = st.sol; brd = st.brd;
-    fix = st.fix; nts = st.nts;
-    mistakes = st.mistakes; hintsLeft = st.hintsLeft;
-    currentSeed = st.currentSeed; battleSeed = st.battleSeed;
-    dailyKey = st.dailyKey || null; curDiff = st.diff || 'easy';
-    elapsedBefore = st.elapsed || 0; hist = [];
-    t0 = Date.now();
-    updateLimits();
-    let brSt = getBranchStats(curDiff);
-    let title = 'УРОВЕНЬ ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
-    if (dailyKey) title = 'СУДОКУ ДНЯ • ' + dailyKey;
-    else if (battleSeed) title = 'БАТЛ #' + battleSeed;
-    document.getElementById('lTitle').textContent = title;
-    let pct = Math.max(10, brSt.wins / 3 * 100) + '%';
-    document.getElementById('cFill').style.width = pct;
-    draw();
-    return true;
-  } catch (e) {
-        localStorage.removeItem(sKey);
-    return false;
-  }
-}
-
-function init(seed, dKey, df) {
-  mistakes = 0; hintsLeft = 3; elapsedBefore = 0;
-  updateLimits();
-  battleSeed = seed; dailyKey = dKey || null;
-  curDiff = df || curDiff || 'easy';
-  currentSeed = seed || Math.floor(1000 + Math.random() * 9000);
-  let rnd = seededRng(currentSeed);
-  let emptyCnt = dailyKey
-    ? 34 : (battleSeed ? 32 : DIFFS[curDiff].empty);
-  let built = buildUniquePuzzle(rnd, emptyCnt);
-  sol = built.sol;
-  brd = Array(81).fill(0);
-  fix = Array(81).fill(false);
-  nts = Array.from({ length: 81 }, () => new Array());
-  hist = new Array();
-  for (let i = 0; i < 81; i++) {
-    if (built.puzzle[i] !== 0) {
-      brd[i] = built.puzzle[i];
-      fix[i] = true;
-    }
-  }
-  t0 = Date.now();
-
-  let brSt = getBranchStats(curDiff);
-  let title = 'УРОВЕНЬ ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
-  if (dailyKey) title = 'СУДОКУ ДНЯ • ' + dailyKey;
-  else if (battleSeed) title = 'БАТЛ #' + battleSeed;
-  document.getElementById('lTitle').textContent = title;
-  document.getElementById('cFill').style.width =
-    Math.max(10, brSt.wins / 3 * 100) + '%';
-  saveActiveGame();
-  draw();
-}
-function draw() {
-  let b = document.getElementById('board');
-  b.innerHTML = '';
-  let sr = Math.floor(sel / 9), sc = sel % 9;
-  let sb = Math.floor(sr / 3) * 3 + Math.floor(sc / 3);
-  let sv = brd[sel], cnt = Array(10).fill(0);
-  for (let i = 0; i < 81; i++) {
-    let r = Math.floor(i / 9), c = i % 9;
-    let box = Math.floor(r / 3) * 3 + Math.floor(c / 3);
-    let v = brd[i];
-    if (v) cnt[v]++;
-    let d = document.createElement('div');
-    d.className = 'cell' + (c == 2 || c == 5 ? ' br' : '') +
-      (r == 2 || r == 5 ? ' bb' : '') + (fix[i] ? ' fix' : '');
-    if (i == sel) d.classList.add('sel');
-    else if (v && v == sv) d.classList.add('same');
-    else if (r == sr || c == sc || box == sb) d.classList.add('rel');
-    if (v) {
-      d.textContent = v;
-      if (!fix[i] && v != sol[r][c]) d.classList.add('err');
-    } else if (nts[i].length) {
-      let g = document.createElement('div');
-      g.className = 'notes';
-      for (let k = 1; k <= 9; k++) {
-        let s = document.createElement('span');
-        s.textContent = nts[i].includes(k) ? k : '';
-        g.appendChild(s);
-      }
-      d.appendChild(g);
-    }
-    d.onclick = () => { sel = i; tone(440, .06, .04); draw(); };
-    b.appendChild(d);
-  }
-  document.querySelectorAll('.nbtn').forEach((btn, k) =>
-    btn.classList.toggle('done', cnt[k + 1] >= 9)
-  );
-}
-
-function canPlaceNote(idx, v) {
-  let r = Math.floor(idx / 9), c = idx % 9;
-  let br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
-  for (let k = 0; k < 9; k++) {
-    if (brd[r * 9 + k] === v || brd[k * 9 + c] === v) return false;
-    let rr = br + Math.floor(k / 3), cc = bc + (k % 3);
-    if (brd[rr * 9 + cc] === v) return false;
-  }
-  return true;
-}
-
-function cleanNotesAround(idx, v) {
-  let r = Math.floor(idx / 9), c = idx % 9;
-  let br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
-  for (let k = 0; k < 9; k++) {
-    let cells = [
-      r * 9 + k,
-      k * 9 + c,
-      (br + Math.floor(k / 3)) * 9 + bc + (k % 3)
-    ];
-    cells.forEach(pos => {
-      let p = nts[pos].indexOf(v);
-      if (p > -1) nts[pos].splice(p, 1);
-    });
-  }
-}
-
-function pushHist() {
-  hist.push({
-    i: sel,
-    v: brd[sel],
-    n: Array.from(nts[sel]),
-    allN: nts.map(x => Array.from(x))
-  });
-}
-
-function put(v) {
-  if (fix[sel] || mistakes >= 3) return;
-  let r = Math.floor(sel / 9), c = sel % 9;
-  if (nMode) {
-    if (brd[sel] !== 0 || !canPlaceNote(sel, v)) {
-      tone(180, .1, .05);
-      return;
-    }
-    pushHist();
-    let p = nts[sel].indexOf(v);
-    p > -1 ? nts[sel].splice(p, 1) : nts[sel].push(v);
-    tone(587, .08, .05);
-  } else {
-    pushHist();
-    nts[sel] = new Array();
-    brd[sel] = v;
-    if (v === sol[r][c]) {
-      cleanNotesAround(sel, v);
-      tone(659, .15, .08);
-    } else {
-      tone(200, .25, .1);
-      mistakes++;
-      updateLimits();
-      if (mistakes >= 3) {
-        draw();
-        setTimeout(() =>
-          document.getElementById('loseM').classList.add('show'), 250
-        );
-        return;
-      }
-    }
-  }
-  saveActiveGame();
-  draw();
-  win();
-}
-
-function erase() {
-  if (!fix[sel]) {
-    pushHist();
-    brd[sel] = 0;
-    nts[sel] = new Array();
-    tone(330, .08, .05);
-    saveActiveGame();
-    draw();
-  }
-}
-
-function undo() {
-  if (hist.length) {
-    let l = hist.pop();
-    brd[l.i] = l.v;
-    if (l.allN) nts = l.allN;
-    else nts[l.i] = l.n;
-    sel = l.i;
-    tone(392, .08, .05);
-    saveActiveGame();
-    draw();
-  }
-}
-
-function togNote() {
-  nMode = !nMode;
-  document.getElementById('nBtn').classList.toggle('on', nMode);
-  tone(523, .08, .05);
-}
-
-function hint() {
-  let e = new Array();
-  for (let i = 0; i < 81; i++) {
-    if (brd[i] != sol[Math.floor(i / 9)][i % 9]) e.push(i);
-  }
-  if (!e.length) return;
-  if (hintsLeft <= 0) {
-    showRewardedAd(() => {
-      hintsLeft = 1;
-      updateLimits();
-      applyHintMove(e);
-    });
+  if (st.saved.regular) {
+    resumeGame('regular');
     return;
   }
-  hintsLeft--;
-  updateLimits();
-  applyHintMove(e);
+  document.getElementById('diffList').innerHTML = Object.keys(DIFFS).map(k => {
+    const d = DIFFS[k], br = st.branch[k];
+    return `<button class="diff-btn" onclick="startDiff('${k}')">
+      <div class="diff-left">
+        <div class="diff-name">${d.name} <span style="color:var(--acc);font-size:12px;">• Ур. ${br.lvl}</span></div>
+        <div class="diff-sub">${d.sub} • Пройдено: ${br.wins}</div>
+      </div>
+      <div class="diff-tag">+${d.pts} ★</div>
+    </button>`;
+  }).join('');
+  document.getElementById('diffM').classList.add('show');
+}
+function startDiff(df) {
+  document.getElementById('diffM').classList.remove('show');
+  init(null, null, df);
+}
+function openAch() {
+  document.getElementById('achList').innerHTML = ACH_LIST.map(a => {
+    const ok = st.ach.includes(a.id);
+    return `<div class="ach-item ${ok ? 'unlocked' : ''}">
+      <div class="ach-ico">${ok ? '★' : '☆'}</div>
+      <div>
+        <div class="ach-name">${a.name}</div>
+        <div class="ach-desc">${a.desc}</div>
+      </div>
+    </div>`;
+  }).join('');
+  document.getElementById('achM').classList.add('show');
+}
+function playTodayDaily() {
+  const t = todayStr();
+  if (st.saved['daily_' + t]) resumeGame('daily_' + t);
+  else init(t, t, 'med');
+}
+function openCal() {
+  calDate = new Date(); renderCal();
+  document.getElementById('calM').classList.add('show');
+}
+function shiftMonth(d) {
+  calDate.setMonth(calDate.getMonth() + d); renderCal();
+}
+function renderCal() {
+  const y = calDate.getFullYear(), m = calDate.getMonth();
+  const months = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+  document.getElementById('calMonthTitle').innerText = `${months[m]} ${y}`;
+  const daysInM = new Date(y, m + 1, 0).getDate(), today = todayStr();
+  let html = '', doneCnt = 0;
+  for (let d = 1; d <= daysInM; d++) {
+    const ds = `${y}-${String(m + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    const isDone = st.dailyDone.includes(ds), isFut = ds > today;
+    if (isDone) doneCnt++;
+    html += `<div class="cal-day ${isDone ? 'done' : ''} ${ds === today ? 'today' : ''} ${isFut ? 'future' : ''}" onclick="startDaily('${ds}')">${d}</div>`;
+  }
+  document.getElementById('calProgress').innerText = `Пройдено ${doneCnt} из ${daysInM} дней`;
+  document.getElementById('calGrid').innerHTML = html;
+}
+function startDaily(ds) {
+  document.getElementById('calM').classList.remove('show');
+  if (st.saved['daily_' + ds]) resumeGame('daily_' + ds);
+  else init(ds, ds, 'med');
+}
+function openBattleModal() {
+  document.getElementById('resBatBtn').style.display = st.saved.battle ? 'flex' : 'none';
+  document.getElementById('battleM').classList.add('show');
+}
+function resumeSavedBattle() {
+  document.getElementById('battleM').classList.remove('show');
+  resumeGame('battle');
+}
+function startNewBattle() {
+  document.getElementById('battleM').classList.remove('show');
+  init(Math.floor(1000 + Math.random() * 9000), null, 'med');
+}
+function joinBattle() {
+  const code = document.getElementById('seedInp').value.trim();
+  if (!/^\d{4}$/.test(code)) return showDialog('Неверный код', 'Введите 4 цифры от друга!');
+  document.getElementById('battleM').classList.remove('show');
+  init(+code, null, 'med');
 }
 
-function applyHintMove(e) {
-  let t = e.includes(sel) ? sel : e[0];
-  sel = t;
-  let val = sol[Math.floor(t / 9)][t % 9];
-  brd[t] = val;
-  nts[t] = new Array();
-  cleanNotesAround(t, val);
-  tone(784, .25, .09);
-  saveActiveGame();
-  draw();
-  win();
+let sol = [], brd = [], fix = [], notes = [], hist = [], sel = -1, noteM = false, t0 = 0, hints = 3, lives = 3, battleSeed = null, dailyKey = null, curDiff = 'easy';
+const modeKey = () => dailyKey ? 'daily_' + dailyKey : battleSeed ? 'battle' : 'regular';
+function saveBoard() {
+  if (lives <= 0) return;
+  st.saved[modeKey()] = { sol, brd, fix, notes: notes.map(s => [...s]), sel, hints, lives, battleSeed, dailyKey, curDiff, el: Date.now() - t0 };
+  save();
 }
-async function win() {
-  for (let i = 0; i < 81; i++) {
-    if (brd[i] != sol[Math.floor(i / 9)][i % 9]) return;
-  }
-  checkNewDay();
-  clearSavedGame();
-  let sec = elapsedBefore + Math.floor((Date.now() - t0) / 1000);
-  if (mistakes === 0) unlockAch('sniper');
-  if (sec < 60) unlockAch('flash');
-  if (hintsLeft === 3) unlockAch('pure');
-  if (lastWinDay !== todayStr) {
-    streak = (lastWinDay === yesterdayStr) ? streak + 1 : 1;
-    lastWinDay = todayStr;
-    localStorage.setItem('sd_strk', streak);
-    localStorage.setItem('sd_wday', todayStr);
-  }
-  if (streak >= 7) unlockAch('fire7');
-  let mStr = String(Math.floor(sec / 60)).padStart(2, '0');
-  let sStr = String(sec % 60).padStart(2, '0');
-  let tStr = mStr + ':' + sStr;
-  let add = 0, ptsLabel = '';
-  let targetBranch = (dailyKey || battleSeed) ? 'med' : curDiff;
-
-  if (dailyKey) {
-    if (dailyDone.includes(dailyKey)) {
-      add = 0;
-      ptsLabel = '0 ★ (уже пройдено)';
-    } else {
-      add = (dailyKey === todayKey) ? 200 : 100;
-      dailyDone.push(dailyKey);
-      localStorage.setItem('sd_daily', dailyDone.join(','));
-      ptsLabel = '+' + add + ' ★ (Судоку дня!)';
-      let ym = dailyKey.slice(0, 7), p = ym.split('-');
-      let dMax = new Date(Number(p[0]), Number(p[1]), 0).getDate();
-      let cntM = dailyDone.filter(x => x.startsWith(ym)).length;
-      if (cntM >= dMax && !veteranMonths.includes(ym)) {
-        veteranMonths.push(ym);
-        localStorage.setItem('sd_vet', veteranMonths.join(','));
-      }
-    }
-  } else if (battleSeed) {
-    if (playedBattles.includes(String(battleSeed))) {
-      add = 0;
-      ptsLabel = '0 ★ (повтор батла)';
-    } else {
-      add = 150;
-      playedBattles.push(String(battleSeed));
-      localStorage.setItem('sd_b', playedBattles.join(','));
-      battleWins++;
-      localStorage.setItem('sd_bw', battleWins);
-      if (battleWins >= 5) unlockAch('duelist');
-      ptsLabel = '+150 ★ (бонус дуэли!)';
-    }
-  } else {
-    add = Math.round(100 * DIFFS[curDiff].mult);
-    let mFmt = DIFFS[curDiff].mult.toFixed(1);
-    ptsLabel = '+' + add + ' ★ (' + DIFFS[curDiff].name + ' ×' + mFmt + ')';
-  }
-
-  pts += add;
-  branchPts[targetBranch] = (branchPts[targetBranch] || 0) + add;
-  localStorage.setItem('sd_p_' + targetBranch, branchPts[targetBranch]);
-
-  let oldSt = getBranchStats(targetBranch);
-  branchSolved[targetBranch] = (branchSolved[targetBranch] || 0) + 1;
-  localStorage.setItem('sd_tot_' + targetBranch, branchSolved[targetBranch]);
-  let newSt = getBranchStats(targetBranch);
-
-  let txt = 'Ветка «' + DIFFS[targetBranch].name + '»: пройдено ' +
-    newSt.tot + ' • До УРОВНЯ ' + (newSt.lvl + 1) + ': ' +
-    (3 - newSt.wins) + ' побед';
-  if (newSt.wins === 0) {
-    let lgBonus = newSt.league.id !== oldSt.league.id
-      ? (' • ' + newSt.league.name + '!') : '!';
-    txt = 'Новый уровень (' + DIFFS[targetBranch].name +
-      '): УРОВЕНЬ ' + newSt.lvl + lgBonus;
-  }
-  localStorage.setItem('sd_p', pts);
-  syncOnline();
-  tone(523, .15, .1);
-  setTimeout(() => tone(659, .15, .1), 120);
-  setTimeout(() => tone(784, .3, .1), 240);
-
-  document.getElementById('sTime').textContent = tStr;
-  document.getElementById('sPts').textContent = ptsLabel;
-  let wBadge = 'УРОВЕНЬ ' + newSt.lvl + ' • ' + newSt.league.name.toUpperCase();
-  if (dailyKey) wBadge = 'СУДОКУ ДНЯ • ' + dailyKey;
-  else if (battleSeed) wBadge = 'БАТЛ #' + battleSeed + ' ПРОЙДЕН';
-  document.getElementById('wBadge').textContent = wBadge;
-  document.getElementById('pHint').textContent = txt;
-  document.getElementById('shareBtn').textContent =
-    'Скопировать вызов другу (#' + currentSeed + ')';
-  lastWinText = 'Вызов в Эстетичное Судоку! Поле #' + currentSeed +
-    '\nМоё время: ' + tStr + ' | Ошибок: ' + mistakes +
-    '/3 | Баллы: ' + add + ' ★\nВведи код ' + currentSeed +
-    ' в разделе «Батл с другом» и попробуй быстрее!';
-  document.getElementById('winM').classList.add('show');
-  let fillPct = (newSt.wins === 0 ? 100 : newSt.wins / 3 * 100) + '%';
-  setTimeout(() =>
-    document.getElementById('mFill').style.width = fillPct, 150
-  );
+function openHome() { saveBoard(); showMainTab('home'); }
+let actx = null, mOn = false, mTmr = null;
+function beep(f, d, v = .04) {
+  if (!mOn) return;
+  if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (actx.state === 'suspended') actx.resume();
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = 'sine'; o.frequency.value = f;
+  g.gain.setValueAtTime(v, actx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.0001, actx.currentTime + d);
+  o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + d);
 }
-
-function copyChallenge() {
-  copySafe(lastWinText, () => {
-    document.getElementById('shareBtn').textContent =
-      '✓ Скопировано! Отправьте другу';
+function togMusic() {
+  mOn = !mOn;
+  ['mBtn1', 'mBtn2', 'mBtn3'].forEach(id => document.getElementById(id).classList.toggle('on', mOn));
+  if (mOn) {
+    let i = 0; const n = [261.6, 329.6, 392, 493.9, 523.3, 493.9, 392, 329.6];
+    const pl = () => { if (!mOn) return; beep(n[i++ % n.length], 1.8, .025); mTmr = setTimeout(pl, 1400); }; pl();
+  } else clearTimeout(mTmr);
+}
+function showRewarded(onReward) {
+  if (ysdk && ysdk.adv) {
+    ysdk.adv.showRewardedVideo({ callbacks: { onRewarded: () => onReward(), onError: () => onReward() } });
+  } else onReward();
+}
+function strHash(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619); return h >>> 0; }
+function makeRng(seed) {
+  let s = typeof seed === 'string' ? strHash(seed) : seed;
+  return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function gen(seed, df) {
+  const rnd = seed ? makeRng(seed) : Math.random;
+  const sh = a => [...a].sort(() => rnd() - .5);
+  const b =, r = sh([0, 1, 2]), c = sh([0, 1, 2]);
+  const rows = r.flatMap(g => sh([0, 1, 2]).map(x => g * 3 + x));
+  const cols = c.flatMap(g => sh([0, 1, 2]).map(x => g * 3 + x));
+  const nums = sh(b);
+  sol = rows.flatMap(rw => cols.map(cl => nums[(rw * 3 + Math.floor(rw / 3) + cl) % 9]));
+  brd = [...sol]; fix = Array(81).fill(1);
+  sh([...Array(81).keys()]).slice(0, DIFFS[df].empty).forEach(i => { brd[i] = 0; fix[i] = 0; });
+}
+function renderHearts() {
+  document.getElementById('heartsBox').innerHTML = [1, 2, 3].map(i => `<span class="heart ${i > lives ? 'lost' : ''}">♥</span>`).join('');
+}
+function setupGameUI() {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('gameScr').classList.add('active');
+  document.getElementById('lTitle').innerText = dailyKey ? `СУДОКУ ДНЯ • ${dailyKey}` : battleSeed ? `БАТЛ #${battleSeed}` : `УРОВЕНЬ ${st.branch[curDiff].lvl} • ${DIFFS[curDiff].name}`;
+  renderHearts(); updHintBtn(); render();
+}
+function resumeGame(key) {
+  const g = st.saved[key]; if (!g) return;
+  ({ sol, brd, fix, sel, hints, lives, battleSeed, dailyKey } = g);
+  curDiff = g.curDiff || 'easy'; notes = g.notes.map(a => new Set(a)); hist = []; t0 = Date.now() - g.el;
+  setupGameUI();
+}
+function init(seed = null, dKey = null, df = 'easy') {
+  battleSeed = seed && !dKey ? seed : null; dailyKey = dKey; curDiff = dKey ? 'med' : df;
+  gen(seed, curDiff); notes = Array.from({ length: 81 }, () => new Set());
+  hist = []; sel = -1; hints = 3; lives = 3; t0 = Date.now();
+  setupGameUI(); saveBoard();
+}
+function render() {
+  const el = document.getElementById('board'); el.innerHTML = '';
+  const sr = sel >= 0 ? Math.floor(sel / 9) : -1, sc = sel >= 0 ? sel % 9 : -1, sv = sel >= 0 ? brd[sel] : 0;
+  brd.forEach((v, i) => {
+    const d = document.createElement('div'), r = Math.floor(i / 9), c = i % 9;
+    d.className = 'cell' + (c === 2 || c === 5 ? ' br' : '') + (r === 2 || r === 5 ? ' bb' : '') + (fix[i] ? ' fix' : '');
+    if (i === sel) d.classList.add('sel');
+    else if (sel >= 0 && (r === sr || c === sc || (Math.floor(r / 3) === Math.floor(sr / 3) && Math.floor(c / 3) === Math.floor(sc / 3)))) d.classList.add('rel');
+    if (sv && v === sv && i !== sel) d.classList.add('same');
+    if (v && v !== sol[i]) d.classList.add('err');
+    if (v) d.innerText = v;
+    else if (notes[i].size) d.innerHTML = `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<span>${notes[i].has(n) ? n : ''}</span>`).join('')}</div>`;
+    d.onclick = () => { sel = i; beep(320, .06); render(); };
+    el.appendChild(d);
+  });
+  const ok = brd.filter((v, i) => v && v === sol[i]).length;
+  document.getElementById('cFill').style.width = (ok / 81 * 100) + '%';
+  document.querySelectorAll('.nbtn').forEach((b, idx) => b.classList.toggle('done', brd.filter((v, i) => v === idx + 1 && v === sol[i]).length === 9));
+  if (ok === 81) win();
+}
+function put(n) {
+  if (sel < 0 || fix[sel] || lives <= 0) return;
+  hist.push({ i: sel, v: brd[sel], n: new Set(notes[sel]) });
+  if (noteM) { brd[sel] = 0; notes[sel].has(n) ? notes[sel].delete(n) : notes[sel].add(n); beep(440, .06); }
+  else {
+    brd[sel] = n; notes[sel].clear();
+    if (n === sol[sel]) { beep(587, .12); const r = Math.floor(sel / 9), c = sel % 9; brd.forEach((_, j) => { if (Math.floor(j / 9) === r || j % 9 === c) notes[j].delete(n); }); }
+    else { beep(170, .2); lives--; renderHearts(); if (lives <= 0) { document.getElementById('loseM').classList.add('show'); return; } }
+  }
+  render(); saveBoard();
+}
+function reviveWithAd() {
+  showRewarded(() => {
+    lives = 1; if (sel >= 0 && brd[sel] !== sol[sel]) brd[sel] = 0;
+    document.getElementById('loseM').classList.remove('show'); renderHearts(); render(); saveBoard();
   });
 }
-
+function undo() { const h = hist.pop(); if (!h) return; brd[h.i] = h.v; notes[h.i] = h.n; sel = h.i; beep(280, .06); render(); saveBoard(); }
+function erase() { if (sel >= 0 && !fix[sel]) { hist.push({ i: sel, v: brd[sel], n: new Set(notes[sel]) }); brd[sel] = 0; notes[sel].clear(); beep(240, .06); render(); saveBoard(); } }
+function togNote() { noteM = !noteM; document.getElementById('nBtn').classList.toggle('on', noteM); beep(400, .06); }
+function updHintBtn() {
+  const b = document.getElementById('hBadge'), l = document.getElementById('hLbl');
+  if (hints > 0) { b.innerText = hints; l.innerText = 'Подсказка'; } else { b.innerText = '▶'; l.innerText = '+1 за рекл.'; }
+}
+function hint() {
+  if (hints <= 0) { showRewarded(() => { hints = 1; updHintBtn(); saveBoard(); }); return; }
+  const t = sel >= 0 && brd[sel] !== sol[sel] ? sel : brd.findIndex((v, i) => v !== sol[i]);
+  if (t < 0) return; hints--; updHintBtn(); sel = t; brd[t] = sol[t]; notes[t].clear(); beep(784, .16); render(); saveBoard();
+}
+function unlockAch(id) { if (!st.ach.includes(id)) st.ach.push(id); }
+function win() {
+  delete st.saved[modeKey()];
+  const s = Math.floor((Date.now() - t0) / 1000), today = todayStr();
+  if (st.lastWinDay !== today) {
+    const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    st.streak = st.lastWinDay === yest ? (st.streak || 0) + 1 : 1; st.lastWinDay = today;
+  }
+  const br = st.branch[curDiff];
+  let pts = dailyKey ? 200 : DIFFS[curDiff].pts;
+  if (dailyKey && st.dailyDone.includes(dailyKey)) pts = 40;
+  if (dailyKey && !st.dailyDone.includes(dailyKey)) st.dailyDone.push(dailyKey);
+  st.totalWins = (st.totalWins || 0) + 1; st.dayPts += pts;
+  br.wins++; br.pts += pts; br.exp += pts;
+  if (br.exp >= br.lvl * 300) br.lvl++;
+  unlockAch('first'); if (st.streak >= 3) unlockAch('s3'); if (st.streak >= 7) unlockAch('s7');
+  if (lives === 3) unlockAch('clean'); if (s < 180) unlockAch('fast');
+  if (st.totalWins >= 10) unlockAch('m10'); if (st.dailyDone.length >= 5) unlockAch('d5');
+  if (curDiff === 'exp') unlockAch('exp1');
+  save();
+  document.getElementById('wBadge').innerText = dailyKey ? `СУДОКУ ДНЯ • +${pts} ★` : `УРОВЕНЬ ${br.lvl} • ${DIFFS[curDiff].name}`;
+  document.getElementById('sTime').innerText = `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+  document.getElementById('sPts').innerText = `+${pts} ★`;
+  document.getElementById('pHint').innerText = `Серия: ${st.streak} дн. • ${getLeague(br.wins)} (${DIFFS[curDiff].name})`;
+  document.getElementById('shareBtn').dataset.sec = s;
+  document.getElementById('winM').classList.add('show');
+  setTimeout(() => document.getElementById('mFill').style.width = ((br.exp % 300) / 3) + '%', 150);
+  if (ysdk && ysdk.adv) ysdk.adv.showFullscreenAdv();
+}
+function copyChallenge() {
+  const sec = +document.getElementById('shareBtn').dataset.sec || 0;
+  const tm = `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+  const code = battleSeed || Math.floor(1000 + Math.random() * 9000);
+  const txt = `Я прошёл Эстетичное Судоку (${DIFFS[curDiff].name}) за ${tm}! Попробуй обыграть меня на этом же поле — введи код ${code} в разделе «Батл с другом»!`;
+  navigator.clipboard?.writeText(txt);
+  showDialog('Вызов скопирован', 'Текст с кодом поля скопирован! Отправьте его другу.');
+}
 document.addEventListener('keydown', e => {
   if (!document.getElementById('gameScr').classList.contains('active')) return;
-  if (document.querySelector('.modal.show')) return;
-  if (e.key >= '1' && e.key <= '9') put(Number(e.key));
-  else if (e.key === 'Backspace' || e.key === 'Delete') erase();
-  else if (['n', 'N', 'т', 'Т'].includes(e.key)) togNote();
-  else if (e.key === 'z' && (e.ctrlKey || e.metaKey)) undo();
-  else if (e.key === 'ArrowUp') { sel = (sel - 9 + 81) % 81; draw(); }
-  else if (e.key === 'ArrowDown') { sel = (sel + 9) % 81; draw(); }
-  else if (e.key === 'ArrowLeft') { sel = (sel % 9 === 0 ? sel + 8 : sel - 1); draw(); }
-  else if (e.key === 'ArrowRight') { sel = (sel % 9 === 8 ? sel - 8 : sel + 1); draw(); }
+  if (e.key >= '1' && e.key <= '9') put(+e.key);
+  if (e.key === 'Backspace' || e.key === 'Delete') erase();
 });
-
-initYandexSDK();
 renderHome();
+if (window.YaGames) {
+  YaGames.init().then(sdk => {
+    ysdk = sdk; ysdk.features.LoadingAPI?.ready();
+    return ysdk.getPlayer({ scopes: false });
+  }).then(p => {
+    player = p; if (p.getName()) st.name = p.getName();
+    return p.getData();
+  }).then(d => {
+    if (d && d.branch) { st = Object.assign(st, d); renderHome(); }
+  }).catch(() => {});
+}
 </script>
 </body>
 </html>
