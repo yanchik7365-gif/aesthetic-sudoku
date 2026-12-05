@@ -1409,10 +1409,24 @@ function tryLoadSave(sKey) {
     draw();
     return true;
   } catch (e) {
-    localStorage.removeItem(sKey);
+        localStorage.removeItem(sKey);
     return false;
   }
 }
+
+function init(seed, dKey, df) {
+  mistakes = 0; hintsLeft = 3; elapsedBefore = 0;
+  updateLimits();
+  battleSeed = seed; dailyKey = dKey || null;
+  curDiff = df || curDiff || 'easy';
+  currentSeed = seed || Math.floor(1000 + Math.random() * 9000);
+  let rnd = seededRng(currentSeed);
+  let emptyCnt = dailyKey
+    ? 34 : (battleSeed ? 32 : DIFFS[curDiff].empty);
+  let built = buildUniquePuzzle(rnd, emptyCnt);
+  sol = built.sol;
+  brd = Array(81).fill(0);
+  fix = Array(81).fill(false);
   nts = Array.from({ length: 81 }, () => new Array());
   hist = new Array();
   for (let i = 0; i < 81; i++) {
@@ -1422,6 +1436,7 @@ function tryLoadSave(sKey) {
     }
   }
   t0 = Date.now();
+
   let brSt = getBranchStats(curDiff);
   let title = 'УРОВЕНЬ ' + brSt.lvl + ' • ' + DIFFS[curDiff].name;
   if (dailyKey) title = 'СУДОКУ ДНЯ • ' + dailyKey;
