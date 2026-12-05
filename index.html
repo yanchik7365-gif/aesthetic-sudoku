@@ -572,10 +572,8 @@ function renderHome() {
   const doneToday = st.dailyDone.includes(todayStr());
   document.getElementById('dailySub').innerText = doneToday ? 'Сегодняшнее судоку выполнено!' : 'Награда: ровно 200 ★ за сегодня';
   document.getElementById('dailyPlayBtn').innerText = doneToday ? 'Готово' : 'Играть';
-  const hasSaved = !!st.saved.regular;
-  document.getElementById('mainPlayBtn').innerText = hasSaved
-    ? `Продолжить (${DIFFS[st.saved.regular.curDiff || 'easy'].name})`
-    : 'Выбрать сложность';
+  document.getElementById('mainPlayBtn').innerText = 'Выбрать сложность';
+
 }
 let realLbCache = null;
 
@@ -690,18 +688,7 @@ function addFriend() {
 }
 
 function openDiffModal() {
-  let html = '';
-  if (st.saved.regular) {
-    const savedDf = st.saved.regular.curDiff || 'easy';
-    html += `<button class="diff-btn" style="border-color:var(--acc);background:var(--sel)" onclick="document.getElementById('diffM').classList.remove('show');resumeGame('regular')">
-      <div class="diff-left">
-        <div class="diff-name">▶ Продолжить игру</div>
-        <div class="diff-sub">Незавершённое судоку • ${DIFFS[savedDf].name}</div>
-      </div>
-      <div class="diff-tag">Продолжить</div>
-    </button>`;
-  }
-  html += Object.keys(DIFFS).map(k => {
+  document.getElementById('diffList').innerHTML = Object.keys(DIFFS).map(k => {
     const d = DIFFS[k], br = st.branch[k];
     return `<button class="diff-btn" onclick="startDiff('${k}')">
       <div class="diff-left">
@@ -711,7 +698,6 @@ function openDiffModal() {
       <div class="diff-tag">+${d.pts} ★</div>
     </button>`;
   }).join('');
-  document.getElementById('diffList').innerHTML = html;
   document.getElementById('diffM').classList.add('show');
 }
 
@@ -920,14 +906,37 @@ function render() {
 function put(n) {
   if (sel < 0 || fix[sel] || lives <= 0) return;
   hist.push({ i: sel, v: brd[sel], n: new Set(notes[sel]) });
-  if (noteM) { brd[sel] = 0; notes[sel].has(n) ? notes[sel].delete(n) : notes[sel].add(n); beep(440, .06); }
-  else {
-    brd[sel] = n; notes[sel].clear();
-    if (n === sol[sel]) { beep(587, .12); const r = Math.floor(sel / 9), c = sel % 9; brd.forEach((_, j) => { if (Math.floor(j / 9) === r || j % 9 === c) notes[j].delete(n); }); }
-    else { beep(170, .2); lives--; renderHearts(); if (lives <= 0) { document.getElementById('loseM').classList.add('show'); return; } }
+  if (noteM) {
+    brd[sel] = 0;
+    notes[sel].has(n) ? notes[sel].delete(n) : notes[sel].add(n);
+    beep(440, .06);
+  } else {
+    brd[sel] = n;
+    notes[sel].clear();
+    if (n === sol[sel]) {
+      beep(587, .12);
+      const r = Math.floor(sel / 9), c = sel % 9;
+      const br = Math.floor(r / 3), bc = Math.floor(c / 3);
+      brd.forEach((_, j) => {
+        const jr = Math.floor(j / 9), jc = j % 9;
+        if (jr === r || jc === c || (Math.floor(jr / 3) === br && Math.floor(jc / 3) === bc)) {
+          notes[j].delete(n);
+        }
+      });
+    } else {
+      beep(170, .2);
+      lives--;
+      renderHearts();
+      if (lives <= 0) {
+        document.getElementById('loseM').classList.add('show');
+        return;
+      }
+    }
   }
-  render(); saveBoard();
+  render();
+  saveBoard();
 }
+
 function reviveWithAd() {
   showRewarded(() => {
     lives = 1; if (sel >= 0 && brd[sel] !== sol[sel]) brd[sel] = 0;
