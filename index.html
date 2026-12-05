@@ -957,21 +957,25 @@ function put(n) {
   hist.push({ i: sel, v: brd[sel], n: new Set(notes[sel]) });
   if (noteM) {
     brd[sel] = 0;
-    notes[sel].has(n) ? notes[sel].delete(n) : notes[sel].add(n);
+    if (notes[sel].has(n)) notes[sel].delete(n);
+    else notes[sel].add(n);
     beep(440, .06);
   } else {
     brd[sel] = n;
     notes[sel].clear();
     if (n === sol[sel]) {
       beep(587, .12);
-      const r = Math.floor(sel / 9), c = sel % 9;
-      const br = Math.floor(r / 3), bc = Math.floor(c / 3);
-      brd.forEach((_, j) => {
-        const jr = Math.floor(j / 9), jc = j % 9;
-        if (jr === r || jc === c || (Math.floor(jr / 3) === br && Math.floor(jc / 3) === bc)) {
+      const r = Math.floor(sel / 9);
+      const c = sel % 9;
+      const boxR = Math.floor(r / 3);
+      const boxC = Math.floor(c / 3);
+      for (let j = 0; j < 81; j++) {
+        const jr = Math.floor(j / 9);
+        const jc = j % 9;
+        if (jr === r || jc === c || (Math.floor(jr / 3) === boxR && Math.floor(jc / 3) === boxC)) {
           notes[j].delete(n);
         }
-      });
+      }
     } else {
       beep(170, .2);
       lives--;
