@@ -962,12 +962,21 @@ function render() {
 function put(n) {
   if (sel < 0 || fix[sel] || lives <= 0) return;
   hist.push({ i: sel, v: brd[sel], n: new Set(notes[sel]) });
-  if (noteM) {
+    if (noteM) {
+    const r = Math.floor(sel / 9), c = sel % 9;
+    const boxR = Math.floor(r / 3), boxC = Math.floor(c / 3);
+    const conflict = brd.some((v, j) => {
+      if (v !== n) return false;
+      const jr = Math.floor(j / 9), jc = j % 9;
+      return jr === r || jc === c || (Math.floor(jr / 3) === boxR && Math.floor(jc / 3) === boxC);
+    });
+    if (conflict) { beep(170, .12); return; }
     brd[sel] = 0;
     if (notes[sel].has(n)) notes[sel].delete(n);
     else notes[sel].add(n);
     beep(440, .06);
   } else {
+
     brd[sel] = n;
     notes[sel].clear();
     if (n === sol[sel]) {
