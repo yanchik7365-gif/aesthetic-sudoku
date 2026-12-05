@@ -943,7 +943,14 @@ function render() {
     if (sv && v === sv && i !== sel) d.classList.add('same');
     if (v && v !== sol[i]) d.classList.add('err');
     if (v) d.innerText = v;
-    else if (notes[i].size) d.innerHTML = `<div class="notes">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<span>${notes[i].has(n) ? n : ''}</span>`).join('')}</div>`;
+       else if (notes[i].size) {
+      let nHtml = '<div class="notes">';
+      for (let n = 1; n <= 9; n++) {
+        nHtml += '<span>' + (notes[i].has(n) ? n : '') + '</span>';
+      }
+      d.innerHTML = nHtml + '</div>';
+    }
+
     d.onclick = () => { sel = i; beep(320, .06); render(); };
     el.appendChild(d);
   });
