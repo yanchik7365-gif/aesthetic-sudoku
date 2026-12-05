@@ -690,12 +690,13 @@ function addFriend() {
 function openDiffModal() {
   document.getElementById('diffList').innerHTML = Object.keys(DIFFS).map(k => {
     const d = DIFFS[k], br = st.branch[k];
-    return `<button class="diff-btn" onclick="startDiff('${k}')">
+    const hasSave = !!st.saved['regular_' + k];
+    return `<button class="diff-btn" style="${hasSave ? 'border-color:var(--acc);' : ''}" onclick="startDiff('${k}')">
       <div class="diff-left">
         <div class="diff-name">${d.name} <span style="color:var(--acc);font-size:12px;">• Ур. ${br.lvl}</span></div>
-        <div class="diff-sub">${d.sub} • Пройдено: ${br.wins}</div>
+        <div class="diff-sub">${hasSave ? 'Есть незаконченная игра' : d.sub + ' • Пройдено: ' + br.wins}</div>
       </div>
-      <div class="diff-tag">+${d.pts} ★</div>
+      <div class="diff-tag" style="${hasSave ? 'background:var(--acc);color:#fff;' : ''}">${hasSave ? '▶ Продолжить' : '+' + d.pts + ' ★'}</div>
     </button>`;
   }).join('');
   document.getElementById('diffM').classList.add('show');
@@ -703,8 +704,13 @@ function openDiffModal() {
 
 function startDiff(df) {
   document.getElementById('diffM').classList.remove('show');
-  init(null, null, df);
+  if (st.saved['regular_' + df]) {
+    resumeGame('regular_' + df);
+  } else {
+    init(null, null, df);
+  }
 }
+
 function openAch() {
   document.getElementById('achList').innerHTML = ACH_LIST.map(a => {
     const ok = st.ach.includes(a.id);
@@ -770,7 +776,7 @@ function joinBattle() {
 }
 
 let sol = [], brd = [], fix = [], notes = [], hist = [], sel = -1, noteM = false, t0 = 0, hints = 3, lives = 3, battleSeed = null, dailyKey = null, curDiff = 'easy';
-const modeKey = () => dailyKey ? 'daily_' + dailyKey : battleSeed ? 'battle' : 'regular';
+const modeKey = (df = curDiff) => dailyKey ? 'daily_' + dailyKey : battleSeed ? 'battle' : 'regular_' + df;
 function saveBoard() {
   if (lives <= 0) return;
   st.saved[modeKey()] = { sol, brd, fix, notes: notes.map(s => [...s]), sel, hints, lives, battleSeed, dailyKey, curDiff, el: Date.now() - t0 };
@@ -850,18 +856,61 @@ function makeRng(seed) {
   let s = typeof seed === 'string' ? strHash(seed) : seed;
   return () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
+function countSolutions(grid, limit = 2) {
+  let idx = -1, minOpts = 10, bestMask = 0;
+  for (let i = 0; i < 81; i++) {
+    if (grid[i] !== 0) continue;
+    let used = 0;
+    const r = Math.floor(i / 9), c = i % 9;
+    const br = Math.floor(r / 3) * 3, bc = Math.floor(c / 3) * 3;
+    for (let k = 0; k < 9; k++) {
+      used |= (1 << grid[r * 9 + k]);
+      used |= (1 << grid[k * 9 + c]);
+      used |= (1 << grid[(br + Math.floor(k / 3)) * 9 + (bc + (k % 3))]);
+    }
+    let opts = 0;
+    for (let d = 1; d <= 9; d++) if (!(used & (1 << d))) opts++;
+    if (opts === 0) return 0;
+    if (opts < minOpts) { minOpts = opts; idx = i; bestMask = used; if (opts === 1) break; }
+  }
+  if (idx === -1) return 1;
+  let total = 0;
+  for (let d = 1; d <= 9; d++) {
+    if (!(bestMask & (1 << d))) {
+      grid[idx] = d;
+      total += countSolutions(grid, limit - total);
+      grid[idx] = 0;
+      if (total >= limit) return total;
+    }
+  }
+  return total;
+}
+
 function gen(seed, df) {
   const rnd = seed ? makeRng(seed) : Math.random;
   const sh = a => [...a].sort(() => rnd() - .5);
-   const b = new Array(1, 2, 3, 4, 5, 6, 7, 8, 9), r = sh(new Array(0, 1, 2)), c = sh(new Array(0, 1, 2));
-
-  const rows = r.flatMap(g => sh([0, 1, 2]).map(x => g * 3 + x));
-  const cols = c.flatMap(g => sh([0, 1, 2]).map(x => g * 3 + x));
+  const b = new Array(1, 2, 3, 4, 5, 6, 7, 8, 9), r = sh(new Array(0, 1, 2)), c = sh(new Array(0, 1, 2));
+  const rows = r.flatMap(g => sh(new Array(0, 1, 2)).map(x => g * 3 + x));
+  const cols = c.flatMap(g => sh(new Array(0, 1, 2)).map(x => g * 3 + x));
   const nums = sh(b);
   sol = rows.flatMap(rw => cols.map(cl => nums[(rw * 3 + Math.floor(rw / 3) + cl) % 9]));
-  brd = [...sol]; fix = Array(81).fill(1);
-  sh([...Array(81).keys()]).slice(0, DIFFS[df].empty).forEach(i => { brd[i] = 0; fix[i] = 0; });
+  brd = [...sol];
+  fix = Array(81).fill(1);
+  const order = sh([...Array(81).keys()]);
+  let removed = 0, target = DIFFS[df].empty;
+  for (const idx of order) {
+    if (removed >= target) break;
+    const backup = brd[idx];
+    brd[idx] = 0;
+    if (countSolutions([...brd], 2) === 1) {
+      fix[idx] = 0;
+      removed++;
+    } else {
+      brd[idx] = backup;
+    }
+  }
 }
+
 function renderHearts() {
   document.getElementById('heartsBox').innerHTML = [1, 2, 3].map(i => `<span class="heart ${i > lives ? 'lost' : ''}">♥</span>`).join('');
 }
@@ -957,7 +1006,7 @@ function hint() {
 }
 function unlockAch(id) { if (!st.ach.includes(id)) st.ach.push(id); }
 function win() {
-  delete st.saved[modeKey()];
+  delete st.saved[modeKey(curDiff)];
   const s = Math.floor((Date.now() - t0) / 1000), today = todayStr();
   if (st.lastWinDay !== today) {
     const yest = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
